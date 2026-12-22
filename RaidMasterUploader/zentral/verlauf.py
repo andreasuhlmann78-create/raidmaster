@@ -15,6 +15,12 @@ Regeln (Plan berichte/RaidMaster/2026-12-03-2005 Teil A + Fassung 2 Abschnitt 0,
   * Älter als 30 Tage (gemessen am neuesten Stand): die Stundendateien eines Tages werden zu "verlauf-tage/<JJJJ-MM-TT>.csv.gz" verdichtet
     (je Item: Median/Min/Max minBuyout, Median/Q25/Q75 median, letzte Menge, Mittel absatz×10, Zahl Stände) und danach aus dem Baum entfernt.
   * Ausgabe ins Protokoll: nur Zeiten und Zahlen, nie Tabelleninhalt.
+
+VERLAUF-FOREVER1 (unser Markt): je UTC-Stunde zuerst der Forever-Stand (eigene Preistabelle, Daten-Repo-Zweig "forever", von = "forever"), die
+Zentral-Tabelle nur, wenn Forever für diese Stunde fehlt. Weil der Forever-Stand einer Stunde erst nach dem Stunden-Job ankommt, WARTET ein neuer
+Zentral-Stand ("verlauf-wartend/" im Zweig "verlauf"), solange Forever frisch ist: abgelegt wird er, wenn Forever seine Stunde übersprungen hat oder
+nach WARTEN_MAX_S; verworfen, sobald die Stunde einen Forever-Stand hat. Forever aus/fehlt/älter als FOREVER_FRISCH_S -> Zentral sofort wie bisher.
+Feldabbildung nach Position wie fremd.parse_table (Forever: Marktpreis = median_stueck, Absatz leer). Nie etwas überschreiben.
 """
 from __future__ import annotations
 
@@ -41,6 +47,9 @@ FELDER = "id:minBuyout:median:menge:absatzx10"
 FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 19:30: ab Fassung 2 ALLE Felder (Nutzer 19:03); neue Werte HINTEN
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
+WARTEND = "verlauf-wartend/"
+FOREVER_FRISCH_S = 3 * 3600          # Forever gilt als laufend, solange sein neuester Stand höchstens so alt ist
+WARTEN_MAX_S = 3 * 3600              # spätestens dann wird ein wartender Zentral-Stand abgelegt
 WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
 
 
@@ -124,17 +133,120 @@ class Verlauf:
         self.api, self.log, self.clock = api, log, clock
 
     def sichern(self) -> str:
-        """Ein Schritt: den Stand im Zweig "ahledger" sichern, falls neu. Rückgabe: keine/vorhanden/gesichert/verworfen."""
+        """Ein Schritt: Forever-Stand (falls neu in seiner Stunde), wartende Zentral-Stände entscheiden, dann den Stand im Zweig "ahledger".
+        Rückgabe (Zentral): keine/vorhanden/gesichert/verworfen/wartet. Ein Fehler im Forever-Teil hält das Sichern der Zentral-Tabelle nie auf."""
+        jetzt = self.clock()
+        fv = None
+        try:
+            fv = self._forever(jetzt)
+            if fv and not self._stunde_hat(fv[0], "forever"):
+                self.ablegen(fv[0], fv[1], "forever", fv[0])
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Verlauf Forever: Fehler ({type(e).__name__}: {str(e)[:200]}) – Zentral wie bisher.")
+            fv = None
+        frisch = fv is not None and jetzt - fv[0] <= FOREVER_FRISCH_S
+        self._wartende(fv, frisch, jetzt)
         meta, tsha = fremd.Shared(self.api, "verlauf").read()
         if not tsha:
             return "keine"
         body = self.api.blob_text(tsha)
         try:
-            stand, items = fremd.parse_table(body, self.clock())
+            stand, items = fremd.parse_table(body, jetzt)
         except ValueError as e:
             self.log(f"Verlauf: geteilte Tabelle verworfen ({e}) – nichts gesichert.")
             return "verworfen"
-        return self.ablegen(stand, items, str(meta.get("von") or "?"), int(meta.get("geholt") or 0))
+        von, geholt = str(meta.get("von") or "?"), int(meta.get("geholt") or 0)
+        if self._stunde_hat(stand, "forever"):
+            return "vorhanden"                                            # Forever hat Vorrang in dieser Stunde
+        if frisch and fv[0] // 3600 <= stand // 3600:                     # Forever-Stand dieser Stunde kann noch kommen -> warten
+            return self._warten(stand, body, von, geholt)
+        return self.ablegen(stand, items, von, geholt)
+
+    # -- VERLAUF-FOREVER1 ---------------------------------------------------------------------------------------------------------------
+    def _forever(self, jetzt: float) -> tuple[int, dict] | None:
+        """(Stand, Items) aus dem Daten-Repo-Zweig "forever" – nur aktiv, richtiger Markt, Stand im Vermerk = Tabelle; sonst None."""
+        head = self.api.head(fremd.FOREVER_ZWEIG)
+        if not head:
+            return None
+        files = {e.get("path"): e.get("sha") for e in self.api.tree(head)}
+        if not files.get(fremd.FOREVER_TXT) or not files.get(fremd.FOREVER_META):
+            return None
+        try:
+            meta = json.loads(self.api.blob_text(files[fremd.FOREVER_META]).decode("utf-8"))
+            if not isinstance(meta, dict) or not meta.get("aktiv") or meta.get("markt") != fremd.KOPF_MARKT:
+                return None
+            stand, items = fremd.forever_parse(self.api.blob_text(files[fremd.FOREVER_TXT]), jetzt)
+        except (ValueError, UnicodeDecodeError) as e:
+            self.log(f"Verlauf Forever: Tabelle verworfen ({e}) – Zentral wie bisher.")
+            return None
+        if stand != meta.get("stand"):
+            self.log("Verlauf Forever: Stand im Vermerk passt nicht zur Tabelle – Zentral wie bisher.")
+            return None
+        return stand, items
+
+    def _index(self) -> tuple[str | None, dict, dict]:
+        head = self.api.head(BRANCH)
+        files = {e.get("path"): e.get("sha") for e in self.api.tree(head)} if head else {}
+        try:
+            index = json.loads(self.api.blob_text(files[INDEX]).decode("utf-8")) if files.get(INDEX) else {}
+        except ValueError:
+            index = {}
+        return head, files, index
+
+    def _stunde_hat(self, stand: int, von: str | None = None) -> bool:
+        """Hat die UTC-Stunde von stand schon einen Stand (mit dieser Art, wenn von angegeben)? Art "nachgetragen-forever" zählt als forever."""
+        _h, _f, index = self._index()
+        h = int(stand) // 3600
+        return any(int(s[0]) // 3600 == h and (von is None or str(s[1]).endswith(von)) for s in index.get("staende") or [])
+
+    def _baum(self, dazu: dict, weg: set, text: str):
+        head, files, _i = self._index()
+        entries = {k: v for k, v in files.items() if k not in weg}
+        for k, data in dazu.items():
+            entries[k] = self.api.blob(data)
+        base = self.api.tree_of.get(head) if head else None
+        tree = self.api.make_tree(entries, base=base, old=files if base else None)
+        commit = self.api.commit(f"Verlauf: {text} (ohne Vorgänger)", tree)
+        if head:
+            self.api.set_ref(BRANCH, commit)
+        elif not self.api.create_ref(BRANCH, commit):
+            self.api.set_ref(BRANCH, commit)
+
+    def _warten(self, stand: int, body: bytes, von: str, geholt: int) -> str:
+        _h, files, _i = self._index()
+        p = f"{WARTEND}{int(stand)}-{''.join(c for c in von if c.isalnum())[:20] or 'x'}-{int(geholt)}.txt.gz"
+        if p in files or pfad(stand) in files:
+            return "wartet"
+        self._baum({p: gzip.compress(body, mtime=0)}, set(), f"Zentral-Stand {time.strftime('%Y-%m-%d %H:%M', time.gmtime(stand))} UTC wartet")
+        self.log(f"Verlauf: Zentral-Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC wartet auf den Forever-Stand seiner Stunde.")
+        return "wartet"
+
+    def _wartende(self, fv, frisch: bool, jetzt: float) -> None:
+        """Wartende Zentral-Stände entscheiden: Stunde hat Forever -> verwerfen; Forever hat die Stunde übersprungen, Forever nicht frisch
+        oder älter als WARTEN_MAX_S -> ablegen (von wie beim Abruf). Sonst weiter warten."""
+        _h, files, _i = self._index()
+        for p in sorted(k for k in files if k.startswith(WARTEND)):
+            name = p[len(WARTEND):-len(".txt.gz")]
+            try:
+                stand_s, von, geholt_s = name.split("-")
+                stand, geholt = int(stand_s), int(geholt_s)
+            except ValueError:
+                self._baum({}, {p}, "unlesbarer wartender Stand entfernt")
+                continue
+            if self._stunde_hat(stand, "forever"):
+                self._baum({}, {p}, "wartender Zentral-Stand verworfen (Forever da)")
+                self.log(f"Verlauf: wartender Zentral-Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC verworfen – Forever hat die Stunde.")
+                continue
+            uebersprungen = fv is not None and fv[0] // 3600 > stand // 3600
+            if uebersprungen or not frisch or jetzt - stand > WARTEN_MAX_S:
+                try:
+                    st2, items = fremd.parse_table(gzip.decompress(self.api.blob_text(files[p])), jetzt)
+                    self.ablegen(st2, items, von, geholt)
+                    self.log(f"Verlauf: wartender Zentral-Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC abgelegt – "
+                             + ("Forever hat die Stunde übersprungen." if uebersprungen else "Forever nicht frisch." if not frisch else "Wartezeit um."))
+                except ValueError as e:
+                    self.log(f"Verlauf: wartender Zentral-Stand verworfen ({e}).")
+                self._baum({}, {p}, "wartender Zentral-Stand erledigt")
 
     def ablegen(self, stand: int, items: dict, von: str, geholt: int = 0) -> str:
         """Einen geprüften Stand (fremd.parse_table) in den Zweig "verlauf" legen, falls es seine Datei noch nicht gibt.
