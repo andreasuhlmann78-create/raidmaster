@@ -169,6 +169,28 @@ class Einspielen(unittest.TestCase):
         _s, rows = verlauf.lies_stunde(self.api.blob_text(files[verlauf.pfad(h + 3600 + 120)]))
         self.assertEqual(rows[2589], (27, 33, 120, None))
 
+    def test_forever_in_historie_stunde_wird_abgelegt(self):
+        """VERLAUF-HISTORIE1 H1: eine Stunde, die nur einen Historie-Stand hat, bekommt den Blizzard-Stand (Rang Blizzard vor Historie)."""
+        import historie_nachtragen as hn
+        h = (int(T0) // 3600 - 6) * 3600
+        self.import_zweig({f"ahledger-{h + 600}.txt": tabelle(h + 600)})
+        self.assertEqual(self.lauf(), "fertig")
+        vl = verlauf.Verlauf(self.api)
+        _h, files, idx = vl._index()
+        idx["staende"].append([h + 3600, hn.VON, 0, 1])                         # Historie-Stand in Stunde h+1 (wie historie_nachtragen)
+        tree = self.api.make_tree({**{k: v for k, v in files.items()}, verlauf.INDEX: self.api.blob(json.dumps(idx).encode()),
+                                   hn.ziel_pfad(hn.UNSER, h + 3600): self.api.blob(verlauf.stunden_datei(h + 3600, {2589: (None, 5, 1, None, None, None, None, None)}, hn.VON))})
+        self.gh.refs[verlauf.BRANCH] = self.api.commit("Historie", tree)
+        frows = ["2589:33:27:120:::::"]
+        t = h + 3600 + 120
+        self.out.clear()
+        self.import_zweig({f"forever-{t}.txt": ("\n".join(["# K", f"GSF1|forever/pvp/horde/eu|{t}|1"] + frows) + "\n").encode()})
+        self.assertEqual(self.lauf(), "fertig")
+        self.assertIn("Nachtragen: Dateien 1; abgelegt 1, schon vorhanden 0, Fehler 0.", self.out)
+        _h, files, idx = vl._index()
+        self.assertIn([t, "nachgetragen-forever"], [s[:2] for s in idx["staende"]])
+        self.assertIn(hn.ziel_pfad(hn.UNSER, h + 3600), files)                  # Historie-Stand bleibt daneben
+
     def test_forever_kaputt_oder_zeit_falsch(self):
         frows = ["2589:33:27:120:::::"]
         t = int(T0) - 3600
