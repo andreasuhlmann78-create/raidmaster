@@ -165,10 +165,10 @@ class NieUeberschreiben(Basis):
         self.assertEqual((verlauf.FOREVER_FRISCH_S, verlauf.WARTEN_MAX_S), (3 * 3600, 3 * 3600))
 
 
-class Blizzard30Tage(Basis):
-    """Blizzard-Bedingung 2.18: Blizzard-Stände nach 30 Tagen gelöscht, NIE in die dauerhaften Tageswerte."""
+class Aufbewahrung(Basis):
+    """VERLAUF-DB1: Blizzard-Stände gehen wie Zentral-Stände in die dauerhaften Tageswerte, Quelle je Tageswert vermerkt."""
 
-    def test_verdichten_ohne_blizzard(self):
+    def test_verdichten_mit_quelle(self):
         vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: self.clock[0])
         alt = H0 - 40 * 86400                                             # Tag ganz älter als 30 Tage
         z = {2589: (30, 28, 100, 29, 31, 20, 40, 3060)}
@@ -182,17 +182,41 @@ class Blizzard30Tage(Basis):
         files, idx = self.index()
         tag = time.strftime("%Y-%m-%d", time.gmtime(alt))
         tag2 = time.strftime("%Y-%m-%d", time.gmtime(nur_blizzard))
-        self.assertFalse(any(k.startswith(f"{verlauf.STUNDEN}{tag}") or k.startswith(f"{verlauf.STUNDEN}{tag2}") for k in files))   # alle Stundendateien weg
-        self.assertNotIn(f"{verlauf.TAGE}{tag2}.csv.gz", files)            # nur Blizzard -> keine Tageswerte
+        self.assertFalse(any(k.startswith(f"{verlauf.STUNDEN}{tag}") or k.startswith(f"{verlauf.STUNDEN}{tag2}") for k in files))
         import gzip
-        text = gzip.decompress(self.api.blob_text(files[f"{verlauf.TAGE}{tag}.csv.gz"])).decode().split("\n")
-        self.assertIn("staende=1", text[0])                               # nur der Zentral-Stand
-        self.assertEqual([r.split(":")[0] for r in text[1:] if r], ["2589"])   # 7777 (nur Blizzard) fehlt
+
+        def lesen(t):
+            return gzip.decompress(self.api.blob_text(files[f"{verlauf.TAGE}{t}.csv.gz"])).decode().split("\n")
+        text = lesen(tag)
+        self.assertEqual(text[0].split("|")[3], verlauf.TAGE_FELDER_Q)
+        self.assertTrue(text[0].endswith("|staende=3|quelle=f2,z1"), text[0])
+        zeilen = {r.split(":")[0]: r.split(":") for r in text[1:] if r}
+        self.assertEqual(zeilen["2589"][-2:], ["3", "g"])                 # 3 Stände, gemischt
+        self.assertEqual(zeilen["2589"][1:4], ["27", "27", "28"])         # minBuyout Median/Min/Max über Forever 27, 27 und Zentral 28
+        self.assertEqual(zeilen["7777"][-2:], ["2", "f"])                 # nur Forever
+        text2 = lesen(tag2)                                               # Tag nur mit Blizzard -> Tageswerte, Quelle f
+        self.assertTrue(text2[0].endswith("|staende=1|quelle=f1,z0"), text2[0])
+        self.assertTrue(all(r.endswith(":f") for r in text2[1:] if r))
         self.assertIn(tag, idx["verdichtet_tage"])
+
+    def test_nur_zentral_quelle_z_und_ohne_quelle_wie_bisher(self):
+        rows = {1: (1, 2, 3, None)}
+        mit = gzip_text(verlauf.tages_datei("2026-12-01", [(H0, rows, False)]))
+        self.assertTrue(mit[0].endswith("|quelle=f0,z1"))
+        self.assertTrue(mit[1].endswith(":1:z"))
+        ohne = gzip_text(verlauf.tages_datei("2026-12-01", [(H0, rows)]))   # verlauf_maerkte: Format unverändert
+        self.assertTrue(ohne[0].endswith("|staende=1"))
+        self.assertEqual(ohne[0].split("|")[3], verlauf.TAGE_FELDER)
+        self.assertTrue(ohne[1].endswith(":1"))
 
     def test_ist_blizzard(self):
         for von, soll in (("forever", True), ("nachgetragen-forever", True), ("zentral", False), ("nachgetragen", False), ("ab12", False)):
             self.assertEqual(verlauf.ist_blizzard(verlauf.stunden_datei(H0, {1: (1, 1, 1, None, None, None, None, None)}, von)), soll, von)
+
+
+def gzip_text(data):
+    import gzip
+    return gzip.decompress(data).decode().split("\n")
 
 
 class Felder(Basis):
