@@ -7,8 +7,8 @@ Was:   Alle 15 Minuten fragt der Bot die Forever-Auktionshäuser EU bei Blizzard
 Speichern: NUR KENNZAHLEN, keine Rohdaten: je Haus, Art (Auktionen/Waren) und Item: Min-Stückpreis, Median-Stückpreis, Menge gesamt,
        Anzahl Angebote; dazu die Snapshot-Zeit (Last-Modified). Eine kleine gzip-CSV je Haus/Art/Stand in data/forever_ah/<Datum>/ – nur auf
        dem Server (data/ wird vom Update nie angefasst, von keiner Sicherung kopiert, nie ins Repo, nie in Discord).
-Grenzen: Aufbewahrung HÖCHSTENS 30 Tage (Blizzard-Bedingungen 2.18, Supervisor 18.12.): bei jedem Lauf wird jede Datei gelöscht, deren
-       Snapshot älter als 30 Tage ist. Platz-Wächter: Ordner > 2 GB -> nichts mehr schreiben, 1 Meldung, Entwarnung wenn wieder darunter.
+Grenzen: seit 1.5.222 KEINE Altersgrenze mehr (FOREVER-AUFBEWAHRUNG1, Nutzung geklärt). Platz-Wächter nach freiem Platz auf dem Datenträger:
+       unter FREI_HALT nichts mehr schreiben (nichts löschen), 1 Meldung, Entwarnung wenn wieder Platz; Vorwarnung, wenn der Platz < 30 Tage reicht.
 Protokoll: je Haus/Art eine Zeile im Bot-Protokoll: Haus, Art, Code, Last-Modified, Einträge, Items, Dauer, geschrieben KB.
 Fehler: dieselbe Abfrage 3× hintereinander fehlerhaft (kein 200/304, Netz, kaputtes Format) -> 1 Meldung in #bot-befehle (wie alle Server-Wächter,
        nur Haus und Code – keine Preise), Entwarnung bei Erholung. (Mail: der Bot-Server kann keine Mail senden – siehe Bericht.)
@@ -38,8 +38,13 @@ import blizzard_api_check as bac
 from kern import BASE, cfg, log, state
 
 REGION = "eu"
-MAX_TAGE = 30
-MAX_BYTES = 2 * 1024 ** 3
+MAX_TAGE = 30                       # nur noch für die Verzug-Tagesdateien (reine Zählung)
+# FOREVER-AUFBEWAHRUNG1 (Entscheid Nutzer 22.12. 06:07, ab 1.5.222): Kennzahlen-Dateien werden NICHT mehr nach Alter gelöscht.
+# Statt der 30-Tage- und der 2-GB-Grenze gilt eine Grenze nach FREIEM PLATZ auf dem Datenträger des Ordners:
+#   frei < FREI_HALT          -> keine neuen Dateien, 1 Meldung, nichts wird gelöscht; weiter, sobald wieder Platz da ist (nie Absturz bei voller Platte)
+#   Vorrat < FREI_WARN_TAGE   -> 1 Vorwarnung "reicht noch etwa N Tage" (N = (frei − FREI_HALT) / mittlere MB je vollem Tag im Ordner)
+FREI_HALT = 6 * 1024 ** 3           # unter der Warnschwelle des Platten-Wächters (8 GB): erst warnt der Wächter, dann hält Forever-AH an
+FREI_WARN_TAGE = 30
 FEHLER_GRENZE = 3
 ORDNER_NAME = os.path.join("data", "forever_ah")
 # FOREVER-ORDNER1 (Supervisor 19.12. 08:26): Kennzahlen-Dateien in einen eigenen Ordner ausserhalb /opt/raidmaster, den der Runner (Gruppe gsrunner)
@@ -47,7 +52,7 @@ ORDNER_NAME = os.path.join("data", "forever_ah")
 # Einstellung "forever_ordner" in der Bot-Einstellung (nur gelesen), Standard /var/lib/gs-forever. Fehlt der Ordner oder ist er nicht beschreibbar:
 # Rückfall data/forever_ah + 1 Meldung. ID-Liste (data/forever_ah_ids) und Verzug (data/forever_ah/verzug) bleiben in data/ – nicht für den Job.
 # Beim Wechsel werden die vorhandenen Kennzahlen-Dateien aus data/forever_ah in den neuen Ordner übernommen (neu geschrieben, damit sie Gruppe und
-# Rechte des Ordners bekommen, dann alt gelöscht). 30-Tage-Löschen und 2-GB-Wächter gelten für den benutzten Ordner; der alte wird weiter aufgeräumt.
+# Rechte des Ordners bekommen, dann alt gelöscht). Der Platz-Wächter gilt für den benutzten Ordner; im alten werden nur .tmp und leere Ordner aufgeräumt.
 ORDNER_STANDARD = "/var/lib/gs-forever"
 DATEI_RECHTE = 0o640
 _DATEI_RE = re.compile(r"^(\d{8}T\d{6}Z)-(\w+)-([aw])\.csv\.gz$")
@@ -321,11 +326,12 @@ def _snap_aus_name(name: str) -> datetime | None:
     return datetime.strptime(m.group(1), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
 
 
-def aufraeumen(ordner: str, now: datetime, max_tage: int = MAX_TAGE) -> int:
-    """Löscht jede Datei, deren Snapshot älter als max_tage ist (und liegen gebliebene .tmp), danach leere Tages-Ordner. Rückgabe: Anzahl."""
+def aufraeumen(ordner: str, now: datetime, max_tage: int | None = None) -> int:
+    """Löscht liegen gebliebene .tmp (> 1 Std.) und leere Tages-Ordner. Nach Alter nur, wenn max_tage gesetzt ist – für die Kennzahlen
+    seit 1.5.222 NICHT mehr (FOREVER-AUFBEWAHRUNG1). Rückgabe: Anzahl gelöschter Dateien."""
     if not os.path.isdir(ordner):
         return 0
-    grenze = now - timedelta(days=max_tage)
+    grenze = now - timedelta(days=max_tage) if max_tage is not None else None
     weg = 0
     for tag in sorted(os.listdir(ordner)):
         tp = os.path.join(ordner, tag)
@@ -335,12 +341,37 @@ def aufraeumen(ordner: str, now: datetime, max_tage: int = MAX_TAGE) -> int:
             p = os.path.join(tp, name)
             snap = _snap_aus_name(name)
             alt_tmp = name.endswith(".tmp") and time.time() - os.path.getmtime(p) > 3600
-            if (snap is not None and snap < grenze) or alt_tmp:
+            if (grenze is not None and snap is not None and snap < grenze) or alt_tmp:
                 os.remove(p)
                 weg += 1
         if not os.listdir(tp):
             os.rmdir(tp)
     return weg
+
+
+def _frei(pfad: str) -> int:
+    """Freie Bytes für normale Benutzer auf dem Datenträger von pfad (statvfs). Fehler -> sehr gross (nie fälschlich anhalten)."""
+    try:
+        st = os.statvfs(pfad)
+        return st.f_bavail * st.f_frsize
+    except OSError:
+        return 1 << 62
+
+
+def mb_je_tag(ordner: str, heute: str) -> float | None:
+    """Mittlere MB je VOLLEM Tag (Tages-Ordner ausser heute). Keiner -> None."""
+    if not os.path.isdir(ordner):
+        return None
+    summe, tage = 0, 0
+    for tag in os.listdir(ordner):
+        tp = os.path.join(ordner, tag)
+        if not os.path.isdir(tp) or tag == heute or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", tag):
+            continue
+        n = groesse(tp)
+        if n:
+            summe += n
+            tage += 1
+    return summe / tage / 1024 ** 2 if tage else None
 
 
 def groesse(ordner: str) -> int:
@@ -526,7 +557,9 @@ def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = No
         v.update(tag=heute, ab=now.strftime("%H:%M"), h={}, max={})
     geloescht += verzug_aufraeumen(data_ordner, now)
     belegt = groesse(ordner)
-    platz_voll = belegt > MAX_BYTES
+    frei = _frei(ordner)
+    platz_voll = frei < FREI_HALT
+    mb_tag = mb_je_tag(ordner, heute)
     geschrieben = 0
     alter_jetzt = {}
 
@@ -570,7 +603,8 @@ def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = No
                         kb_ds = b // 1024
                         belegt += b
                         geschrieben += 1
-                        platz_voll = belegt > MAX_BYTES
+                        frei = _frei(ordner)
+                        platz_voll = frei < FREI_HALT
                 lm_z = _lm_zeit(z["lm"].get(key, ""))
                 if lm_z is not None:
                     alter = max(0.0, (now - lm_z).total_seconds())
@@ -583,10 +617,12 @@ def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = No
                 fehlschlag(key, f"Haus {haus} {art}: Code {m['code']}" + (f", {m['fehler']}" if m["fehler"] else ""))
     fehler3 = sorted(k for k, n in z["folge"].items() if n >= FEHLER_GRENZE)
     verzug3 = {k: a for k, a in alter_jetzt.items() if a > VERZUG_GRENZE_S and z["daten"].get(k)}
-    say(f"Forever-AH Lauf: {len(hs)} Häuser, {geschrieben} Stände geschrieben, {geloescht} alte gelöscht, Ordner {belegt / 1024 ** 2:.1f} MB"
-        + (", PLATZ VOLL – nichts geschrieben" if platz_voll else ""))
+    tage_rest = (max(0, frei - FREI_HALT) / 1024 ** 2 / mb_tag) if mb_tag else None
+    say(f"Forever-AH Lauf: {len(hs)} Häuser, {geschrieben} Stände geschrieben, {geloescht} gelöscht (nur .tmp), Ordner {belegt / 1024 ** 2:.1f} MB, "
+        f"frei {frei / 1024 ** 3:.1f} GB, " + (f"{mb_tag:.1f} MB/Tag, reicht ~{tage_rest:.0f} Tage" if mb_tag else "MB/Tag noch unbekannt")
+        + (f", PLATZ: frei unter {FREI_HALT // 1024 ** 3} GB – nichts geschrieben" if platz_voll else ""))
     return {"zustand": z, "fehler3": fehler3, "platz_voll": platz_voll, "geschrieben": geschrieben, "geloescht": geloescht, "bytes": belegt,
-            "verzug3": verzug3, "ordner": ordner, "uebernommen": uebernommen}
+            "verzug3": verzug3, "ordner": ordner, "uebernommen": uebernommen, "frei": frei, "mb_tag": mb_tag, "tage_rest": tage_rest}
 
 
 # ------------------------------------------------------------------ Bot-Teil (asynchron) ------------------------------------------------
@@ -663,9 +699,16 @@ async def einmal() -> str:
         problem = ("Forever-AH-Abfrage bei Blizzard: " + ", ".join(res["fehler3"]) + f" – {FEHLER_GRENZE}× oder öfter in Folge fehlerhaft "
                    "(Bot-Protokoll: Zeilen 'Forever-AH')") if res["fehler3"] else ""
         await _zustand("forever_ah", problem, "Forever-AH-Abfrage wieder ok.")
-        platz = (f"Forever-AH-Kennzahlen auf dem Server über {MAX_BYTES // 1024 ** 3} GB – es wird nichts mehr gespeichert, bis Platz frei ist."
-                 if res["platz_voll"] else "")
+        platz = (f"Forever-AH: freier Platz auf dem Server unter {FREI_HALT // 1024 ** 3} GB – es werden keine neuen Kennzahlen gespeichert "
+                 "(nichts gelöscht), bis wieder Platz frei ist." if res["platz_voll"] else "")
         await _zustand("forever_ah_platz", platz, "Forever-AH-Kennzahlen: Platz wieder ok, es wird wieder gespeichert.")
+        tr = res.get("tage_rest")
+        bald = (f"Forever-AH: Platz für Kennzahlen reicht nur noch etwa {FREI_WARN_TAGE} Tage oder weniger"
+                if tr is not None and tr < FREI_WARN_TAGE else "")        # bleibt auch bei Halt bestehen (keine falsche Entwarnung)
+        await _zustand("forever_ah_platz_bald", bald, "Forever-AH: Platz für Kennzahlen reicht wieder über 30 Tage.",
+                       f"Forever-AH: Platz für Kennzahlen reicht bei {res['mb_tag']:.1f} MB/Tag noch etwa {tr:.0f} Tage "
+                       f"(frei {res['frei'] / 1024 ** 3:.1f} GB, Halt bei {FREI_HALT // 1024 ** 3} GB). Nichts wird gelöscht – bitte Platz schaffen oder auslagern."
+                       if bald else None)
         vz = res.get("verzug3") or {}
         verzug = ("Forever-AH: Blizzard liefert seit über 3 Std. keinen neuen Stand: " + ", ".join(sorted(vz, key=lambda k: (len(k), k)))) if vz else ""
         await _zustand("forever_ah_verzug", verzug, "Forever-AH: Blizzard liefert wieder neue Stände.",
