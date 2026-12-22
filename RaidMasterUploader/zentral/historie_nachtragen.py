@@ -41,6 +41,12 @@ def hist_zweig(markt: str) -> str:
     return "historie" if markt == UNSER else f"historie-{markt}"
 
 
+def tag_pfad(markt: str, stunde: int) -> str:
+    """Historie-Tageswerte des Tages (nach 30 Tagen verdichtet, VERLAUF-DB1 b) – gibt es ihn, wird der Tag nie mehr angefasst."""
+    tag = time.strftime("%Y-%m-%d", time.gmtime(stunde))
+    return f"{verlauf.HISTORIE_TAGE}{tag}.csv.gz" if markt == UNSER else verlauf_maerkte.historie_tag_pfad(markt, tag)
+
+
 def ziel_pfad(markt: str, stunde: int) -> str:
     teil = time.strftime("%Y-%m-%d/%H%M", time.gmtime(stunde)) + ".csv.gz"
     return verlauf.HISTORIE + teil if markt == UNSER else f"{markt}/historie/{teil}"
@@ -105,7 +111,7 @@ def markt_nachtragen(api, markt: str, jetzt: float, log=print) -> dict:
         if t // 3600 in belegt or t > jetzt:
             continue
         p = ziel_pfad(markt, t)
-        if p in files:
+        if p in files or tag_pfad(markt, t) in files:
             continue
         rows = stunden[t]
         datei = verlauf.stunden_datei(t, rows, VON)

@@ -37,6 +37,11 @@ def tag_pfad(kennung: str, tag: str) -> str:
     return f"{kennung}/tage/{tag}.csv.gz"
 
 
+def historie_tag_pfad(kennung: str, tag: str) -> str:
+    """VERLAUF-DB1 b): Tageswerte der nachgetragenen Historie-Stände (Quelle h), getrennt von den übrigen Tageswerten."""
+    return f"{kennung}/historie-tage/{tag}.csv.gz"
+
+
 def lies(data: bytes, kennung: str, voll: bool = False) -> tuple[int, dict]:
     """Stundendatei eines festen Markts lesen; Kopf-Kennung MUSS <kennung> sein (sonst ValueError – nie Märkte mischen)."""
     kopf = gzip.decompress(data).split(b"\n", 1)[0].decode("ascii").split("|")
@@ -130,4 +135,16 @@ class VerlaufMaerkte:
             for q in pfade:
                 entries.pop(q, None)
             fertig.append(tag)
+        # VERLAUF-DB1 b): Historie-Stände (<k>/historie/) nach 30 Tagen -> eigene Tageswerte mit Quelle "h"; nie überschreiben
+        hvor = f"{k}/historie/"
+        htage: dict[str, list[str]] = {}
+        for f in files:
+            if f.startswith(hvor) and f.endswith(".csv.gz") and f[len(hvor):len(hvor) + 10] < grenze:
+                htage.setdefault(f[len(hvor):len(hvor) + 10], []).append(f)
+        for tag, pfade in sorted(htage.items()):
+            if historie_tag_pfad(k, tag) not in files:
+                stunden = [verlauf.lies_stunde(self.api.blob_text(files[q])) + ("h",) for q in sorted(pfade)]
+                entries[historie_tag_pfad(k, tag)] = self.api.blob(verlauf.tages_datei(tag, stunden))
+            for q in pfade:
+                entries.pop(q, None)
         return fertig
