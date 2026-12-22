@@ -6,6 +6,7 @@ Die Ordner `auftraege/`, `berichte/` und `shared/wissen/` liegen nicht mehr hier
 `andreasuhlmann78-create/goldsentinel-betrieb` (mit add_repo access "push" holen; `wissen/` statt `shared/wissen/`). Jeder Pfad unten mit
 `auftraege/`, `berichte/` oder `shared/wissen/` gilt dort. Lesen, Schreiben, Committen und Pushen von Aufträgen, Berichten, Stand-Dateien,
 Entscheiden und Wissen NUR dort – hier nie wieder anlegen. Code, `download/`, `announce/`, `addon-check/`, `shared/` (ohne wissen) bleiben hier.
+Seit 22.12.2026 liegt auch `research/` (blueposts-stand.md, forever_taktiken.md, raidmaster-taktikzahlen.md) dort unter `research/`; hier nicht mehr anlegen.
 
 ## Langer Chat
 
