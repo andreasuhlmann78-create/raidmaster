@@ -77,7 +77,7 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
                 log(f"Nachtragen: {name} – Zeit im Namen ≠ Zeit im Kopf ({stand}), nicht abgelegt.")
                 zahl["fehler"] += 1
                 continue
-            if vl._stunde_hat(stand):                                    # nur Stunden ohne jeden Stand füllen, nie überschreiben
+            if vl._stunde_hat(stand, ohne_historie=True):               # nur Stunden ohne Stand füllen (Historie hat niedrigeren Rang), nie überschreiben
                 zahl["vorhanden"] += 1
                 continue
             zahl[vl.ablegen(stand, items, VON_FOREVER)] += 1

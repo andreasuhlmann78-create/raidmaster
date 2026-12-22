@@ -50,6 +50,8 @@ FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 1
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARTEND = "verlauf-wartend/"
+HISTORIE = "verlauf-historie/"       # VERLAUF-HISTORIE1: nachgetragene Stände aus der AHledger-Historie – EIGENER Ordner, damit kein bisheriger Leser
+HISTORIE_VON = "nachgetragen-historie"   # (Gehirn, Training, Schiedsrichter, eigen, Aktivität: alle lesen nur "verlauf/") sie ungewollt mitzählt
 FOREVER_FRISCH_S = 3 * 3600          # Forever gilt als laufend, solange sein neuester Stand höchstens so alt ist
 WARTEN_MAX_S = 3 * 3600              # spätestens dann wird ein wartender Zentral-Stand abgelegt
 WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
@@ -205,11 +207,13 @@ class Verlauf:
             index = {}
         return head, files, index
 
-    def _stunde_hat(self, stand: int, von: str | None = None) -> bool:
-        """Hat die UTC-Stunde von stand schon einen Stand (mit dieser Art, wenn von angegeben)? Art "nachgetragen-forever" zählt als forever."""
+    def _stunde_hat(self, stand: int, von: str | None = None, ohne_historie: bool = False) -> bool:
+        """Hat die UTC-Stunde von stand schon einen Stand (mit dieser Art, wenn von angegeben)? Art "nachgetragen-forever" zählt als forever.
+        ohne_historie: Stände "nachgetragen-historie" zählen nicht (Rang: Blizzard/Zentral/Uploader vor Historie)."""
         _h, _f, index = self._index()
         h = int(stand) // 3600
-        return any(int(s[0]) // 3600 == h and (von is None or str(s[1]).endswith(von)) for s in index.get("staende") or [])
+        return any(int(s[0]) // 3600 == h and (von is None or str(s[1]).endswith(von)) and not (ohne_historie and s[1] == HISTORIE_VON)
+                   for s in index.get("staende") or [])
 
     def _baum(self, dazu: dict, weg: set, text: str):
         head, files, _i = self._index()
@@ -345,7 +349,7 @@ class Verlauf:
                 cache[t] = lies_stunde(self.api.blob_text(sha))[1] if sha else None
             return cache[t]
 
-        staende = sorted({int(x[0]) for x in index["staende"]})
+        staende = sorted({int(x[0]) for x in index["staende"]})   # Historie-Stände haben keine Datei in "verlauf/" -> rows None -> keine Aktivität
         unv = {int(x) for x in index.get("unvollstaendig") or []}
         alt: dict = {}
         if files.get(aktivitaet.DATEI):
