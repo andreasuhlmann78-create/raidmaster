@@ -21,6 +21,8 @@ Zentral-Tabelle nur, wenn Forever für diese Stunde fehlt. Weil der Forever-Stan
 Zentral-Stand ("verlauf-wartend/" im Zweig "verlauf"), solange Forever frisch ist: abgelegt wird er, wenn Forever seine Stunde übersprungen hat oder
 nach WARTEN_MAX_S; verworfen, sobald die Stunde einen Forever-Stand hat. Forever aus/fehlt/älter als FOREVER_FRISCH_S -> Zentral sofort wie bisher.
 Feldabbildung nach Position wie fremd.parse_table (Forever: Marktpreis = median_stueck; Absatz leer, da noch nicht abgeglichen). Nie etwas überschreiben.
+BLIZZARD-BEDINGUNG 2.18 (höchstens 30 Tage speichern): Stundendateien mit Blizzard-Daten (von "forever", "nachgetragen-forever") gehen beim Verdichten
+NICHT in die Tageswerte (die bleiben dauerhaft) – sie werden nach STUNDEN_TAGE Tagen nur gelöscht. Tageswerte bestehen weiter nur aus Zentral-Ständen.
 """
 from __future__ import annotations
 
@@ -89,6 +91,15 @@ def lies_stunde(data: bytes, voll: bool = False) -> tuple[int, dict[int, tuple]]
     if len(out) != int(kopf[2]):
         raise ValueError("Zeilenzahl der Stundendatei falsch")
     return int(kopf[1]), out
+
+
+BLIZZARD_VON = ("forever", "nachgetragen-forever")
+
+
+def ist_blizzard(data: bytes) -> bool:
+    """Stundendatei aus Blizzard-Daten? (Kopf "…|von=forever" bzw. "…|von=nachgetragen-forever")."""
+    kopf = gzip.decompress(data).split(b"\n", 1)[0].decode("ascii", "replace")
+    return kopf.rsplit("|von=", 1)[-1] in BLIZZARD_VON if "|von=" in kopf else False
 
 
 def _median(vals: list[int]) -> int:
@@ -411,8 +422,13 @@ class Verlauf:
                     tage.setdefault(tag, []).append(f)
         fertig = []
         for tag, pfade in sorted(tage.items()):
-            stunden = [lies_stunde(self.api.blob_text(files[q])) for q in sorted(pfade)]
-            entries[f"{TAGE}{tag}.csv.gz"] = self.api.blob(tages_datei(tag, stunden))
+            stunden = []
+            for q in sorted(pfade):
+                data = self.api.blob_text(files[q])
+                if not ist_blizzard(data):                                 # 2.18: Blizzard-Stände nie in die dauerhaften Tageswerte
+                    stunden.append(lies_stunde(data))
+            if stunden:
+                entries[f"{TAGE}{tag}.csv.gz"] = self.api.blob(tages_datei(tag, stunden))
             for q in pfade:
                 entries.pop(q, None)
             fertig.append(tag)
