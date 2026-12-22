@@ -1,6 +1,6 @@
 # Blizzard-Blueposts – Stand der Prüfung (für die geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen")
 
-Geprüft bis: 22.12.2026 07:50 MEZ (06:50 UTC, Morgenlauf). Seit 21.12. 20:55 UTC kein neuer Blue-Post (letzter Blizzard-Post weiter Kaivax "Mage Tuning Incoming - December 22", 21.12. 18:54 UTC; US-Hotfix-Thread heisst weiter "December 18"). Nur Datamine-Hotfix 21.12. (kein Blue, siehe Tabelle). Nichts zu AH/Berufen/API/Gilde/Chat. Kein Entwurf (Zugang zum Betriebs-Repo fehlte auch in diesem Lauf).
+Geprüft bis: 22.12.2026 10:20 MEZ (09:20 UTC, Vormittagslauf). Seit 21.12. 20:55 UTC kein neuer Blue-Post (letzter Blizzard-Post weiter Kaivax "Mage Tuning Incoming - December 22", 21.12. 18:54 UTC; US-Hotfix-Thread heisst weiter "December 18"; geprüft über bluetracker.gg, forevertracker.net, classicwowforever.com, Websuche). Wochenwartung US 22.12. noch nicht gelaufen (Magier-Tuning erst danach aktiv). Nichts zu AH/Berufen/API/Gilde/Chat. Kein Auftrag.
 
 
 ## Schon bearbeitet
