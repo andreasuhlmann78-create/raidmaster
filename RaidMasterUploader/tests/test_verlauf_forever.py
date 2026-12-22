@@ -165,6 +165,36 @@ class NieUeberschreiben(Basis):
         self.assertEqual((verlauf.FOREVER_FRISCH_S, verlauf.WARTEN_MAX_S), (3 * 3600, 3 * 3600))
 
 
+class Blizzard30Tage(Basis):
+    """Blizzard-Bedingung 2.18: Blizzard-Stände nach 30 Tagen gelöscht, NIE in die dauerhaften Tageswerte."""
+
+    def test_verdichten_ohne_blizzard(self):
+        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: self.clock[0])
+        alt = H0 - 40 * 86400                                             # Tag ganz älter als 30 Tage
+        z = {2589: (30, 28, 100, 29, 31, 20, 40, 3060)}
+        f = {2589: (33, 27, 120, None, None, None, None, None), 7777: (70, 60, 5, None, None, None, None, None)}
+        vl.ablegen(alt + 120, f, "forever", alt + 120)
+        vl.ablegen(alt + 3600 + 600, z, "zentral")
+        vl.ablegen(alt + 2 * 3600 + 120, f, "nachgetragen-forever")
+        nur_blizzard = H0 - 39 * 86400                                    # Tag nur mit Blizzard-Ständen
+        vl.ablegen(nur_blizzard + 120, f, "forever", nur_blizzard + 120)
+        vl.ablegen(H0 + 600, z, "zentral")                                # neuer Stand -> Verdichtung der alten Tage
+        files, idx = self.index()
+        tag = time.strftime("%Y-%m-%d", time.gmtime(alt))
+        tag2 = time.strftime("%Y-%m-%d", time.gmtime(nur_blizzard))
+        self.assertFalse(any(k.startswith(f"{verlauf.STUNDEN}{tag}") or k.startswith(f"{verlauf.STUNDEN}{tag2}") for k in files))   # alle Stundendateien weg
+        self.assertNotIn(f"{verlauf.TAGE}{tag2}.csv.gz", files)            # nur Blizzard -> keine Tageswerte
+        import gzip
+        text = gzip.decompress(self.api.blob_text(files[f"{verlauf.TAGE}{tag}.csv.gz"])).decode().split("\n")
+        self.assertIn("staende=1", text[0])                               # nur der Zentral-Stand
+        self.assertEqual([r.split(":")[0] for r in text[1:] if r], ["2589"])   # 7777 (nur Blizzard) fehlt
+        self.assertIn(tag, idx["verdichtet_tage"])
+
+    def test_ist_blizzard(self):
+        for von, soll in (("forever", True), ("nachgetragen-forever", True), ("zentral", False), ("nachgetragen", False), ("ab12", False)):
+            self.assertEqual(verlauf.ist_blizzard(verlauf.stunden_datei(H0, {1: (1, 1, 1, None, None, None, None, None)}, von)), soll, von)
+
+
 class Felder(Basis):
     def test_forever_felder_nach_position(self):
         self.forever(H0 + 120)
