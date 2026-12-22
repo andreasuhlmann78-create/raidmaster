@@ -741,6 +741,7 @@ def spread(me: str) -> int:
 FOREVER_ZWEIG = "forever"
 FOREVER_TXT, FOREVER_META = "forever.txt", "forever.json"
 FOREVER_MAX = 7200                 # Forever-Stand älter als 2 Std. -> nur Zentral
+FOREVER_ALT_MELDEN = 3600         # Zeile "Eigene Preistabelle zu alt" höchstens 1× je Stunde (nur Anzeige)
 FOREVER_PRUEF = 600                # alle 10 Min. nachsehen, ob es einen neuen Forever-Stand gibt (ein Baum-Abruf, kein AHledger-Abruf)
 FOREVER_NENNUNG = "Market data"   # gemischte Datei: Nennung neutral, ohne Quelle
 FOREVER_MED7_TAGE, FOREVER_MED30_TAGE = 7, 30   # med7 bzw. med30/tief30/hoch30 erst aus Forever, wenn die eigene Tabelle so viele Tage hat
@@ -1222,6 +1223,10 @@ class Fremd:
                 sig, fmeta, fitems = self._forever_lesen(now)
                 lua_items, bits, grund = forever_mischen(items, fitems, fmeta, now)
                 self.s["forever_sig"] = sig
+                if grund == "Forever-Stand älter als 2 Std." and now - float(self.s.get("forever_alt_gemeldet") or 0) >= FOREVER_ALT_MELDEN:
+                    self.s["forever_alt_gemeldet"] = int(now)
+                    self.log(f"Eigene Preistabelle zu alt (Stand {time.strftime('%d.%m. %H:%M', time.localtime(int(fmeta.get('stand') or 0)))}) "
+                             "– Zentral-Tabelle als Rückfall.")
                 if bits:
                     fst = int(fmeta.get("stand") or 0)
                     lua_stand = max(int(stand), fst)

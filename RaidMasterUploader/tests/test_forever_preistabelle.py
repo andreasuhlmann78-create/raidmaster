@@ -168,6 +168,34 @@ class Rueckfall(Basis):
         self.f.tick()
         self.nur_zentral("älter als 2 Std.")
 
+    def test_zu_alt_zeile_hoechstens_1x_je_stunde(self):
+        def anzahl():
+            return sum(1 for x in self.f.logs if x.startswith("Eigene Preistabelle zu alt (Stand "))
+
+        def neu_schreiben(t):                                          # neuer, aber weiter zu alter Forever-Stand -> Fremd.lua wird neu geschrieben
+            self.clock[0] = t
+            self.forever(stand=int(t) - fremd.FOREVER_MAX - 1)
+            self.st["fremd"]["forever_naechster"] = 0
+            self.assertEqual(self.f.forever_tick(t), "geschrieben")
+
+        t0 = self.clock[0]
+        self.forever(stand=int(t0) - fremd.FOREVER_MAX - 1)
+        self.f.tick()
+        self.assertEqual(anzahl(), 1, self.f.logs)
+        self.assertTrue(next(x for x in self.f.logs if x.startswith("Eigene Preistabelle zu alt")).endswith(") – Zentral-Tabelle als Rückfall."))
+        for d in (600, 1800, 3599):
+            neu_schreiben(t0 + d)
+        self.assertEqual(anzahl(), 1)                                   # 3× neu geschrieben innerhalb 1 Std.: keine weitere Zeile
+        neu_schreiben(t0 + 3600)
+        self.assertEqual(anzahl(), 2)                                   # nach 1 Std. wieder
+        self.assertEqual(self.st["fremd"]["forever_status"], "Forever-Stand älter als 2 Std.")      # Logik unverändert
+        self.assertNotIn("herkunft", self.lua_text())
+
+    def test_andere_rueckfall_gruende_ohne_zu_alt_zeile(self):
+        self.forever(aktiv=False)
+        self.f.tick()
+        self.assertFalse(any(x.startswith("Eigene Preistabelle zu alt") for x in self.f.logs))
+
     def test_genau_2_std_gilt_noch(self):
         self.forever(stand=int(self.clock[0]) - fremd.FOREVER_MAX)
         self.f.tick()
