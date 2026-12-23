@@ -10,6 +10,9 @@ Daten-Repos in den Zweig "verlauf" legen. Lauf NUR EINMAL von Hand (Job-Repo, Vo
 VERLAUF-FOREVER1 Teil C: auch "forever-<Unixzeit>.txt" (Export der Forever-Rohstände, forever/verlauf_export.py im Job-Repo; geprüft mit
 fremd.forever_parse). Diese werden NUR in UTC-Stunden ohne jeden Stand abgelegt (von = "nachgetragen-forever"), Stunden mit Stand -> "vorhanden".
 Am Ende: ausgefallene Stunden je Tag vorher/nachher (nur Zahlen).
+FOREVER-MAERKTE1 (23.12.): auch "maerkte/<kennung>/forever-<Unixzeit>.txt" (Export der Forever-Rohstände des zugeordneten Hauses) für die festen
+Märkte (maerkte.FEST): Kopf-Kennung muss <kennung> sein; abgelegt im Zweig "verlauf-maerkte" NUR in UTC-Stunden ohne Stand (Historie zählt nicht),
+von = "nachgetragen-forever", EIN Commit je Markt; ausgefallene Stunden je Markt und Tag vorher/nachher.
 """
 from __future__ import annotations
 
@@ -23,13 +26,24 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import daten  # noqa: E402
 import fremd  # noqa: E402
+import maerkte  # noqa: E402
 import verlauf  # noqa: E402
+import verlauf_maerkte  # noqa: E402
 
 IMPORT = "verlauf-import"
 VON = "nachgetragen"
 VON_FOREVER = "nachgetragen-forever"
 NAME_RE = re.compile(r"^ahledger-(\d{10})\.txt$")
 NAME_FOREVER_RE = re.compile(r"^forever-(\d{10})\.txt$")
+NAME_MARKT_RE = re.compile(r"^maerkte/([a-z0-9.]{1,80})/forever-(\d{10})\.txt$")
+
+
+def _tage(luecken: list) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for t in luecken or []:
+        tag = time.strftime("%Y-%m-%d", time.gmtime(int(t)))
+        out[tag] = out.get(tag, 0) + 1
+    return out
 
 
 def luecken_je_tag(api) -> dict[str, int]:
@@ -59,9 +73,29 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
     vl = verlauf.Verlauf(api, log=log, clock=clock)
     zahl = {"gesichert": 0, "vorhanden": 0, "fehler": 0}
     vorher = luecken_je_tag(api)
+    je_markt: dict[str, list] = {}
     for name in sorted(files):
         m = NAME_RE.match(name)
         mf = NAME_FOREVER_RE.match(name)
+        mm = NAME_MARKT_RE.match(name)
+        if mm:
+            k = mm.group(1)
+            if k not in maerkte.FEST:
+                log(f"Nachtragen: {name} – kein fester Markt, nicht abgelegt.")
+                zahl["fehler"] += 1
+                continue
+            try:
+                stand, items = verlauf_maerkte.forever_pruefen(api.blob_text(files[name]), k, clock())
+            except (ValueError, UnicodeDecodeError) as e:
+                log(f"Nachtragen: {name} verworfen ({e}).")
+                zahl["fehler"] += 1
+                continue
+            if stand != int(mm.group(2)):
+                log(f"Nachtragen: {name} – Zeit im Namen ≠ Zeit im Kopf ({stand}), nicht abgelegt.")
+                zahl["fehler"] += 1
+                continue
+            je_markt.setdefault(k, []).append((stand, {i: t[:7] + (None,) for i, t in items.items()}))   # Absatz leer (nicht abgeglichen)
+            continue
         if not m and not mf:
             log(f"Nachtragen: {name} – Name passt nicht (ahledger-<Unixzeit>.txt / forever-<Unixzeit>.txt), übersprungen.")
             zahl["fehler"] += 1
@@ -94,6 +128,22 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
             continue
         r = vl.ablegen(stand, items, VON)
         zahl[r] += 1
+    vm = verlauf_maerkte.VerlaufMaerkte(api, log=lambda x: None, clock=clock)   # je Stand keine Zeile; Zahlen je Markt unten
+    for k in sorted(je_markt):
+        try:
+            r = vm.nachtragen(k, je_markt[k])
+        except Exception as e:  # noqa: BLE001 – ein Markt hält die anderen nie auf
+            log(f"Nachtragen {k}: Fehler ({type(e).__name__}: {str(e)[:200]}) – Markt nicht nachgetragen.")
+            zahl["fehler"] += len(je_markt[k])
+            continue
+        zahl["gesichert"] += r["gesichert"]
+        zahl["vorhanden"] += r["vorhanden"]
+        tv, tn = _tage(r["vorher"]), _tage(r["nachher"])
+        for tag in sorted(set(tv) | set(tn)):
+            if tv.get(tag, 0) != tn.get(tag, 0):
+                log(f"Nachtragen {k}: ausgefallene Stunden {tag}: vorher {tv.get(tag, 0)}, nachher {tn.get(tag, 0)}.")
+        log(f"Nachtragen {k}: Dateien {len(je_markt[k])}; abgelegt {r['gesichert']}, schon vorhanden {r['vorhanden']}; "
+            f"ausgefallene Stunden vorher {len(r['vorher'])}, nachher {len(r['nachher'])}.")
     log(f"Nachtragen: Dateien {len(files)}; abgelegt {zahl['gesichert']}, schon vorhanden {zahl['vorhanden']}, Fehler {zahl['fehler']}.")
     nachher = luecken_je_tag(api)
     for tag in sorted(set(vorher) | set(nachher)):

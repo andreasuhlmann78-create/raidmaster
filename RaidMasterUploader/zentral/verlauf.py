@@ -49,12 +49,13 @@ KOPF = "GSVERLAUF1"
 FELDER = "id:minBuyout:median:menge:absatzx10"
 FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 19:30: ab Fassung 2 ALLE Felder (Nutzer 19:03); neue Werte HINTEN
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
-TAGE_FELDER_Q = TAGE_FELDER + ":quelle"   # VERLAUF-DB1: mit Quelle je Tageswert (unser Markt); verlauf_maerkte schreibt weiter TAGE_FELDER
+TAGE_FELDER_Q = TAGE_FELDER + ":quelle"   # VERLAUF-DB1: mit Quelle je Tageswert; seit FOREVER-MAERKTE1 auch die weiteren Märkte
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARTEND = "verlauf-wartend/"
 HISTORIE = "verlauf-historie/"       # VERLAUF-HISTORIE1: nachgetragene Stände aus der AHledger-Historie – EIGENER Ordner, damit kein bisheriger Leser
+                                     # (Gehirn, Training, Schiedsrichter, eigen, Aktivität: alle lesen nur "verlauf/") sie ungewollt mitzählt
 HISTORIE_VON = "nachgetragen-historie"
-HISTORIE_TAGE = "verlauf-historie-tage/"   # VERLAUF-DB1 b): Historie-Stände nach 30 Tagen als EIGENE Tageswerte (Quelle h), getrennt wie die Stunden   # (Gehirn, Training, Schiedsrichter, eigen, Aktivität: alle lesen nur "verlauf/") sie ungewollt mitzählt
+HISTORIE_TAGE = "verlauf-historie-tage/"   # VERLAUF-DB1 b): Historie-Stände nach 30 Tagen als EIGENE Tageswerte (Quelle h), getrennt wie die Stunden
 FOREVER_FRISCH_S = 3 * 3600          # Forever gilt als laufend, solange sein neuester Stand höchstens so alt ist
 WARTEN_MAX_S = 3 * 3600              # spätestens dann wird ein wartender Zentral-Stand abgelegt
 WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
