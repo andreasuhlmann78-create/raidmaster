@@ -1,0 +1,29 @@
+# VERLAUF-TAGE1 Schritt 2: AHledger-Tageswerte aller Märkte aus den gespeicherten 30d-Antworten als eigene Tag-Dateien (Quelle a) ablegen.
+# NUR von Hand starten ("Run workflow"), kein Zeitplan; wiederholbar (legt nur fehlende Tag-Dateien an, überschreibt nie). Kein Abruf bei AHledger.
+# Schreibt die Zweige "verlauf" und "verlauf-maerkte" des PRIVATEN Daten-Repos (DATEN_TOKEN wie ahledger.yml).
+name: AHledger-Tageswerte ablegen (einmalig)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: ahledger                  # nie gleichzeitig mit dem stündlichen Lauf (beide schreiben "verlauf"/"verlauf-maerkte")
+  cancel-in-progress: false
+jobs:
+  tage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4 (v4.4.0), auf Commit festgelegt (SICHER1)
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: AHledger-Tageswerte ablegen (alle Märkte)
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+        run: python3 rm/RaidMasterUploader/zentral/ahledger_tage.py
