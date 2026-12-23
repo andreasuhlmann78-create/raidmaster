@@ -194,7 +194,8 @@ class Aufbewahrung(Basis):
         h = gzip.decompress(self.api.blob_text(entries[verlauf_maerkte.historie_tag_pfad(k, tag)])).decode().split("\n")
         self.assertTrue(h[0].endswith("|quelle=h1") and h[1].endswith(":1:h"), h[:2])
         z = gzip.decompress(self.api.blob_text(entries[verlauf_maerkte.tag_pfad(k, tag)])).decode().split("\n")
-        self.assertTrue(z[0].endswith("|staende=1"), z[0])                                # Format der Markt-Tageswerte unverändert
+        # FOREVER-MAERKTE1: Markt-Tageswerte jetzt mit Quelle je Item wie unser Markt (AHledger-Stand -> z); Historie bleibt getrennt
+        self.assertTrue(z[0].endswith("|staende=1|quelle=f0,z1") and z[1].endswith(":1:z"), z[:2])
 
 
 if __name__ == "__main__":
