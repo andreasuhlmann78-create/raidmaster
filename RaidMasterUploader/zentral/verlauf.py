@@ -49,6 +49,10 @@ KOPF = "GSVERLAUF1"
 FELDER = "id:minBuyout:median:menge:absatzx10"
 FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 19:30: ab Fassung 2 ALLE Felder (Nutzer 19:03); neue Werte HINTEN
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
+# FOREVER-VOLL1 (23.12.): zweites Netz gegen unvollständige Blizzard-Stände (das erste: forever.py je Art). Gemessen an 600+ Blizzard-Ständen aller 8 Märkte:
+# unvollständig 19 % bzw. 70–82 % der Items, vollständig >= 90 % des Medians der Blizzard-Stände der 24 Std. davor.
+VOLL_ANTEIL = 0.85
+VOLL_VERGLEICH = 6
 TAGE_FELDER_Q = TAGE_FELDER + ":quelle"   # VERLAUF-DB1: mit Quelle je Tageswert; seit FOREVER-MAERKTE1 auch die weiteren Märkte
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARTEND = "verlauf-wartend/"
@@ -155,6 +159,14 @@ def _quelle(arten: set) -> str:
     return "g" if len(arten) > 1 else next(iter(arten))
 
 
+def unvollstaendig(n: int, vergleich: list[int]) -> str | None:
+    """FOREVER-VOLL1: Grund, wenn ein Blizzard-Stand mit n Items weniger als VOLL_ANTEIL des Medians der Vergleichs-Stände hat (erst ab VOLL_VERGLEICH)."""
+    if len(vergleich) < VOLL_VERGLEICH:
+        return None
+    m = _median(sorted(vergleich))
+    return f"{n} Items < {int(VOLL_ANTEIL * 100)} % von {int(m)}" if n < VOLL_ANTEIL * m else None
+
+
 def luecken(staende: list[int]) -> list[int]:
     """UTC-Stunden (Beginn als Unixzeit) zwischen erstem und neuestem Stand, in denen KEIN Stand liegt."""
     if not staende:
@@ -174,6 +186,10 @@ class Verlauf:
         fv = None
         try:
             fv = self._forever(jetzt)
+            g = fv and unvollstaendig(len(fv[1]), self._blizzard_zahlen(fv[0]))
+            if g:
+                self.log(f"Verlauf Forever: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(fv[0]))} UTC unvollständig ({g}) – nicht abgelegt, Zentral wie bisher.")
+                fv = None
             if fv and not self._stunde_hat(fv[0], "forever"):
                 # Absatz der Forever-Tabelle ist noch nicht abgeglichen (wie im Uploader) -> im Verlauf leer
                 self.ablegen(fv[0], {i: t[:7] + (None,) for i, t in fv[1].items()}, "forever", fv[0])
@@ -228,6 +244,12 @@ class Verlauf:
         except ValueError:
             index = {}
         return head, files, index
+
+    def _blizzard_zahlen(self, stand: int) -> list[int]:
+        """Item-Zahlen der Blizzard-Stände (forever/nachgetragen-forever) in [stand − 24 Std., stand) – Vergleich für FOREVER-VOLL1."""
+        _h, _f, index = self._index()
+        return [int(s[3]) for s in index.get("staende") or []
+                if str(s[1]).endswith("forever") and int(stand) - 86400 <= int(s[0]) < int(stand) and len(s) > 3 and s[3]]
 
     def _stunde_hat(self, stand: int, von: str | None = None, ohne_historie: bool = False) -> bool:
         """Hat die UTC-Stunde von stand schon einen Stand (mit dieser Art, wenn von angegeben)? Art "nachgetragen-forever" zählt als forever.

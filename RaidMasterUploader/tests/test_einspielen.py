@@ -89,7 +89,7 @@ class Einspielen(unittest.TestCase):
         self.assertEqual({x[1] for x in idx["staende"]}, {"nachgetragen"})
         self.assertEqual(idx["luecken_zahl"], 6)                                # Stände alle 2 Std. -> je 1 Stunde dazwischen
         self.assertTrue(all("api.ahledger.com" not in u for _m, u, _h in self.gh.calls[calls_vorher:]))
-        self.assertIn("abgelegt 7, schon vorhanden 0, Fehler 0", "\n".join(self.out))
+        self.assertIn("abgelegt 7, schon vorhanden 0, unvollständig 0, Fehler 0", "\n".join(self.out))
         self.assertNotIn("2589:", "\n".join(self.out))
 
     def test_nichts_ueberschrieben_und_mischt_mit_laufendem_verlauf(self):
@@ -116,7 +116,7 @@ class Einspielen(unittest.TestCase):
         self.assertIn("verworfen (Kopfzeile ungültig)", text)
         self.assertIn("Zeit im Namen ≠ Zeit im Kopf", text)
         self.assertIn("Name passt nicht", text)
-        self.assertIn("abgelegt 1, schon vorhanden 0, Fehler 3", text)
+        self.assertIn("abgelegt 1, schon vorhanden 0, unvollständig 0, Fehler 3", text)
         _c, files = self.zweig()
         self.assertEqual([p for p in files if p.endswith(".csv.gz")], [verlauf.pfad(T0)])
 
@@ -162,7 +162,7 @@ class Einspielen(unittest.TestCase):
         von = {int(s[0]): s[1] for s in idx["staende"]}
         self.assertEqual(von, {h + 600: "nachgetragen", h + 3600 + 120: "nachgetragen-forever", h + 3 * 3600 + 120: "nachgetragen-forever",
                                h + 5 * 3600 + 600: "nachgetragen"})
-        self.assertIn("Nachtragen: Dateien 3; abgelegt 2, schon vorhanden 1, Fehler 0.", self.out)
+        self.assertIn("Nachtragen: Dateien 3; abgelegt 2, schon vorhanden 1, unvollständig 0, Fehler 0.", self.out)
         self.assertIn("Nachtragen: ausgefallene Stunden gesamt vorher 4, nachher 2.", self.out)
         tag = time.strftime("%Y-%m-%d", time.gmtime(h + 3600))
         self.assertTrue(any(x.startswith(f"Nachtragen: ausgefallene Stunden {tag}: vorher ") for x in self.out), self.out)
@@ -186,7 +186,7 @@ class Einspielen(unittest.TestCase):
         self.out.clear()
         self.import_zweig({f"forever-{t}.txt": ("\n".join(["# K", f"GSF1|forever/pvp/horde/eu|{t}|1"] + frows) + "\n").encode()})
         self.assertEqual(self.lauf(), "fertig")
-        self.assertIn("Nachtragen: Dateien 1; abgelegt 1, schon vorhanden 0, Fehler 0.", self.out)
+        self.assertIn("Nachtragen: Dateien 1; abgelegt 1, schon vorhanden 0, unvollständig 0, Fehler 0.", self.out)
         _h, files, idx = vl._index()
         self.assertIn([t, "nachgetragen-forever"], [s[:2] for s in idx["staende"]])
         self.assertIn(hn.ziel_pfad(hn.UNSER, h + 3600), files)                  # Historie-Stand bleibt daneben

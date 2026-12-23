@@ -92,6 +92,11 @@ def stunde_hat(index: dict, stand: int, nur_blizzard: bool = False) -> bool:
                for s in index.get("staende") or [])
 
 
+def blizzard_zahlen(index: dict, stand: int) -> list[int]:
+    """Item-Zahlen der Blizzard-Stände eines Markts in [stand − 24 Std., stand) – Vergleich für FOREVER-VOLL1."""
+    return [int(s[1]) for s in index.get("staende") or [] if _blizzard(s) and int(stand) - 86400 <= int(s[0]) < int(stand)]
+
+
 def forever_pruefen(body: bytes, kennung: str, now: float) -> tuple[int, dict]:
     """Forever-Tabelle eines weiteren Markts (Kommentarzeile, Kopf "GSF1|<markt>|<stand>|<n>") mit denselben Prüfungen wie maerkte.pruefen."""
     text = body.decode("ascii")
@@ -228,6 +233,10 @@ class VerlaufMaerkte:
                 continue
             index = self._index(k, files)
             neu = False
+            g = f and verlauf.unvollstaendig(len(f[1]), blizzard_zahlen(index, f[0]))
+            if g:                                                         # FOREVER-VOLL1: unvollständig -> wie ohne Forever (AHledger bleibt)
+                self.log(f"Verlauf Märkte Forever: {k}: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(f[0]))} UTC unvollständig ({g}) – nicht abgelegt.")
+                f = None
             if f and not stunde_hat(index, f[0], nur_blizzard=True):
                 neu = self._ablegen(k, f[0], f[1], "forever", files, entries, index) or neu
             frisch = f is not None and jetzt - f[0] <= verlauf.FOREVER_FRISCH_S
@@ -282,9 +291,13 @@ class VerlaufMaerkte:
         index = self._index(k, files)
         vorher = list(index.get("luecken") or [])
         entries = dict(files)
-        zahl = {"gesichert": 0, "vorhanden": 0}
+        zahl = {"gesichert": 0, "vorhanden": 0, "unvollstaendig": 0}
         for stand, items in sorted(staende, key=lambda x: x[0]):
-            if stunde_hat(index, stand) or not self._ablegen(k, stand, items, "nachgetragen-forever", files, entries, index):
+            g = verlauf.unvollstaendig(len(items), [len(i) for t, i in staende if t != stand and abs(t - stand) <= 86400])   # FOREVER-VOLL1
+            if g:
+                zahl["unvollstaendig"] += 1
+                self.log(f"Verlauf Märkte: {k}: Rohstand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC unvollständig ({g}) – nicht nachgetragen.")
+            elif stunde_hat(index, stand) or not self._ablegen(k, stand, items, "nachgetragen-forever", files, entries, index):
                 zahl["vorhanden"] += 1
             else:
                 zahl["gesichert"] += 1
