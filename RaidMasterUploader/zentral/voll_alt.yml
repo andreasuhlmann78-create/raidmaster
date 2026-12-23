@@ -1,0 +1,34 @@
+# FOREVER-VOLL1-ALT: die unvollständigen Blizzard-Stände (vor FOREVER-VOLL1 abgelegt) in eigene Ordner verschieben, nie löschen.
+# NUR von Hand starten. Eingabe ausfuehren: "nein" = Probelauf (Standard, nichts geschrieben), "ja" = verschieben. Kein Abruf bei AHledger.
+# Schreibt die Zweige "verlauf" und "verlauf-maerkte" des PRIVATEN Daten-Repos (DATEN_TOKEN wie ahledger.yml).
+name: Unvollständige Stände verschieben (einmalig)
+on:
+  workflow_dispatch:
+    inputs:
+      ausfuehren:
+        description: "ja = verschieben, sonst Probelauf"
+        default: "nein"
+permissions:
+  contents: read
+concurrency:
+  group: ahledger                  # nie gleichzeitig mit dem stündlichen Lauf (beide schreiben "verlauf"/"verlauf-maerkte")
+  cancel-in-progress: false
+jobs:
+  verschieben:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4 (v4.4.0), auf Commit festgelegt (SICHER1)
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Unvollständige Stände verschieben (alle Märkte)
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+          AUSFUEHREN: ${{ github.event.inputs.ausfuehren }}
+        run: python3 rm/RaidMasterUploader/zentral/voll_alt.py
