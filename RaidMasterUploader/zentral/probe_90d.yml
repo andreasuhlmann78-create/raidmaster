@@ -1,0 +1,38 @@
+# VERLAUF-TAGE1 Probe 90d: EIN Abruf range=90d bei AHledger (nur lesen, Nutzung geklärt), Antwort privat im Daten-Repo (Zweig "probe"), nichts in den Verlauf.
+# NUR von Hand starten ("Run workflow"). Gruppe "historie": nie gleichzeitig mit der Preisgeschichte (beide rufen AHledger mit dem Schlüssel).
+name: Probe 90d (einmalig)
+on:
+  workflow_dispatch:
+    inputs:
+      markt:
+        description: "Markt mit Punkten, z. B. forever.normal.horde.eu"
+        default: "forever.normal.horde.eu"
+      item:
+        description: "Item-ID"
+        default: "2589"
+permissions:
+  contents: read
+concurrency:
+  group: historie
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4 (v4.4.0), auf Commit festgelegt (SICHER1)
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Probe 90d (ein Abruf)
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+          AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}
+          PROBE_MARKT: ${{ github.event.inputs.markt }}
+          PROBE_ITEM: ${{ github.event.inputs.item }}
+        run: python3 rm/RaidMasterUploader/zentral/probe_90d.py
