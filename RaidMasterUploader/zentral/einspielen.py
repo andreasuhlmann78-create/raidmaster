@@ -13,6 +13,8 @@ Am Ende: ausgefallene Stunden je Tag vorher/nachher (nur Zahlen).
 FOREVER-MAERKTE1 (23.12.): auch "maerkte/<kennung>/forever-<Unixzeit>.txt" (Export der Forever-Rohstände des zugeordneten Hauses) für die festen
 Märkte (maerkte.FEST): Kopf-Kennung muss <kennung> sein; abgelegt im Zweig "verlauf-maerkte" NUR in UTC-Stunden ohne Stand (Historie zählt nicht),
 von = "nachgetragen-forever", EIN Commit je Markt; ausgefallene Stunden je Markt und Tag vorher/nachher.
+FOREVER-VOLL1 (23.12.): Forever-Rohstände mit weniger als 85 % der Items des Medians der übrigen Rohstände desselben Markts im Abstand ≤ 24 Std.
+(ab 6 Vergleichen) gelten als unvollständig und werden nicht nachgetragen (kein Fehler; Zahl im Protokoll).
 """
 from __future__ import annotations
 
@@ -71,8 +73,17 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
         return "leer"
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
     vl = verlauf.Verlauf(api, log=log, clock=clock)
-    zahl = {"gesichert": 0, "vorhanden": 0, "fehler": 0}
+    zahl = {"gesichert": 0, "vorhanden": 0, "fehler": 0, "unvollstaendig": 0}
     vorher = luecken_je_tag(api)
+    fz: dict[int, int] = {}                                               # FOREVER-VOLL1: Item-Zahl je Rohstand unseres Markts (Kopf "GSF1|…|<n>")
+    for name in files:
+        mf0 = NAME_FOREVER_RE.match(name)
+        if mf0:
+            try:
+                kopf = api.blob_text(files[name]).split(b"\n", 2)[1].decode("ascii").split("|")
+                fz[int(mf0.group(1))] = int(kopf[3])
+            except (IndexError, ValueError, UnicodeDecodeError):
+                pass                                                      # kaputte Datei: unten mit Grund verworfen
     je_markt: dict[str, list] = {}
     for name in sorted(files):
         m = NAME_RE.match(name)
@@ -111,6 +122,11 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
                 log(f"Nachtragen: {name} – Zeit im Namen ≠ Zeit im Kopf ({stand}), nicht abgelegt.")
                 zahl["fehler"] += 1
                 continue
+            g = verlauf.unvollstaendig(len(items), [n for t2, n in fz.items() if t2 != stand and abs(t2 - stand) <= 86400])
+            if g:
+                log(f"Nachtragen: {name} unvollständig ({g}) – nicht abgelegt.")
+                zahl["unvollstaendig"] += 1
+                continue
             if vl._stunde_hat(stand, ohne_historie=True):               # nur Stunden ohne Stand füllen (Historie hat niedrigeren Rang), nie überschreiben
                 zahl["vorhanden"] += 1
                 continue
@@ -138,13 +154,15 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
             continue
         zahl["gesichert"] += r["gesichert"]
         zahl["vorhanden"] += r["vorhanden"]
+        zahl["unvollstaendig"] += r.get("unvollstaendig", 0)
         tv, tn = _tage(r["vorher"]), _tage(r["nachher"])
         for tag in sorted(set(tv) | set(tn)):
             if tv.get(tag, 0) != tn.get(tag, 0):
                 log(f"Nachtragen {k}: ausgefallene Stunden {tag}: vorher {tv.get(tag, 0)}, nachher {tn.get(tag, 0)}.")
-        log(f"Nachtragen {k}: Dateien {len(je_markt[k])}; abgelegt {r['gesichert']}, schon vorhanden {r['vorhanden']}; "
+        log(f"Nachtragen {k}: Dateien {len(je_markt[k])}; abgelegt {r['gesichert']}, schon vorhanden {r['vorhanden']}, unvollständig {r.get('unvollstaendig', 0)}; "
             f"ausgefallene Stunden vorher {len(r['vorher'])}, nachher {len(r['nachher'])}.")
-    log(f"Nachtragen: Dateien {len(files)}; abgelegt {zahl['gesichert']}, schon vorhanden {zahl['vorhanden']}, Fehler {zahl['fehler']}.")
+    log(f"Nachtragen: Dateien {len(files)}; abgelegt {zahl['gesichert']}, schon vorhanden {zahl['vorhanden']}, unvollständig {zahl['unvollstaendig']}, "
+        f"Fehler {zahl['fehler']}.")
     nachher = luecken_je_tag(api)
     for tag in sorted(set(vorher) | set(nachher)):
         if vorher.get(tag, 0) != nachher.get(tag, 0):

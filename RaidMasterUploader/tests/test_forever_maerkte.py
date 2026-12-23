@@ -295,7 +295,7 @@ class Nachtragen(Basis):
         self.assertEqual(self.staende(RA), [(H0 + 120, "nachgetragen-forever")])
         self.assertEqual(len(self.gh.commits) - commits, 2 + 1)                       # Import-Zweig + je Markt EIN Commit
         log = "\n".join(self.out)
-        self.assertIn(f"Nachtragen {NH}: Dateien 3; abgelegt 2, schon vorhanden 1; ausgefallene Stunden vorher 2, nachher 0.", log)
+        self.assertIn(f"Nachtragen {NH}: Dateien 3; abgelegt 2, schon vorhanden 1, unvollständig 0; ausgefallene Stunden vorher 2, nachher 0.", log)
         self.assertIn(f"Nachtragen {NH}: ausgefallene Stunden {time.strftime('%Y-%m-%d', time.gmtime(H0))}: vorher 2, nachher 0.", log)
         self.assertIsNone(self.api.head(einspielen.IMPORT))
         d = self.api.blob_text(self.files()[vm.pfad(NH, H0 + 3600 + 120)])
