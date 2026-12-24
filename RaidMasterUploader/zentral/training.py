@@ -469,6 +469,13 @@ class Training:
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
+        if (m3.get("treffer") or {}).get("gemessen"):                       # GEHIRN-KRAEUTER1 A: Treffer mit den Gewichten des Betriebs (nur Messung)
+            try:
+                m3["treffer"]["betrieb"] = hist_train.treffer_betrieb(faelle_h, m3, kl)
+            except MemoryError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.log(f"Training: Treffer Betrieb – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne.")
         schritt("rest")
         m3["laufzeit_s"] = lz
         m3["speicher_mb"] = sp
