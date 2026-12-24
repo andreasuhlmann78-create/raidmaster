@@ -296,6 +296,10 @@ class Training:
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
         if m3.get("treffer"):
             self.log(hist_train.treffer_zeile(m3["treffer"]))
+        if "bruch_erkennung" in m3:                                         # GEHIRN-KRAEUTER1 C (nur Meldung, nutzt nichts)
+            be = m3["bruch_erkennung"]
+            self.log("Training Bruch-Erkennung (nur Meldung, Median minBuyout letzte 3 Tage gegen 7 Tage davor, ab 60 % der Items): "
+                     + ("; ".join(f"{b['klasse']} {b['richtung']} {b['items']}/{b['von']} Items, Stufe-Median {b['stufe_median']}" for b in be) if be else "keine") + ".")
         if (m3.get("plan_c") or {}).get("baender"):
             import plan_c
             self.log(plan_c.zeile(m3["plan_c"]))
@@ -476,6 +480,14 @@ class Training:
                 raise
             except Exception as e:  # noqa: BLE001
                 self.log(f"Training: Treffer Betrieb – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne.")
+        if kl:                                                               # GEHIRN-KRAEUTER1 C: neue Brüche je Warengruppe nur MELDEN
+            try:
+                import brueche
+                m3["bruch_erkennung"] = brueche.erkennen(faelle_h, kl, neuester)
+            except MemoryError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.log(f"Training: Bruch-Erkennung – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne.")
         schritt("rest")
         m3["laufzeit_s"] = lz
         m3["speicher_mb"] = sp
