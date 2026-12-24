@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import time
 
+import brueche as br
 import hist_train as ht
 
 PRUEFMENGE = {"version": 1, "von": 1796299200, "bis": 1796428800}   # 03.12.2026 12:00 UTC bis 05.12.2026 00:00 UTC (Horde 7d vollständig, Bericht 0742)
@@ -61,7 +62,7 @@ def param_vorhersage(f, par: dict, kl: dict | None = None) -> float:
     return ht.vorhersage3(f[2], f[3], f[4], tuple(w))
 
 
-def kandidat(lern: list, wahl: list, kl: dict | None = None) -> dict:
+def kandidat(lern: list, wahl: list, kl: dict | None = None, brueche: list | None = None) -> dict:
     """Allgemeine Gewichte auf dem Lern-Teil; je Gruppe (Band×Dichte) eigene, wenn ≥ GRUPPE_LERN Lernfälle UND auf dem WAHL-Teil (≥ GRUPPE_WAHL_N) besser
     in Median und Mittel als die allgemeinen."""
     w = ht.waehle(lern)
@@ -108,10 +109,11 @@ def kandidat(lern: list, wahl: list, kl: dict | None = None) -> dict:
     # Beurteilt wird danach auf der festen Menge (Regel E unverändert).
     klassen = {}
     if kl:
+        ab = br.klassen_ab(brueche or [])                              # GEHIRN-KRAEUTER1 B: betroffene Items nur ab Bruch + 24 Std.
         alle_c: dict[str, list] = {}
         for f in lern + wahl:
             c = kl.get(f[1])
-            if c and f[6]:
+            if c and f[6] and f[0] >= ab.get(c, {}).get(f[1], 0):
                 alle_c.setdefault(c, []).append(f)
         for c in sorted(set(kl.values())):
             fs = alle_c.get(c, [])
@@ -120,7 +122,8 @@ def kandidat(lern: list, wahl: list, kl: dict | None = None) -> dict:
                 continue
             m_ohne = ht.kennz([ht._fehler(param_vorhersage(f, out, kl), f[6]) for f in fs])
             beste = None
-            for w_c in (ht.W_START, tuple(NUR_MB)):
+            wahl_c = (ht.W_START, tuple(NUR_MB)) + ((tuple(ht.waehle(fs)),) if c in ab else ())   # B: nach Bruch auch gelernt
+            for w_c in wahl_c:
                 probe = dict(out, klassen={c: list(w_c)})
                 m = ht.kennz([ht._fehler(param_vorhersage(f, probe, kl), f[6]) for f in fs])
                 if ht.besser(m, m_ohne) and (beste is None or (m["median"], m["mittel"]) < (beste[1]["median"], beste[1]["mittel"])):
@@ -232,12 +235,19 @@ def schwach_zeile(zeilen: list[dict]) -> str:
 
 
 def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: list | None = None, pm: dict = PRUEFMENGE,
-         rf: tuple | None = None) -> dict:
-    """Ein Training auf der festen Menge. alt_fest = "fest" aus dem letzten training.json (Einstellung im Betrieb, zuletzt gute)."""
+         rf: tuple | None = None, brueche: list | None = None) -> dict:
+    """Ein Training auf der festen Menge. alt_fest = "fest" aus dem letzten training.json (Einstellung im Betrieb, zuletzt gute).
+    brueche: GEHIRN-KRAEUTER1 B (None = aus strukturbrueche.json)."""
     alt_fest = alt_fest or {}
     t_teilen = time.monotonic()
+    brueche = br.laden() if brueche is None else brueche
     lern, wahl, pruef = teile(faelle, pm, rf)
-    out = {"version": pm["version"], "von": pm["von"], "bis": pm["bis"], "lern": len(lern), "wahl": len(wahl), "pruef": len(pruef)}
+    n_l, n_w = len(lern), len(wahl)
+    if brueche:                                                         # B: Fälle [Bruch; Bruch + 7 Tage) betroffener Items nicht lernen/wählen
+        lern = [f for f in lern if not br.im_fenster(f, brueche)]
+        wahl = [f for f in wahl if not br.im_fenster(f, brueche)]
+    out = {"version": pm["version"], "von": pm["von"], "bis": pm["bis"], "lern": len(lern), "wahl": len(wahl), "pruef": len(pruef),
+           "bruch": {"brueche": len(brueche), "ausgelassen": n_l + n_w - len(lern) - len(wahl)}}
     gleiche_menge = alt_fest.get("version") == pm["version"]
     betrieb = alt_fest.get("betrieb") if gleiche_menge and alt_fest.get("betrieb") else dict(START)
     gut = alt_fest.get("zuletzt_gut") if gleiche_menge and alt_fest.get("zuletzt_gut") else dict(betrieb)
@@ -253,7 +263,7 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
         uhr[0] = jetzt
     out["dauer_s"] = dauer
     schritt("teilen")
-    k = kandidat(lern, wahl, kl)
+    k = kandidat(lern, wahl, kl, brueche)
     schritt("kandidat_wahl")
     m_k, m_b, m_s = messen(pruef, k, kl), messen(pruef, betrieb, kl), messen(pruef, START, kl)
     schritt("messen")
@@ -272,7 +282,7 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
     schritt("schwachstellen")
     if allianz:                                                          # F: nur messen
         vor = [f for f in allianz if f[0] + 25 * H < pm["von"]]
-        k_a = kandidat(lern + vor, wahl, kl)
+        k_a = kandidat(lern + vor, wahl, kl, brueche)
         out["allianz"] = {"lernfaelle": len(vor), "kandidat": k_a, "mess": messen(pruef, k_a, kl)}
         schritt("allianz")
     return out
@@ -290,6 +300,8 @@ def zeile(f: dict) -> str:
          + (f"; Warengruppen eigen: " + ", ".join(f"{c} {w}" for c, w in sorted((f["kandidat"].get("klassen") or {}).items()))
             if (f.get("kandidat") or {}).get("klassen") else "")
          + f"; {'ÜBERNOMMEN' if f['uebernommen'] else 'Betrieb bleibt'} ({f['grund']})" + ("; Rückweg zur zuletzt guten Einstellung" if f.get("rueckweg") else ""))
+    if (f.get("bruch") or {}).get("brueche"):                           # GEHIRN-KRAEUTER1 B
+        z += f"; Strukturbrüche {f['bruch']['brueche']} (Fälle im Bruch-Fenster nicht gelernt: {f['bruch']['ausgelassen']})"
     if f.get("allianz"):
         z += f"; mit Allianz ({f['allianz']['lernfaelle']} Lernfälle, nur gemessen) {pz(f['allianz']['mess']['gesamt']['median'])} %"
     return z + "."
