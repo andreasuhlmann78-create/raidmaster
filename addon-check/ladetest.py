@@ -445,8 +445,12 @@ def load_test(path):
         from lupa.lua51 import LuaRuntime  # noqa: F401
     except ImportError:
         return [("SKIP", "lupa fehlt – Ladetest übersprungen")]
+    with zipfile.ZipFile(path) as z:
+        return _load_zip(z)
+
+
+def _load_zip(z):
     res = []
-    z = zipfile.ZipFile(path)
     names = [n for n in z.namelist() if not n.endswith("/")]
     lower = {n.lower(): n for n in names}
     tocs_all = [n for n in names if n.lower().endswith(".toc") and n.count("/") == 1]

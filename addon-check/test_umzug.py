@@ -21,7 +21,9 @@ def git(cwd, *a):
 
 class Umzug(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.tmp = Path(work.name)
         self.src, self.ziel = self.tmp / "rm", self.tmp / "betrieb"
         self.ziel.mkdir()
         for p, t in {"auftraege/RaidMaster/offen.txt": "a\n", "berichte/X/b ü.txt": "b\n", "shared/wissen/entscheide.md": "c\n",
@@ -30,15 +32,17 @@ class Umzug(unittest.TestCase):
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(t, encoding="utf-8")
         git(self.tmp, "init", "-q", str(self.src))
+        git(self.src, "config", "core.autocrlf", "false")
         git(self.src, "add", "-A")
         git(self.src, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "s")
         (self.src / "auftraege/RaidMaster/offen.txt").write_text("NICHT COMMITTET\n")         # Arbeitsordner zählt nicht, nur der Stand
 
-    def tearDown(self):
-        shutil.rmtree(self.tmp)
-
     def lauf(self, *a, env=None):
-        return subprocess.run(["bash", str(SKRIPT), str(self.src), str(self.ziel), *a], capture_output=True, text=True, env=env)
+        r = subprocess.run(["bash", "-s", "--", self.src.as_posix(), self.ziel.as_posix(), *a],
+                              input=SKRIPT.read_text(encoding="utf-8").encode("utf-8"), capture_output=True, env=env)
+        r.stdout = r.stdout.decode("utf-8")
+        r.stderr = r.stderr.decode("utf-8")
+        return r
 
     def test_kopie_und_pruefsummen(self):
         r = self.lauf()
@@ -60,13 +64,13 @@ class Umzug(unittest.TestCase):
         self.assertIn("UMZUG OK 5 Dateien", r.stdout)
 
     def test_ziel_veraendert_rot(self):
-        env = dict(os.environ, UMZUG_TEST_HAKEN=f"echo kaputt >> '{self.ziel}/wissen/entscheide.md'")
+        env = dict(os.environ, UMZUG_TEST_HAKEN=f"echo kaputt >> '{self.ziel.as_posix()}/wissen/entscheide.md'")
         r = self.lauf(env=env)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("UMZUG FEHLER", r.stderr)
 
     def test_datei_fehlt_rot(self):
-        env = dict(os.environ, UMZUG_TEST_HAKEN=f"rm '{self.ziel}/berichte/X/b ü.txt'")
+        env = dict(os.environ, UMZUG_TEST_HAKEN=f"rm '{self.ziel.as_posix()}/berichte/X/b ü.txt'")
         r = self.lauf(env=env)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("1 fehlen", r.stderr)
@@ -77,13 +81,13 @@ class BetriebDir(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         try:
             env = dict(os.environ, BETRIEB_DIR=str(tmp))
-            r = subprocess.run([sys.executable, "-I", str(HERE / "testberichte.py"), "--nur-auswerten"], capture_output=True, text=True, env=env, cwd=str(tmp))
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(HERE / "testberichte.py"), "--nur-auswerten"], capture_output=True, text=True, env=env, cwd=str(tmp))
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue((tmp / "testberichte" / "status.md").exists())
             code = ("import sys; sys.path.insert(0, %r); import wege_check as w; print(w.WEGE)" % str(HERE))
-            r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, env=env)
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], capture_output=True, text=True, env=env)
             self.assertEqual(Path(r.stdout.strip()), (tmp / "testberichte" / "wege").resolve())
-            r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "BETRIEB_DIR"})
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "BETRIEB_DIR"})
             self.assertEqual(Path(r.stdout.strip()), ROOT / "testberichte" / "wege")       # ohne Variable wie bisher
         finally:
             shutil.rmtree(tmp)

@@ -548,7 +548,7 @@ def published_versions():
             pub.setdefault(addon.lower(), {}).setdefault(ver, set()).add(where)
 
     try:
-        out = subprocess.run(["git", "-C", str(ROOT), "log", "--all", "--name-only", "--format="],
+        out = subprocess.run(["git", "-C", str(ROOT), "log", "--all", "--no-renames", "--name-only", "--format="],
                              capture_output=True, text=True, timeout=120).stdout
     except Exception:
         out = ""
@@ -595,8 +595,8 @@ def published_versions():
 def zip_fingerprint(data):
     import io
     try:
-        z = zipfile.ZipFile(io.BytesIO(data) if isinstance(data, bytes) else data)
-        return {n: sha(z.read(n)) for n in z.namelist() if not n.endswith("/")}
+        with zipfile.ZipFile(io.BytesIO(data) if isinstance(data, bytes) else data) as z:
+            return {n: sha(z.read(n)) for n in z.namelist() if not n.endswith("/")}
     except Exception:
         return None
 
@@ -718,14 +718,18 @@ def check_zip(path, shared_ref=None, dev_max=None):
     """Prüft eine Addon-ZIP. Rückgabe: Liste (level, text) mit level 'FEHLER' | 'WARNUNG' | 'OK'."""
     path = Path(path)
     shared_ref = shared_ref if shared_ref is not None else load_shared()
-    res = []
-    err = lambda t: res.append(("FEHLER", t))
-    warn = lambda t: res.append(("WARNUNG", t))
-
     try:
         z = zipfile.ZipFile(path)
     except zipfile.BadZipFile:
         return [("FEHLER", "keine gültige ZIP-Datei")]
+    with z:
+        return _check_open_zip(z, path, shared_ref, dev_max)
+
+
+def _check_open_zip(z, path, shared_ref, dev_max):
+    res = []
+    err = lambda t: res.append(("FEHLER", t))
+    warn = lambda t: res.append(("WARNUNG", t))
     names = [n for n in z.namelist() if not n.endswith("/")]
     lower = {n.lower(): n for n in names}
     tocs = [n for n in names if n.lower().endswith(".toc")]
@@ -940,13 +944,14 @@ def dev_versions(zips):
             z = zipfile.ZipFile(p)
         except zipfile.BadZipFile:
             continue
-        for n in z.namelist():
-            base = n.rsplit("/", 1)[-1]
-            if SHARED.get(base) == "version":
-                data = z.read(n)
-                v = lua_version_const(data.decode("utf-8", "replace"))
-                if v is not None and (base not in best or v > best[base][0]):
-                    best[base] = (v, sha(data))
+        with z:
+            for n in z.namelist():
+                base = n.rsplit("/", 1)[-1]
+                if SHARED.get(base) == "version":
+                    data = z.read(n)
+                    v = lua_version_const(data.decode("utf-8", "replace"))
+                    if v is not None and (base not in best or v > best[base][0]):
+                        best[base] = (v, sha(data))
     return best
 
 
@@ -1015,7 +1020,7 @@ def run_game_tests():
         return "skip", ["nicht ausgeführt – lupa fehlt (pip install lupa); im GitHub-Lauf werden sie ausgeführt"]
     code, tails = 0, []
     for t in ALL_TESTS:
-        r = subprocess.run([sys.executable, "-I", str(t)], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(t)], capture_output=True, encoding="utf-8", errors="backslashreplace")
         out = (r.stdout + r.stderr).strip().splitlines()
         tails.append(out[-1] if out else f"{t.name}: keine Ausgabe")
         code = code or r.returncode
