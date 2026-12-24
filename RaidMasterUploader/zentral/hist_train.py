@@ -328,6 +328,34 @@ def treffer(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None, pre
     return out
 
 
+def treffer_betrieb(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None) -> dict:
+    """GEHIRN-KRAEUTER1 A: Treffer mit GENAU den Gewichten des Betriebs (gehirn.modell3_par: feste Menge, Lage, Warengruppe, Band×Dichte, PLAN-C1,
+    SCHUTZ-M7-1; gehirn.w_waehlen). Nicht übernommen -> Startwerte. Lage aus der Dichte des Falls, m7 aus dem Fall. Gesamt und je Warengruppe."""
+    n = len(faelle)
+    pruef = [f for f in faelle[(2 * n) // 3:] if f[6]]
+    par = dict(gehirn.B3_START)
+    gehirn.modell3_par(m3, par, [], "", log=lambda x: None)
+    kje = par.get("klasse_je_item") or {}
+
+    def v(f):
+        mb, m24, m7 = f[2], f[3], f[4]
+        if par["unter"] and mb < gehirn.B3_UNTER:
+            return float(mb)
+        if not par.get("w"):
+            return par["a"] * mb + (1 - par["a"]) * m24
+        w = gehirn.w_waehlen(par, f[1], mb, f[5], f[10], m7)
+        return w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
+    out = {"gesamt": anteile([_fehler(v(f), f[6]) for f in pruef]), "modell3": bool(par.get("w")), "klassen_im_betrieb": sorted(set(kje.values()))}
+    if kl:
+        je: dict[str, list] = {}
+        for f in pruef:
+            c = kl.get(f[1])
+            if c:
+                je.setdefault(c, []).append(f)
+        out["je_klasse"] = {c: anteile([_fehler(v(f), f[6]) for f in je[c]]) for c in sorted(je)}
+    return out
+
+
 def treffer_zeile(t: dict) -> str:
     """Eine Protokollzeile zu TRAIN-TREFFER (Prozent mit 1 Stelle)."""
     if not t.get("gemessen"):
@@ -336,15 +364,19 @@ def treffer_zeile(t: dict) -> str:
     def pz(a):
         return "/".join("–" if a[str(round(g * 100))] is None else f"{a[str(round(g * 100))] * 100:.1f}" for g in TREFFER_GRENZEN) + " %"
 
-    def ap(p):
-        return f"alt {pz(p['alt'])} -> gelernt {pz(p['gelernt'])}"
+    b = t.get("betrieb") or {}
+
+    def ap(p, bp=None):
+        return f"alt {pz(p['alt'])} -> gelernt {pz(p['gelernt'])}" + (f" -> Betrieb {pz(bp)}" if bp else "")
     g = t["gesamt"]
-    z = f"Training Treffer (Prüf-Drittel, Anteil innerhalb ±5/±10/±20/±50 % des Preises +24 Std.): alle {g['alt']['n']} Fälle {ap(g)}"
+    z = f"Training Treffer (Prüf-Drittel, Anteil innerhalb ±5/±10/±20/±50 % des Preises +24 Std.): alle {g['alt']['n']} Fälle {ap(g, b.get('gesamt'))}"
     if "wenig_preise" in t:
         z += f"; Items mit < {WENIG_PREISE} Preisen {t['wenig_preise']['alt']['n']} Fälle {ap(t['wenig_preise'])}"
     if t.get("je_klasse"):
-        z += "; je Warengruppe (±10 %, alt -> gelernt): " + ", ".join(
-            f"{c} {p['alt']['n']}: " + ("–" if p["alt"]["10"] is None else f"{p['alt']['10'] * 100:.1f} -> {p['gelernt']['10'] * 100:.1f} %")
+        bk = b.get("je_klasse") or {}
+        z += "; je Warengruppe (±10 %, alt -> gelernt" + (" -> Betrieb" if bk else "") + "): " + ", ".join(
+            f"{c} {p['alt']['n']}: " + ("–" if p["alt"]["10"] is None else f"{p['alt']['10'] * 100:.1f} -> {p['gelernt']['10'] * 100:.1f}"
+                                         + (f" -> {bk[c]['10'] * 100:.1f}" if bk.get(c, {}).get("10") is not None else "") + " %")
             for c, p in t["je_klasse"].items())
     else:
         z += "; je Warengruppe: keine Klassen (fcGroups fehlt)"

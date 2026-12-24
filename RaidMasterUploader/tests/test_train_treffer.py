@@ -91,7 +91,11 @@ class ImTraining(unittest.TestCase):
         t = m3["treffer"]
         self.assertTrue(t["gemessen"])
         f, info = hist_train.lies_historie(self.api, log=lambda *_: None)
+        b = t.pop("betrieb")                                                               # GEHIRN-KRAEUTER1 A: Treffer mit den Gewichten des Betriebs
         self.assertEqual(t, json.loads(json.dumps(hist_train.treffer(f, m3, {}, info["preise_je_item"]))))   # unabhängig neu gerechnet
+        self.assertEqual(b, json.loads(json.dumps(hist_train.treffer_betrieb(f, m3, {}))))
+        self.assertEqual(b["gesamt"]["n"], m3["pruef"])
+        t["betrieb"] = b
         for teil in ("alt", "gelernt"):
             a = t["gesamt"][teil]
             self.assertTrue(0 <= a["5"] <= a["10"] <= a["20"] <= a["50"] <= 1)

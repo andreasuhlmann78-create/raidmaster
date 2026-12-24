@@ -365,6 +365,50 @@ def schutz_m7(par: dict) -> int:
     return n
 
 
+def modell3_par(m3: dict, par: dict, von: list, wann: str = "", log=print) -> None:
+    """Modell-3-Teil von training_werte (Gewichte, Gruppen, Lagen, Warengruppen, m7, PLAN-C1 Sprung, SCHUTZ-M7-1) – ändert par und von.
+    Eigene Funktion, damit die Messung TRAIN-TREFFER "betrieb" genau die Werte des Betriebs nutzt (GEHIRN-KRAEUTER1). Ohne Prognose."""
+    if m3.get("uebernommen"):                                              # GEHIRN-HIST-TRAIN1: Modell 3 (w1·min + w2·m24 + w3·m7, je Gruppe)
+        def w_ok(w):
+            return (isinstance(w, list) and len(w) == 3 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in w)
+                    and abs(sum(w) - 1) < 1e-6)
+        b = m3.get("betrieb")                                              # LERNSTRATEGIE A/E: Einstellung im Betrieb laut fester Menge (Regel E)
+        if isinstance(b, dict):
+            w0, gr, la, kw = b.get("w"), b.get("gruppen") or {}, b.get("lagen") or {}, b.get("klassen") or {}
+        else:
+            w0, gr, la, kw = m3.get("w"), {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}, {}, {}
+        m7 = m3.get("m7")
+        kje = m3.get("klasse_je_item") if isinstance(m3.get("klasse_je_item"), dict) else {}
+        if (w_ok(w0) and isinstance(gr, dict) and isinstance(la, dict) and isinstance(kw, dict)
+                and all(w_ok(w) for w in list(gr.values()) + list(la.values()) + list(kw.values())) and isinstance(m7, dict)):
+            par.update({"w": [float(x) for x in w0], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
+                        "m7": {int(i): int(v) for i, v in m7.items() if str(i).isdigit() and isinstance(v, (int, float)) and v > 0},
+                        "m7_stand": int(m3.get("m7_stand") or 0)})
+            if la:
+                par["lagen"] = {k: [float(x) for x in w] for k, w in la.items() if k in ("mittel", "duenn")}
+            if kw and kje:                                                 # REGEL-E-GRUPPEN: Gewichte je Warengruppe
+                par["klassen"] = {str(k): [float(x) for x in w] for k, w in kw.items()}
+                par["klasse_je_item"] = {int(i): str(c) for i, c in kje.items() if str(i).isdigit() and str(c) in par["klassen"]}
+            von.append(f"Modell 3 {wann} UTC" + (" (feste Menge)" if isinstance(b, dict) else ""))
+        else:
+            log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
+    pc = (m3.get("plan_c") or {}).get("frei") if m3.get("uebernommen") else None   # PLAN-C1 (c): Bänder, in denen das Training "Mischung bei Sprung" freigab
+    if SCHUTZ_M7 and par.get("w") and isinstance(pc, dict):
+        frei = {b: float(g) for b, g in pc.items() if b in SPRUNG_BAENDER and isinstance(g, (int, float)) and 0 < g <= 1}
+        if frei:
+            import copy
+            par["sprung"] = frei
+            par["sprung_w"] = {k: copy.deepcopy(par[k]) for k in ("w", "gruppen", "lagen", "klassen") if k in par}
+            log(f"Gehirn: PLAN-C1 – Mischung bei Sprung FREI (Training, auf beiden Prüfmengen besser): "
+                + ", ".join(f"{b} ab |mb/m7 − 1| > {g:.0%}" for b, g in sorted(frei.items())) + "; sonst Schutz wie bisher.")
+            von.append(f"Sprung frei ({len(frei)})")
+    if SCHUTZ_M7 and par.get("w"):
+        n = schutz_m7(par)
+        log(f"Gehirn: SCHUTZ-M7-1 aktiv – {n} Gewicht(e) mit 7-Tage-Median auf \"Preis bleibt\" [1, 0, 0] gesetzt (Training kann das nicht überschreiben).")
+        if n:
+            von.append(f"Schutz m7 ({n})")
+
+
 def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
     """GEHIRN-VERLAUF1: (Werte, Herkunft) – die im Training ÜBERNOMMENEN Werte (Zweig "training"), wenn gültig und ≤ 3 Tage alt; sonst Startwerte."""
     try:
@@ -393,30 +437,9 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
         par = {"a": float(a), "unter": unter, "klemme": list(kl) if kl else None}
         von.append(f"Training {wann} UTC")
     m3 = d.get("modell3") or {}
-    if m3.get("uebernommen"):                                              # GEHIRN-HIST-TRAIN1: Modell 3 (w1·min + w2·m24 + w3·m7, je Gruppe)
-        def w_ok(w):
-            return (isinstance(w, list) and len(w) == 3 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in w)
-                    and abs(sum(w) - 1) < 1e-6)
-        b = m3.get("betrieb")                                              # LERNSTRATEGIE A/E: Einstellung im Betrieb laut fester Menge (Regel E)
-        if isinstance(b, dict):
-            w0, gr, la, kw = b.get("w"), b.get("gruppen") or {}, b.get("lagen") or {}, b.get("klassen") or {}
-        else:
-            w0, gr, la, kw = m3.get("w"), {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}, {}, {}
-        m7 = m3.get("m7")
-        kje = m3.get("klasse_je_item") if isinstance(m3.get("klasse_je_item"), dict) else {}
-        if (w_ok(w0) and isinstance(gr, dict) and isinstance(la, dict) and isinstance(kw, dict)
-                and all(w_ok(w) for w in list(gr.values()) + list(la.values()) + list(kw.values())) and isinstance(m7, dict)):
-            par.update({"w": [float(x) for x in w0], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
-                        "m7": {int(i): int(v) for i, v in m7.items() if str(i).isdigit() and isinstance(v, (int, float)) and v > 0},
-                        "m7_stand": int(m3.get("m7_stand") or 0)})
-            if la:
-                par["lagen"] = {k: [float(x) for x in w] for k, w in la.items() if k in ("mittel", "duenn")}
-            if kw and kje:                                                 # REGEL-E-GRUPPEN: Gewichte je Warengruppe
-                par["klassen"] = {str(k): [float(x) for x in w] for k, w in kw.items()}
-                par["klasse_je_item"] = {int(i): str(c) for i, c in kje.items() if str(i).isdigit() and str(c) in par["klassen"]}
-            von.append(f"Modell 3 {wann} UTC" + (" (feste Menge)" if isinstance(b, dict) else ""))
-        else:
-            log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
+    teil = []
+    modell3_par(m3, par, teil, wann, log)
+    von.extend(x for x in teil if x.startswith("Modell 3"))
     pg = (m3.get("prognose") or {}).get("gruppen") or {}                  # GEHIRN-PROGNOSE1: nur gemessene Gruppen, die "bleibt gleich" schlagen
     ok_pg = {g: z for g, z in pg.items() if isinstance(z, dict) and z.get("liefern") is True
              and all(isinstance(z.get(k), (int, float)) for k in ("s24", "s24_null", "n24")) and z["s24"] > z["s24_null"]}
@@ -425,21 +448,7 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
         von.append(f"Prognose {len(ok_pg)} Gruppe(n)")
     if not von:
         return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
-    pc = (m3.get("plan_c") or {}).get("frei") if m3.get("uebernommen") else None   # PLAN-C1 (c): Bänder, in denen das Training "Mischung bei Sprung" freigab
-    if SCHUTZ_M7 and par.get("w") and isinstance(pc, dict):
-        frei = {b: float(g) for b, g in pc.items() if b in SPRUNG_BAENDER and isinstance(g, (int, float)) and 0 < g <= 1}
-        if frei:
-            import copy
-            par["sprung"] = frei
-            par["sprung_w"] = {k: copy.deepcopy(par[k]) for k in ("w", "gruppen", "lagen", "klassen") if k in par}
-            log(f"Gehirn: PLAN-C1 – Mischung bei Sprung FREI (Training, auf beiden Prüfmengen besser): "
-                + ", ".join(f"{b} ab |mb/m7 − 1| > {g:.0%}" for b, g in sorted(frei.items())) + "; sonst Schutz wie bisher.")
-            von.append(f"Sprung frei ({len(frei)})")
-    if SCHUTZ_M7 and par.get("w"):
-        n = schutz_m7(par)
-        log(f"Gehirn: SCHUTZ-M7-1 aktiv – {n} Gewicht(e) mit 7-Tage-Median auf \"Preis bleibt\" [1, 0, 0] gesetzt (Training kann das nicht überschreiben).")
-        if n:
-            von.append(f"Schutz m7 ({n})")
+    von.extend(x for x in teil if not x.startswith("Modell 3"))
     return par, " + ".join(von)
 
 
@@ -449,6 +458,20 @@ def b3_kurz(par: dict) -> dict:
     if "m7" in par:
         k["m7_items"] = len(par["m7"])
     return k
+
+
+def w_waehlen(par: dict, iid: int, mb: float, menge, dichte: int | None, m7: float | None) -> list:
+    """Modell 3: die Gewichte, die das Gehirn für dieses Item nimmt (Reihenfolge Lage > Warengruppe > Band×Dichte > allgemein; PLAN-C1 Sprung).
+    Eine Stelle für ahl_3b und die Messung TRAIN-TREFFER "betrieb" (GEHIRN-KRAEUTER1), damit beide genau gleich wählen."""
+    import hist_train
+    la = None if dichte is None else ("duenn" if dichte <= 3 else "mittel" if dichte <= 11 else None)   # LERNSTRATEGIE A: Lage
+    kc = (par.get("klasse_je_item") or {}).get(iid)                        # REGEL-E-GRUPPEN: Warengruppe des Items (nur betroffene Gruppen)
+    gr = hist_train.gruppe(mb, menge)
+    quelle = par
+    g = (par.get("sprung") or {}).get(gr.split("|")[0])                   # PLAN-C1 (c): im freien Band bei Sprung die gelernten Gewichte (ohne Schutz)
+    if g and m7 and abs(mb / m7 - 1) > g and par.get("sprung_w"):
+        quelle = par["sprung_w"]
+    return ((quelle.get("lagen") or {}).get(la) or (quelle.get("klassen") or {}).get(kc) or (quelle.get("gruppen") or {}).get(gr) or quelle["w"])
 
 
 def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | None = None) -> int | None:
@@ -462,17 +485,8 @@ def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
     if mb is not None and par["unter"] and mb < B3_UNTER:
         return mb
     if mb is not None and par.get("w"):                                    # Modell 3 (GEHIRN-HIST-TRAIN1): Gewichte der Gruppe, sonst allgemein
-        import hist_train
-        d = (par.get("dichte") or {}).get(iid)                             # LERNSTRATEGIE A: Lage nach Stunden mit minBuyout in 24 Std.
-        la = None if d is None else ("duenn" if d <= 3 else "mittel" if d <= 11 else None)
-        kc = (par.get("klasse_je_item") or {}).get(iid)                    # REGEL-E-GRUPPEN: Warengruppe des Items (nur betroffene Gruppen)
-        gr = hist_train.gruppe(mb, t[2])
         m7 = par.get("m7", {}).get(iid)
-        quelle = par
-        g = (par.get("sprung") or {}).get(gr.split("|")[0])               # PLAN-C1 (c): im freien Band bei Sprung die gelernten Gewichte (ohne Schutz)
-        if g and m7 and abs(mb / m7 - 1) > g and par.get("sprung_w"):
-            quelle = par["sprung_w"]
-        w = ((quelle.get("lagen") or {}).get(la) or (quelle.get("klassen") or {}).get(kc) or (quelle.get("gruppen") or {}).get(gr) or quelle["w"])
+        w = w_waehlen(par, iid, mb, t[2], (par.get("dichte") or {}).get(iid), m7)
         v = w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
     else:
         v = par["a"] * mb + (1 - par["a"]) * m24 if mb is not None else float(m24)
