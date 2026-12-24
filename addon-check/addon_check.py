@@ -1020,7 +1020,13 @@ def run_game_tests():
         return "skip", ["nicht ausgeführt – lupa fehlt (pip install lupa); im GitHub-Lauf werden sie ausgeführt"]
     code, tails = 0, []
     for t in ALL_TESTS:
-        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(t)], capture_output=True, encoding="utf-8", errors="backslashreplace")
+        cmd = [sys.executable, "-I", "-X", "utf8"]
+        if sys.platform == "win32":
+            # Lua 5.1 lower() arbeitet byteweise. Windows-Codepages verfälschen UTF-8.
+            cmd.extend(["-c", "import locale,runpy,sys; sys.argv.pop(0); "
+                        "locale.setlocale(locale.LC_CTYPE,'C'); "
+                        "runpy.run_path(sys.argv[0],run_name='__main__')"])
+        r = subprocess.run([*cmd, str(t)], capture_output=True, encoding="utf-8", errors="backslashreplace")
         out = (r.stdout + r.stderr).strip().splitlines()
         tails.append(out[-1] if out else f"{t.name}: keine Ausgabe")
         code = code or r.returncode
