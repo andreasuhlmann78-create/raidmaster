@@ -73,5 +73,30 @@ class Entscheid(unittest.TestCase):
         self.assertEqual(sum(guete.fehler_masse([(f[2], f[6]) for f in t])["n"] for t in teile.values()), guete.fehler_masse([(f[2], f[6]) for f in fs])["n"])
 
 
+class Kennzahlen(unittest.TestCase):
+    def test_kauf_kennzahlen_von_hand(self):
+        fs = [fall(100, z) for z in (200, 110, 50, 100)]                             # Vorhersage 200 -> alle 4 gekauft
+        k = guete.kauf_kennzahlen(fs, lambda f: 200)
+        # Netto: 90, 4,5, −52,5, −5 -> Rendite 0,9 / 0,045 / −0,525 / −0,05 -> Median (0,045 − 0,05)/2 = −0,0025
+        self.assertEqual((k["kaeufe"], k["praezision"], k["fehlkauf"], k["rendite_median"]), (4, 0.25, 3, -0.0025))
+        self.assertEqual((k["saldo"], k["saldo_ohne_ausreisser"]), (90 + 4 - 52 - 5, 37))         # < 100 Käufe: nichts abgeschnitten
+        self.assertEqual(guete.kauf_kennzahlen(fs, lambda f: 100)["rendite_median"], None)   # keine Käufe
+
+    def test_ausreisser_je_1_prozent(self):
+        fs = [fall(100, 200) for _ in range(198)] + [fall(100, 100000), fall(100, 1)]
+        k = guete.kauf_kennzahlen(fs, lambda f: 300)
+        self.assertEqual(k["saldo_ohne_ausreisser"], 198 * 90 - 2 * 90)               # je 2 (1 % von 200) oben/unten weg: 196 × 90
+        self.assertEqual(k["saldo"], 198 * 90 + 94900 - 99)
+
+    def test_bericht_summen(self):
+        fs = [fall(100 + i, 90 + 3 * i, dichte=i % 15, iid=i % 4) for i in range(60)]
+        b = guete.bericht(fs, {"a": lambda f: f[2] * 1.3, "b": lambda f: float(f[2])}, {"gesamt": None, "lage": guete.lage})
+        self.assertEqual(sorted(b), ["gesamt", "lage"])
+        for v in ("a", "b"):
+            self.assertEqual(sum(z[v]["e24"]["n"] for z in b["lage"].values()), b["gesamt"]["alle"][v]["e24"]["n"])
+            self.assertEqual(sum(z[v]["e24"]["kaeufe"] for z in b["lage"].values()), b["gesamt"]["alle"][v]["e24"]["kaeufe"])
+        self.assertEqual(b["gesamt"]["alle"]["b"]["e24"]["kaeufe"], 0)               # "Preis bleibt" kauft nie (0,95 < 1,15)
+
+
 if __name__ == "__main__":
     unittest.main()

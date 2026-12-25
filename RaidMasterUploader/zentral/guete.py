@@ -9,6 +9,8 @@ Fall = (t, iid, mb, m24, m7, menge, z24, z48, z72, rausch, dichte) wie hist_trai
     Rendite unter 15 %), verpasst (hätte ≥ 15 % gebracht), richtig gelassen; Gewinn/Verlust je 1 Stück in Kupfer (gekauft: 0,95 × echt − Kaufpreis).
   lage(): dicht (≥ 12 Punkte im 24-Std.-Fenster) / mittel (4–11) / duenn (1–3) wie hist_fest.LAGEN.
 Alle Teilmengen summieren sich zum Gesamt (Test).
+GEHIRN-GUETE2 (1): kauf_kennzahlen() (Käufe, Präzision, Median-Rendite je Kauf, Saldo, Saldo ohne je 1 % Ausreisser oben/unten) und bericht() für das Training
+(je Gruppe und Vorhersage: Fehlermasse + Entscheid-Güte +24/+48 Std.; "Preis bleibt" und 7-Tage-Median als Grundlinie).
 """
 from __future__ import annotations
 
@@ -78,4 +80,26 @@ def je_gruppe(faelle: list, schluessel) -> dict[str, list]:
     out: dict[str, list] = {}
     for f in faelle:
         out.setdefault(schluessel(f), []).append(f)
+    return out
+
+
+def kauf_kennzahlen(faelle: list, vorhersage, h: int = 24) -> dict:
+    """Entscheid-Güte kompakt: Käufe, Präzision, Fehlkäufe, verpasst, Median-Rendite je Kauf, Saldo und Saldo ohne je 1 % Ausreisser (Kupfer, 1 Stück je Fall)."""
+    k = entscheid_guete(faelle, vorhersage, h)
+    i = FELD_ZIEL[h]
+    netto = sorted(f[i] * (1 - GEBUEHR) - f[2] for f in faelle if f[i] and f[2] and entscheid(f[2], vorhersage(f)))
+    rend = [(f[i] * (1 - GEBUEHR) - f[2]) / f[2] for f in faelle if f[i] and f[2] and entscheid(f[2], vorhersage(f))]
+    a = len(netto) // 100
+    return {"n": k["n"], "kaeufe": k["kauf"], "praezision": k["praezision_kauf"], "fehlkauf": k["fehlkauf"], "verpasst": k["verpasst"],
+            "rendite_median": round(statistics.median(rend), 4) if rend else None, "saldo": k["saldo"],
+            "saldo_ohne_ausreisser": int(round(sum(netto[a:len(netto) - a]))) if netto else 0}
+
+
+def bericht(faelle: list, vorhersagen: dict, gruppen: dict) -> dict:
+    """{Gruppenart: {Gruppe: {Vorhersage: {"fehler", "e24", "e48"}}}} – gruppen = {Art: Schlüssel-Funktion oder None (= alle)}."""
+    out = {}
+    for art, sf in gruppen.items():
+        teile = {"alle": faelle} if sf is None else je_gruppe(faelle, sf)
+        out[art] = {g: {name: {"fehler": fehler_masse([(fn(f), f[6]) for f in fs]), "e24": kauf_kennzahlen(fs, fn, 24), "e48": kauf_kennzahlen(fs, fn, 48)}
+                        for name, fn in vorhersagen.items()} for g, fs in sorted(teile.items())}
     return out

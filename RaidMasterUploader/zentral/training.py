@@ -296,6 +296,9 @@ class Training:
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
         if m3.get("treffer"):
             self.log(hist_train.treffer_zeile(m3["treffer"]))
+        if (m3.get("guete") or {}).get("gemessen"):
+            for z in hist_train.guete_zeilen(m3["guete"]):
+                self.log(z)
         if "bruch_erkennung" in m3:                                         # GEHIRN-KRAEUTER1 C (nur Meldung, nutzt nichts)
             be = m3["bruch_erkennung"]
             self.log("Training Bruch-Erkennung (nur Meldung, Median minBuyout letzte 3 Tage gegen 7 Tage davor, ab 60 % der Items): "
@@ -476,6 +479,7 @@ class Training:
         if (m3.get("treffer") or {}).get("gemessen"):                       # GEHIRN-KRAEUTER1 A: Treffer mit den Gewichten des Betriebs (nur Messung)
             try:
                 m3["treffer"]["betrieb"] = hist_train.treffer_betrieb(faelle_h, m3, kl)
+                m3["guete"] = hist_train.guete_messen(faelle_h, m3, kl)          # GEHIRN-GUETE2 (1): Fehlermasse + Entscheid-Güte, nur Messung
             except MemoryError:
                 raise
             except Exception as e:  # noqa: BLE001
