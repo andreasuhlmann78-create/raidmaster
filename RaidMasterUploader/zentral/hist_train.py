@@ -328,14 +328,10 @@ def treffer(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None, pre
     return out
 
 
-def treffer_betrieb(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None) -> dict:
-    """GEHIRN-KRAEUTER1 A: Treffer mit GENAU den Gewichten des Betriebs (gehirn.modell3_par: feste Menge, Lage, Warengruppe, Band×Dichte, PLAN-C1,
-    SCHUTZ-M7-1; gehirn.w_waehlen). Nicht übernommen -> Startwerte. Lage aus der Dichte des Falls, m7 aus dem Fall. Gesamt und je Warengruppe."""
-    n = len(faelle)
-    pruef = [f for f in faelle[(2 * n) // 3:] if f[6]]
+def betrieb_vorhersage(m3: dict):
+    """(Vorhersage-Funktion f -> Kupfer, par) mit GENAU den Gewichten des Betriebs (gehirn.modell3_par + gehirn.w_waehlen), ohne Klemme."""
     par = dict(gehirn.B3_START)
     gehirn.modell3_par(m3, par, [], "", log=lambda x: None)
-    kje = par.get("klasse_je_item") or {}
 
     def v(f):
         mb, m24, m7 = f[2], f[3], f[4]
@@ -345,6 +341,56 @@ def treffer_betrieb(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = N
             return par["a"] * mb + (1 - par["a"]) * m24
         w = gehirn.w_waehlen(par, f[1], mb, f[5], f[10], m7)
         return w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
+    return v, par
+
+
+def guete_messen(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None) -> dict:
+    """GEHIRN-GUETE2 (1): auf dem Prüf-Drittel (wie treffer) Fehlermasse und Entscheid-Güte je Warengruppe/Lage für Betrieb, "Preis bleibt",
+    7-Tage-Median und gelernt (Messgrösse). Nur Messung."""
+    import guete
+    n = len(faelle)
+    pruef = [f for f in faelle[(2 * n) // 3:] if f[6]]
+    vb, _par = betrieb_vorhersage(m3)
+    w = tuple(m3["w"]) if m3.get("w") else W_START
+    gw = {g: tuple(z["w"]) for g, z in (m3.get("gruppen") or {}).items() if z.get("genutzt") and z.get("w")}
+    vorh = {"betrieb": vb, "preis_bleibt": lambda f: float(f[2]), "m7": lambda f: float(f[4] or f[3]),
+            "gelernt": lambda f: vorhersage3(f[2], f[3], f[4], gw.get(gruppe(f[2], f[5]), w))}
+    gr = {"gesamt": None, "lage": guete.lage}
+    if kl:
+        gr["klasse"] = lambda f: kl.get(f[1], "ohne")
+    return {"gemessen": True, "pruef": len(pruef), "regel": {"gebuehr": guete.GEBUEHR, "rendite": guete.RENDITE}, **guete.bericht(pruef, vorh, gr)}
+
+
+def guete_zeilen(g: dict) -> list[str]:
+    """Protokoll: eine Zeile gesamt (alle Vorhersagen), eine Zeile je Warengruppe (Betrieb gegen Preis bleibt)."""
+    def pz(x):
+        return "–" if x is None else f"{x * 100:.1f}"
+
+    def gold(x):
+        return f"{x / 10000:.0f}g"
+
+    def teil(name, z):
+        f, e, e48 = z["fehler"], z["e24"], z["e48"]
+        return (f"{name}: Median-Fehler {pz(f['median_abs'])} %, zu hoch {pz(f['zu_hoch'])} %, Käufe {e['kaeufe']}, Präzision {pz(e['praezision'])} %, "
+                f"Rendite-Median {pz(e['rendite_median'])} %, Saldo {gold(e['saldo'])} (ohne Ausreisser {gold(e['saldo_ohne_ausreisser'])}), +48 Std. {gold(e48['saldo'])}")
+    a = g["gesamt"]["alle"]
+    z = [f"Training Güte (Prüf-Drittel {g['pruef']} Fälle; Kauf wenn 0,95 × Vorhersage ≥ 1,15 × minBuyout; Ergebnis mit minBuyout +24 Std.): "
+         + " | ".join(teil(n, a[n]) for n in ("betrieb", "preis_bleibt", "m7", "gelernt"))]
+    if "klasse" in g:
+        z.append("Training Güte je Warengruppe (Betrieb: Median-Fehler / zu hoch / Käufe / Präzision / Saldo +24 Std.; Preis bleibt: Median-Fehler): " + ", ".join(
+            f"{c} {pz(d['betrieb']['fehler']['median_abs'])}/{pz(d['betrieb']['fehler']['zu_hoch'])}/"
+            f"{d['betrieb']['e24']['kaeufe']}/{pz(d['betrieb']['e24']['praezision'])}/{gold(d['betrieb']['e24']['saldo'])}; {pz(d['preis_bleibt']['fehler']['median_abs'])}"
+            for c, d in g["klasse"].items()))
+    return z
+
+
+def treffer_betrieb(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None) -> dict:
+    """GEHIRN-KRAEUTER1 A: Treffer mit GENAU den Gewichten des Betriebs (gehirn.modell3_par: feste Menge, Lage, Warengruppe, Band×Dichte, PLAN-C1,
+    SCHUTZ-M7-1; gehirn.w_waehlen). Nicht übernommen -> Startwerte. Lage aus der Dichte des Falls, m7 aus dem Fall. Gesamt und je Warengruppe."""
+    n = len(faelle)
+    pruef = [f for f in faelle[(2 * n) // 3:] if f[6]]
+    v, par = betrieb_vorhersage(m3)
+    kje = par.get("klasse_je_item") or {}
     out = {"gesamt": anteile([_fehler(v(f), f[6]) for f in pruef]), "modell3": bool(par.get("w")), "klassen_im_betrieb": sorted(set(kje.values()))}
     if kl:
         je: dict[str, list] = {}

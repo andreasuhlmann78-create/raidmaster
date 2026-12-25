@@ -92,5 +92,30 @@ class Betrieb(unittest.TestCase):
         self.assertNotIn("Betrieb", hist_train.treffer_zeile(t))               # ältere Ergebnisse ohne Betrieb: Zeile wie bisher
 
 
+class Guete(Betrieb):
+    def test_guete_messen(self):
+        g = hist_train.guete_messen(self.f, m3(), self.kl)
+        self.assertEqual((g["gemessen"], g["pruef"], sorted(g)), (True, 5, ["gemessen", "gesamt", "klasse", "lage", "pruef", "regel"]))
+        a = g["gesamt"]["alle"]
+        self.assertEqual(sorted(a), ["betrieb", "gelernt", "m7", "preis_bleibt"])
+        self.assertEqual(a["betrieb"]["fehler"]["le10"], hist_train.treffer_betrieb(self.f, m3(), self.kl)["gesamt"]["10"])   # gleiche Vorhersage
+        self.assertEqual(a["preis_bleibt"]["e24"]["kaeufe"], 0)
+        self.assertEqual(sum(z["betrieb"]["fehler"]["n"] for z in g["klasse"].values()), a["betrieb"]["fehler"]["n"])
+        self.assertEqual(sorted(g["lage"]), ["dicht", "duenn"])
+        z = hist_train.guete_zeilen(g)
+        self.assertTrue(z[0].startswith("Training Güte (Prüf-Drittel 5 Fälle; Kauf wenn 0,95 × Vorhersage ≥ 1,15 × minBuyout"))
+        self.assertIn("betrieb: Median-Fehler 0.0 %", z[0])
+        self.assertIn("| preis_bleibt: ", z[0])
+        self.assertTrue(z[1].startswith("Training Güte je Warengruppe") and "herb " in z[1] and "misc " in z[1])
+        self.assertEqual(len(hist_train.guete_zeilen({k: v for k, v in g.items() if k != "klasse"})), 1)
+
+    def test_m7_grundlinie_und_gelernt(self):
+        f = [fall(i, ANDER, 1000, 1000, 1000, 10, 1000, 24) for i in range(6)] + [fall(20 + i, ANDER, 1000, 2000, 1300, 10, 1300, 24) for i in range(3)]
+        g = hist_train.guete_messen(f, m3(), self.kl)["gesamt"]["alle"]
+        self.assertEqual(g["m7"]["fehler"]["median_abs"], 0.0)                     # Vorhersage = m7 = 1300 = Ziel
+        self.assertEqual(g["m7"]["e24"]["kaeufe"], 3)                              # 0,95 × 1300 = 1235 ≥ 1150
+        self.assertEqual(g["gelernt"]["fehler"]["median_abs"], round(abs(0.2 * 1000 + 0.8 * 1300 - 1300) / 1300, 4))
+
+
 if __name__ == "__main__":
     unittest.main()
