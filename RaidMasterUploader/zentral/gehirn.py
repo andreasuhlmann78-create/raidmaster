@@ -69,6 +69,7 @@ MARKET_DAYS = 14
 MIN_STUNDEN = 3
 HALBWERT_MARKT = 3 * TAG
 MOND = 3.0
+GOLDGRENZE = 2_147_483_647                    # STARTPREISE2: höchster Goldbetrag in WoW Classic (2^31 − 1 Kupfer = 214 748 g) – teurer ist nie kaufbar
 UNBEKANNT_MENGE = -1                         # history ohne q -> Menge unbekannt (zählt als 99, nie Lockangebot)
 BAIT_QTY = 2
 BAIT_FACTOR = 0.6
@@ -143,8 +144,9 @@ _KV = re.compile(rb'\["([a-z]+)"\] = ([^,\n]*)')
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Eigene Daten
 # ---------------------------------------------------------------------------------------------------------------------------------------------
-def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
-    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> -1 (unbekannt)."""
+def lies_history(data: bytes, verworfen: dict | None = None) -> dict[int, list[tuple[int, int, int]]]:
+    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> -1 (unbekannt).
+    STARTPREISE2: ohne p > GOLDGRENZE (Platzhalter/Mondpreise, z. B. 1e10 bei Item 2521 am 23.12.) – gezählt je Item in verworfen."""
     data = data.replace(b"\r\n", b"\n")
     i = data.find(b'["data"] = {')
     if i < 0:
@@ -160,6 +162,10 @@ def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
                 t, p = int(kv[b"t"]), int(kv[b"p"])
                 q = int(kv[b"q"]) if kv.get(b"q", b"").strip() not in (b"", b"nil") else UNBEKANNT_MENGE
             except (KeyError, ValueError):
+                continue
+            if p > GOLDGRENZE:
+                if verworfen is not None:
+                    verworfen[int(m.group(1))] = verworfen.get(int(m.group(1)), 0) + 1
                 continue
             if p > 0:
                 rows.append((t, p, q))
@@ -833,7 +839,12 @@ class Gehirn:
         if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 4
                 and alt_meta.get("an_regel") == AN_REGEL and alt_meta.get("b3_werte") == b3_kurz(b3)):
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
-        hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
+        verworfen: dict[int, int] = {}
+        hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha)), verworfen) for sha in scan_shas])
+        if verworfen:                                                         # STARTPREISE2: Mondpreise nie in Prior, Param.lua oder Start.lua
+            gg = f"{GOLDGRENZE // 10000:,}".replace(",", " ")
+            self.log(f"Gehirn: {sum(verworfen.values())} eigene Preise über der Goldgrenze ({gg} g) verworfen – Items "
+                     f"{', '.join(str(i) for i in sorted(verworfen))} (nie kaufbar).")
         unpl = set(aktivitaet.unplausibel(table))
         jetzt = max(int(self.clock()), stand)
         runden = runden_im_baum(vfiles)                                       # GEHIRN-SPEICHER1: eine Datei je Runde
@@ -895,8 +906,11 @@ class Gehirn:
             wert, n, neu = eigen_teil(hist.get(iid, []), stand)
             t = table.get(iid)
             pr, w = prior(wert, n, None if neu is None else stand - neu, ahl_3c(t, unpl, iid, m24.get(iid), b3, v24.get(iid)), k / 2 if duenn(t) else k, h)
-            if pr is not None and pr > 0:
+            if pr is not None and 0 < pr <= GOLDGRENZE:                       # STARTPREISE2: zweites Netz – nie ein Wert über der Goldgrenze
                 alle[iid] = (pr, w, n)
+            elif pr is not None and pr > GOLDGRENZE:
+                verworfen[iid] = verworfen.get(iid, 0) + 1
+                self.log(f"Gehirn: Item {iid} Wert {int(pr)} über der Goldgrenze – nicht in Param.lua/Start.lua.")
         items = dict(list(alle.items())[:MAX_ITEMS])
         prog = prognose_je_item(table, unpl, m24, b3, wichtig)
         pg_sicher = {g: z for g, z in (b3.get("prognose") or {}).items()}
@@ -910,6 +924,7 @@ class Gehirn:
                 "pruefung": p,
                 "journal_runden": sorted(runden),
                 "gedaechtnis": gedaechtnis, "journal_halte_tage": JOURNAL_HALTE // TAG,
+                "ueber_goldgrenze": {str(i): n for i, n in sorted(verworfen.items())},
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle + Verlauf 24 Std. (Stufe 3b, Entscheid 05.12. 19:03)"}
         entries = dict(vfiles)
         entries[PARAM] = self.api.blob(text.encode("utf-8"))
