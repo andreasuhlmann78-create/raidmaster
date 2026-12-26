@@ -74,7 +74,7 @@ ARTEN = (("a", "Auktionen", ""), ("w", "Waren", "/commodities"))
 #   wird NICHT verworfen (Bedingung 9). Leer (nicht 0) sind weg_q/weg_ablauf_q/teil_q nur ohne Vorstand (erster Stand, ID-Liste fehlt/kaputt)
 #   oder wenn keine Klasse zählen kann (Abstand >= 12 Std.; dann auch teil_q leer, Paar nicht vergleichbar).
 # Items, die im Vorstand standen und jetzt ganz fehlen, bekommen eine Zeile mit menge 0 und ihren weg-Werten.
-# ID-Liste des letzten Stands je Haus/Art: data/forever_ah_ids/<haus>-<a|w>.ids.gz – nur id, Item, Menge, Restlaufzeit-Klasse, KEINE Preise,
+# ID-Liste des letzten Stands je Haus/Art: data/forever_ah_ids/<haus>-<a|w>.ids.gz – id, Item, Menge, Restlaufzeit-Klasse, Stückpreis (ab 1.5.223),
 #   bei jedem neuen Stand ersetzt (= immer nur der letzte Stand); älter als 13 Std. löscht jeder Lauf (danach zählt keine Klasse mehr).
 IDS_NAME = os.path.join("data", "forever_ah_ids")
 IDS_MAX_ALTER = 13 * 3600
@@ -83,7 +83,10 @@ TEIL_A_PAUSE_S = 24 * 3600
 TL_CODE = {"SHORT": 1, "MEDIUM": 2, "LONG": 3, "VERY_LONG": 4}
 KLASSE_MIN_S = {0: 0, 1: 0, 2: 30 * 60, 3: 2 * 3600, 4: 12 * 3600}       # Code -> Untergrenze Restzeit in s (0 = unbekannt: zählt nie)
 KLASSE_NAME = {1: "SHORT", 2: "MEDIUM", 3: "LONG", 4: "VERY_LONG"}
-SPALTEN_A = "median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk"
+SPALTEN_A = "median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk;weg_min;weg_median_stueck;weg_max"
+# DC-WEGPREIS1 (1.5.223): weg_min / weg_median_stueck / weg_max = Stückpreise (Kupfer) der in weg_q gezählten Angebote mit Sofortkauf
+#   (verschwunden, Restlaufzeit-Klasse konnte nicht ablaufen – "wahrscheinlich verkauft", SCHÄTZUNG). weg_median_stueck = unterer
+#   mengengewichteter Median (wie median_stueck). Leer, wenn weg_q leer ist oder keines dieser Angebote einen Sofortkauf hatte.
 
 
 def zaehlende_klassen(abstand_s: float) -> set:
@@ -111,26 +114,34 @@ def median_stueck_p15(paare: list) -> tuple:
     return _gew_median(paare, (t + 1) // 2), _gew_median(paare, (k + 1) // 2)
 
 
+ID_FORMAT = 2               # DC-WEGPREIS1 (1.5.223): + Stückpreis je Angebot; Item/Menge/Preis als 4-Byte-Zahl (vorher 8) -> 21 statt 25 Byte
+_U32 = 2 ** 32 - 1
+
+
 class IdListe:
-    """Kompakte ID-Liste eines Stands (array statt dict: ~17 Byte je Angebot)."""
+    """Kompakte ID-Liste eines Stands (array statt dict): id (8 Byte), Item (4), Menge (4), Restlaufzeit-Klasse (1), Stückpreis in Kupfer (4,
+    0 = kein Sofortkauf; über 4'294'967'295 Kupfer = 429'496 Gold wird auf diesen Wert begrenzt) = 21 Byte je Angebot."""
 
     def __init__(self):
-        self.id, self.item, self.q, self.tl = array.array("Q"), array.array("L"), array.array("L"), array.array("B")
+        self.id, self.item, self.q = array.array("Q"), array.array("I"), array.array("I")
+        self.tl, self.p = array.array("B"), array.array("I")
 
-    def add(self, aid, item, q, tl):
-        if isinstance(aid, int) and aid >= 0 and isinstance(item, int) and item >= 0:
+    def add(self, aid, item, q, tl, preis=None):
+        if isinstance(aid, int) and aid >= 0 and isinstance(item, int) and 0 <= item <= _U32:
             self.id.append(aid)
             self.item.append(item)
-            self.q.append(max(0, min(q, 2 ** 32 - 1)))
+            self.q.append(max(0, min(q, _U32)))
             self.tl.append(TL_CODE.get(tl, 0))
+            self.p.append(max(0, min(preis, _U32)) if isinstance(preis, int) else 0)
+
+    def _arrays(self):
+        return (self.id, self.item, self.q, self.tl, self.p)
 
     def sortiert(self) -> "IdListe":
         idx = sorted(range(len(self.id)), key=self.id.__getitem__)
         o = IdListe()
-        o.id = array.array("Q", (self.id[i] for i in idx))
-        o.item = array.array("L", (self.item[i] for i in idx))
-        o.q = array.array("L", (self.q[i] for i in idx))
-        o.tl = array.array("B", (self.tl[i] for i in idx))
+        for quelle, ziel in zip(self._arrays(), o._arrays()):
+            ziel.extend(quelle[i] for i in idx)
         return o
 
     def __len__(self):
@@ -140,19 +151,20 @@ class IdListe:
 def ids_schreiben(ordner: str, haus, art: str, snap: datetime, ids: IdListe) -> int:
     os.makedirs(ordner, exist_ok=True)
     pfad = os.path.join(ordner, f"{haus}-{art}.ids.gz")
-    kopf = json.dumps({"v": 1, "haus": str(haus), "art": art, "snap": _stempel(snap), "n": len(ids),
-                       "isz": [ids.id.itemsize, ids.item.itemsize, ids.q.itemsize, ids.tl.itemsize]}) + "\n"
+    kopf = json.dumps({"v": ID_FORMAT, "haus": str(haus), "art": art, "snap": _stempel(snap), "n": len(ids),
+                       "isz": [a.itemsize for a in ids._arrays()]}) + "\n"
     tmp = pfad + ".tmp"
     with gzip.open(tmp, "wb", compresslevel=6) as f:
         f.write(kopf.encode())
-        for a in (ids.id, ids.item, ids.q, ids.tl):
+        for a in ids._arrays():
             f.write(a.tobytes())
     os.replace(tmp, pfad)
     return os.path.getsize(pfad)
 
 
 def ids_lesen(ordner: str, haus, art: str):
-    """(snap, IdListe sortiert) oder (None, None) bei fehlender/kaputter Datei."""
+    """(snap, IdListe sortiert) oder (None, None) bei fehlender/kaputter Datei oder ALTEM Format (v1 ohne Preise, bis 1.5.222):
+    dann gibt es für genau einen Stand keinen Vorstand (weg-Spalten leer), danach wieder."""
     pfad = os.path.join(ordner, f"{haus}-{art}.ids.gz")
     try:
         with gzip.open(pfad, "rb") as f:
@@ -160,12 +172,14 @@ def ids_lesen(ordner: str, haus, art: str):
             rest = f.read()
         ids = IdListe()
         n, pos = kopf["n"], 0
-        for a, sz in zip((ids.id, ids.item, ids.q, ids.tl), kopf["isz"]):
+        if kopf.get("v") != ID_FORMAT or len(kopf.get("isz", [])) != len(ids._arrays()):
+            return None, None
+        for a, sz in zip(ids._arrays(), kopf["isz"]):
             if a.itemsize != sz:
                 return None, None
             a.frombytes(rest[pos:pos + n * sz])
             pos += n * sz
-        if kopf.get("haus") != str(haus) or kopf.get("art") != art or len(ids.tl) != n or pos != len(rest):
+        if kopf.get("haus") != str(haus) or kopf.get("art") != art or len(ids.p) != n or pos != len(rest):
             return None, None
         return datetime.strptime(kopf["snap"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc), ids
     except (OSError, ValueError, KeyError, EOFError, TypeError):
@@ -185,9 +199,10 @@ def ids_aufraeumen(ordner: str, jetzt: float | None = None) -> int:
     return weg
 
 
-def absatz(vor: IdListe, jetzt: IdListe, zaehlt: set | None = None) -> tuple[dict, dict, dict]:
+def absatz(vor: IdListe, jetzt: IdListe, zaehlt: set | None = None, weg_preise: dict | None = None) -> tuple[dict, dict, dict]:
     """Beide nach id sortiert. -> (weg_q, weg_ablauf_q, teil_q) je Item. Zusammenlauf in einem Durchgang.
-    zaehlt = Klassen-Codes für weg_q (Standard: alle ausser SHORT, nur für Werkzeug-Tests)."""
+    zaehlt = Klassen-Codes für weg_q (Standard: alle ausser SHORT, nur für Werkzeug-Tests).
+    weg_preise (DC-WEGPREIS1): wird gefüllt mit {item: [(stückpreis, stück)]} der in weg_q gezählten Angebote mit Sofortkauf."""
     if zaehlt is None:
         zaehlt = {2, 3, 4}
     weg, kurz, teil = {}, {}, {}
@@ -204,8 +219,11 @@ def absatz(vor: IdListe, jetzt: IdListe, zaehlt: set | None = None) -> tuple[dic
                 teil[it] = teil.get(it, 0) + d
             j += 1
         else:
-            ziel = weg if vor.tl[i] in zaehlt else kurz
+            zaehlt_weg = vor.tl[i] in zaehlt
+            ziel = weg if zaehlt_weg else kurz
             ziel[it] = ziel.get(it, 0) + vor.q[i]
+            if zaehlt_weg and weg_preise is not None and vor.p[i] > 0 and vor.q[i] > 0:
+                weg_preise.setdefault(it, []).append((vor.p[i], vor.q[i]))
         i += 1
     return weg, kurz, teil
 
@@ -237,7 +255,7 @@ def kennzahlen(eintraege, extra: dict | None = None) -> tuple[int, dict]:
                 extra["paare"].setdefault(iid, []).append((p, q))
             else:
                 extra["ohne_sk"][iid] = extra["ohne_sk"].get(iid, 0) + q
-            extra["ids"].add(a.get("id"), iid, q, a.get("time_left"))
+            extra["ids"].add(a.get("id"), iid, q, a.get("time_left"), p)
     out = {}
     for iid in angebote:
         v = preise.get(iid)
@@ -252,7 +270,7 @@ def _stempel(d: datetime) -> str:
 def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, teil_a: dict | None = None,
               kopf_a: str = "") -> tuple[str, int]:
     """Eine gzip-CSV je Haus/Art/Stand, atomar (erst .tmp, dann umbenennen). Rückgabe (Pfad, Bytes).
-    teil_a = {item: (median_stueck, p15, weg_q, weg_ablauf_q, teil_q, menge_ohne_sk)} -> neue Spalten hinten (None = leer).
+    teil_a = {item: (median_stueck, p15, weg_q, weg_ablauf_q, teil_q, menge_ohne_sk, weg_min, weg_median_stueck, weg_max)} -> neue Spalten hinten (None = leer).
     kopf_a = Zusatz für die Kopfzeile (Vorstand, Abstand, zählende Klassen)."""
     tag = os.path.join(ordner, snap.astimezone(timezone.utc).strftime("%Y-%m-%d"))
     os.makedirs(tag, exist_ok=True)
@@ -270,7 +288,7 @@ def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, 
         mn, md, mg, an = stats.get(iid, (None, None, 0, 0))
         z = f"{iid};{f(mn)};{f(md)};{mg};{an}"
         if teil_a is not None:
-            z += ";" + ";".join(f(v) for v in teil_a.get(iid, (None,) * 6))
+            z += ";" + ";".join(f(v) for v in teil_a.get(iid, (None,) * 9))
         zeilen.append(z)
     tmp = pfad + ".tmp"
     with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as f:
@@ -459,14 +477,21 @@ def teil_a_rechnen(ids_ordner: str, haus, kz: str, snap: datetime, stats: dict, 
     abstand = (snap - v_snap).total_seconds() if vor is not None else None
     zaehlt = zaehlende_klassen(abstand) if abstand is not None and abstand > 0 else set()
     gueltig = bool(zaehlt)
-    weg, ablauf, teil = absatz(vor, jetzt, zaehlt) if gueltig else ({}, {}, {})
+    weg_preise: dict = {}
+    weg, ablauf, teil = absatz(vor, jetzt, zaehlt, weg_preise) if gueltig else ({}, {}, {})
     del vor
     ids_schreiben(ids_ordner, haus, kz, snap, jetzt)
     out = {}
     for iid in set(stats) | set(weg) | set(ablauf) | set(teil):
         ms, p15 = median_stueck_p15(extra["paare"].get(iid, []))
+        wp = sorted(weg_preise.get(iid, []))
+        if wp:
+            wt = sum(q for _, q in wp)
+            wmin, wmed, wmax = wp[0][0], _gew_median(wp, (wt + 1) // 2), wp[-1][0]
+        else:
+            wmin = wmed = wmax = None
         out[iid] = (ms, p15, weg.get(iid, 0) if gueltig else None, ablauf.get(iid, 0) if gueltig else None,
-                    teil.get(iid, 0) if gueltig else None, extra["ohne_sk"].get(iid, 0))
+                    teil.get(iid, 0) if gueltig else None, extra["ohne_sk"].get(iid, 0), wmin, wmed, wmax)
     kl = ",".join(KLASSE_NAME[c] for c in sorted(zaehlt)) or "-"
     if gueltig:
         kopf = f" vorstand={_stempel(v_snap)} abstand_s={int(abstand)} zaehlt={kl}"
