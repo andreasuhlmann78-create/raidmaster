@@ -430,6 +430,7 @@ REGRESSIONEN = {
     "T-SICHER-UMZUG1-WORKFLOW": ("test_workflows_sicher", "BetriebsRepo", "test_T_SICHER_UMZUG1_WORKFLOW_privat"),
     "T-TB-QUELLE": ("test_sicher_umzug", "Umzug", "test_T_TB_QUELLE_protokoll"),
     "T-SICHER-UMZUG1-BOT": ("test_sicher_umzug", "Umzug", "test_T_SICHER_UMZUG1_BOT_privat_zuerst_dann_oeffentlich"),
+    "T-DC-WEGPREIS1": ("test_forever_ah", "TeilA", "test_T_DC_WEGPREIS1_preise_der_verkauften"),
     "T-FOREVER-AUFBEWAHRUNG1": ("test_forever_ah", "Forever", "test_T_FOREVER_AUFBEWAHRUNG1_keine_altersgrenze"),
     "T-FOREVER-PLATZ-FREI": ("test_forever_ah", "Forever", "test_platz_voll"),
     "T-FOREVER-PLATZ-MELDUNG": ("test_forever_ah", "TeilA", "test_platz_meldungen_einmal"),

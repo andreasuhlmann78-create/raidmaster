@@ -335,28 +335,28 @@ class TeilA(unittest.TestCase):
         z = self.zeilen("20261218T040222Z", "a")
         self.assertIn("Daten: Blizzard Entertainment", z[0])
         self.assertIn("Schätzung", z[0])
-        self.assertEqual(z[1], "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk")
+        self.assertEqual(z[1], "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk;weg_min;weg_median_stueck;weg_max")
         self.assertIn("vorstand=- abstand_s=- zaehlt=-", z[0])
         # erster Stand: weg-Spalten LEER; ohne Sofortkauf (id 3, 4 St.) in menge, nicht in min/median (Bedingung 2 + 3)
-        self.assertEqual(z[2:], ["2589;100;200;17;4;100;100;;;;4", "7000;300;300;3;1;300;300;;;;0"])
-        # ID-Liste: keine Preise, nur id/Item/Menge/Klasse
+        self.assertEqual(z[2:], ["2589;100;200;17;4;100;100;;;;4;;;", "7000;300;300;3;1;300;300;;;;0;;;"])
+        # ID-Liste (Format 2, DC-WEGPREIS1): id/Item/Menge/Klasse + Stückpreis, 21 Byte je Angebot
         ids_p = os.path.join(self.dir, "data", "forever_ah_ids", "113-a.ids.gz")
         with gzip.open(ids_p, "rb") as f:
             kopf = json.loads(f.readline())
             rest = f.read()
         self.assertEqual(kopf["n"], 5)
         self.assertEqual(len(rest), 5 * sum(kopf["isz"]))
+        self.assertEqual((kopf["v"], kopf["isz"]), (2, [8, 4, 4, 1, 4]))
         snap, ids = self.m.ids_lesen(os.path.join(self.dir, "data", "forever_ah_ids"), 113, "a")
         self.assertEqual(list(ids.id), [1, 2, 3, 4, 5])
         self.assertEqual(list(ids.q), [10, 2, 4, 1, 3])
-        for preis in (1000, 600, 200, 900):
-            self.assertNotIn(preis, list(ids.q) + list(ids.item))
+        self.assertEqual(list(ids.p), [100, 300, 0, 200, 300])        # Stückpreis: 1000/10, 600/2, ohne Sofortkauf 0, 200/1, 900/3
         # zweiter Stand 1 Std. später
         self.stand(r1["zustand"], LM2, A2, W2)
         z = self.zeilen("20261218T050225Z", "a")
-        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;10;2;0;4", "7000;;;0;0;;;3;0;0;0"])
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;10;2;0;4;100;100;100", "7000;;;0;0;;;3;0;0;0;300;300;300"])
         w = self.zeilen("20261218T050225Z", "w")
-        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;1;0;8;0"])
+        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;1;0;8;0;351;351;351"])
         self.assertIn("vorstand=20261218T040222Z abstand_s=3603 zaehlt=LONG,VERY_LONG", z[0])
         self.assertIn("Teil A: Vorstand 20261218T040222Z (Abstand 1.00 Std., zählt LONG,VERY_LONG), weg 13 St., weg_ablauf 2 St., teil 0 St.",
                       "\n".join(self.log))
@@ -368,16 +368,16 @@ class TeilA(unittest.TestCase):
         self.stand(r["zustand"], LM9, A2, W2)
         z = self.zeilen("20261218T090225Z", "a")
         self.assertIn("abstand_s=14400 zaehlt=VERY_LONG", z[0])
-        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;0;12;0;4", "7000;;;0;0;;;0;3;0;0"])
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;0;12;0;4;;;", "7000;;;0;0;;;0;3;0;0;;;"])
         w = self.zeilen("20261218T090225Z", "w")
-        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;0;1;8;0"])
+        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;0;1;8;0;;;"])
 
     def test_abstand_12std_leer(self):
         r = self.stand({}, LM1, A1, W1)
         self.stand(r["zustand"], "Fri, 18 Dec 2026 16:02:22 GMT", A2, W2)     # genau 12 Std.: VERY_LONG (> 12 Std.) kann nicht mehr zählen
         z = self.zeilen("20261218T160222Z", "a")
         self.assertIn("abstand_s=43200 zaehlt=-", z[0])
-        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;;;;4"])
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;;;;4;;;"])
         self.assertIn("keine Klasse kann zählen", "\n".join(self.log))
 
     def test_klassen_grenzen(self):
@@ -587,6 +587,45 @@ class TeilA(unittest.TestCase):
                 m.state.data.pop(k, None)
                 if v is not None:
                     m.state.data[k] = v
+
+    def test_T_DC_WEGPREIS1_preise_der_verkauften(self):
+        """weg_min / weg_median_stueck (unterer, mengengewichtet) / weg_max nur aus den in weg_q gezählten Angeboten mit Sofortkauf."""
+        m = self.m
+        v, j = m.IdListe(), m.IdListe()
+        # Item 9: verkauft (LONG) 3×50, 1×80, 5×60; abgelaufen-möglich (MEDIUM bei 1 Std.) 2×10 zählt NICHT; ohne Sofortkauf (LONG) 4 St. ohne Preis
+        for aid, q, tl, pr in ((1, 3, "LONG", 50), (2, 1, "VERY_LONG", 80), (3, 5, "LONG", 60), (4, 2, "MEDIUM", 10), (5, 4, "LONG", None)):
+            v.add(aid, 9, q, tl, pr)
+        v.add(6, 7, 1, "LONG", None)                                        # Item 7: nur ohne Sofortkauf verschwunden
+        wp = {}
+        weg, ablauf, teil = m.absatz(v.sortiert(), j.sortiert(), m.zaehlende_klassen(3603), wp)
+        self.assertEqual((weg, ablauf), ({9: 13, 7: 1}, {9: 2}))
+        self.assertEqual(sorted(wp[9]), [(50, 3), (60, 5), (80, 1)])
+        self.assertNotIn(7, wp)
+        # gewichteter unterer Median über 9 Stück: Stelle 5 -> 50,50,50,60,60 -> 60
+        o = m.IdListe()
+        extra = {"ids": o, "paare": {}, "ohne_sk": {}}
+        ordner = os.path.join(self.dir, "ids")
+        m.ids_schreiben(ordner, 113, "a", NOW - timedelta(hours=1), v.sortiert())
+        ta, txt, kopf = m.teil_a_rechnen(ordner, 113, "a", NOW, {}, extra)
+        self.assertEqual(ta[9][6:], (50, 60, 80))
+        self.assertEqual(ta[7][2], 1)
+        self.assertEqual(ta[7][6:], (None, None, None))                   # weg_q 1, aber ohne Preis -> leer
+        self.assertIn("zaehlt=LONG,VERY_LONG", kopf)
+
+    def test_altes_id_format_ein_stand_ohne_vorstand(self):
+        m = self.m
+        o = os.path.join(self.dir, "data", "forever_ah_ids")
+        os.makedirs(o)
+        import array as arr
+        with gzip.open(os.path.join(o, "113-a.ids.gz"), "wb") as f:           # Format 1 (bis 1.5.222): 4 Felder, 8-Byte-Item/Menge
+            f.write(b'{"v":1,"haus":"113","art":"a","snap":"20261218T040222Z","n":1,"isz":[8,8,8,1]}\n')
+            for t, w in (("Q", 1), ("L", 2589), ("L", 10), ("B", 3)):
+                f.write(arr.array(t, [w]).tobytes())
+        self.assertEqual(m.ids_lesen(o, 113, "a"), (None, None))
+        self.assertEqual(m.IdListe()._arrays()[4].itemsize, 4)
+        g = m.IdListe()
+        g.add(1, 9, 1, "LONG", 2 ** 40)                                       # sehr hoher Preis wird begrenzt, kein Fehler
+        self.assertEqual(g.p[0], 2 ** 32 - 1)
 
     def test_lauf_zeiten(self):
         zs = self.m.LAUF_ZEITEN
