@@ -108,6 +108,18 @@ class Basis(unittest.TestCase):
         return items, zeilen[1].split("\t")
 
 
+class ZentralFelder(unittest.TestCase):
+    """UP-HERKUNFT1: zentral_felder zählt nur Items mit Bits ≠ 0 und mindestens einem gefüllten Feld ohne Bit."""
+    def test_zaehlung(self):
+        voll = (1, 2, 3, 4, 5, 6, 7, 8)
+        self.assertEqual(fremd.zentral_felder({1: voll}, {1: 255}), 0)                       # alles aus Forever
+        self.assertEqual(fremd.zentral_felder({1: voll}, {1: 255 - 32}), 1)                  # med30 aus Zentral
+        self.assertEqual(fremd.zentral_felder({1: (1, 2, 3, None, None, None, None, None)}, {1: 7}), 0)   # Rest leer -> zählt nicht
+        self.assertEqual(fremd.zentral_felder({1: voll}, {1: 0}), 0)                         # ganz Zentral -> zählt bei "zentral", nicht hier
+        self.assertEqual(fremd.zentral_felder({1: (1, 2, 3, None, None, None, None, 9)}, {1: 7}), 1)      # nur Absatz aus Zentral
+        self.assertEqual(fremd.zentral_felder({}, {5: 7}), 0)                                # Item fehlt -> kein Fehler
+
+
 class Mischen(Basis):
     def test_felder_je_quelle_und_bits(self):
         self.forever()
@@ -126,13 +138,20 @@ class Mischen(Basis):
         for name in ("AHledger", "ahledger"):                         # gemischte Datei: keine Quelle genannt
             self.assertNotIn(name, self.lua_text())
         self.assertEqual(self.st["fremd"]["forever_status"], "gemischt")
-        self.assertTrue(any("3 Items daraus, 1 aus der Zentral-Tabelle" in x for x in self.f.logs), self.f.logs)
+        # UP-HERKUNFT1: 2589 (med7.. und Absatz aus Zentral) und 2592 (Median usw. aus Zentral) zählen, 7777 (nur Forever, Rest leer) nicht
+        self.assertTrue(any("3 Items daraus (davon 2 mit einzelnen Werten wie 30-Tage-Werten/Absatz aus der Zentral-Tabelle), "
+                            "1 ganz aus der Zentral-Tabelle." in x for x in self.f.logs), self.f.logs)
+        self.assertIn("forever = 3, zentral = 1, zentral_felder = 2 }", self.lua_text())
+        self.assertTrue(any("Fremdpreise: zentrale Tabelle (Stand" in x and ") geladen (Rückfall und fehlende Werte) – 3 Items" in x
+                            for x in self.f.logs), self.f.logs)
+        self.assertFalse(any(") übernommen" in x for x in self.f.logs), self.f.logs)
 
     def test_tage_und_absatz_schalten_felder_frei(self):
         self.forever(tage=30, absatz=True)
         self.f.tick()
         items, _ = self.lua_items()
         self.assertEqual(items[2589], ["27", "33", "120", "99.9", "34", "35", "21", "41", "255"])
+        self.assertIn("zentral_felder = 1 }", self.lua_text())        # alle Felder frei: nur noch 2592 (Forever-Felder leer) mit Zentral-Werten
         self.forever(tage=7, absatz=False)
         self.clock[0] += fremd.FOREVER_PRUEF + 700
         self.assertEqual(self.f.forever_tick(self.clock[0]), "geschrieben")
@@ -163,10 +182,10 @@ class Rueckfall(Basis):
         self.f.tick()
         self.nur_zentral("keine Forever-Tabelle")
 
-    def test_stand_aelter_als_2_std(self):
+    def test_stand_aelter_als_2_5_std(self):
         self.forever(stand=int(self.clock[0]) - fremd.FOREVER_MAX - 1)
         self.f.tick()
-        self.nur_zentral("älter als 2 Std.")
+        self.nur_zentral("älter als 2,5 Std.")
 
     def test_zu_alt_zeile_hoechstens_1x_je_stunde(self):
         def anzahl():
@@ -188,7 +207,7 @@ class Rueckfall(Basis):
         self.assertEqual(anzahl(), 1)                                   # 3× neu geschrieben innerhalb 1 Std.: keine weitere Zeile
         neu_schreiben(t0 + 3600)
         self.assertEqual(anzahl(), 2)                                   # nach 1 Std. wieder
-        self.assertEqual(self.st["fremd"]["forever_status"], "Forever-Stand älter als 2 Std.")      # Logik unverändert
+        self.assertEqual(self.st["fremd"]["forever_status"], "Forever-Stand älter als 2,5 Std.")    # Logik unverändert
         self.assertNotIn("herkunft", self.lua_text())
 
     def test_andere_rueckfall_gruende_ohne_zu_alt_zeile(self):
@@ -196,7 +215,19 @@ class Rueckfall(Basis):
         self.f.tick()
         self.assertFalse(any(x.startswith("Eigene Preistabelle zu alt") for x in self.f.logs))
 
-    def test_genau_2_std_gilt_noch(self):
+    def test_gemessener_verzug_bleibt_eigene_tabelle(self):
+        # UP-HERKUNFT1 (b): vor dem nächsten Stand ist der vorige ~126,5 Min. alt -> weiter eigene Tabelle (mit 2 Std. war das Rückfall)
+        self.forever(stand=int(self.clock[0]) - int(126.5 * 60))
+        self.f.tick()
+        self.assertEqual(self.st["fremd"]["forever_status"], "gemischt")
+        self.assertIn("herkunft", self.lua_text())
+
+    def test_151_min_rueckfall(self):
+        self.forever(stand=int(self.clock[0]) - 151 * 60)               # ein Stand ausgefallen -> Rückfall wie bisher
+        self.f.tick()
+        self.nur_zentral("älter als 2,5 Std.")
+
+    def test_genau_2_5_std_gilt_noch(self):
         self.forever(stand=int(self.clock[0]) - fremd.FOREVER_MAX)
         self.f.tick()
         self.assertEqual(self.st["fremd"]["forever_status"], "gemischt")
@@ -231,8 +262,8 @@ class Rueckfall(Basis):
         self.f.tick()
         self.nur_zentral("anderer Markt")
 
-    def test_grenze_ist_2_std(self):
-        self.assertEqual(fremd.FOREVER_MAX, 2 * 3600)                     # 2 Std.
+    def test_grenze_ist_2_5_std(self):
+        self.assertEqual(fremd.FOREVER_MAX, 9000)                         # 2,5 Std.
 
     def test_vermerk_kaputt(self):
         self.zweig(fremd.FOREVER_ZWEIG, {fremd.FOREVER_TXT: forever_text(T0 - 1000), fremd.FOREVER_META: b"{kaputt"})

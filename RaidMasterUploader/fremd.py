@@ -406,7 +406,9 @@ def _num(v) -> str:
 
 
 def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, herkunft: dict | None = None) -> str:
-    """herkunft (eigene Preistabelle): {"bits": {iid: Bits}, "forever_stand", "zentral_stand", "forever", "zentral"} oder None (Datei wie bis 2.3.49)."""
+    """herkunft (eigene Preistabelle): {"bits": {iid: Bits}, "forever_stand", "zentral_stand", "forever", "zentral", "zentral_felder"} oder None
+    (Datei wie bis 2.3.49). UP-HERKUNFT1 (2.3.52): zentral_felder = Items mit Werten aus der eigenen Tabelle, bei denen mindestens ein gefülltes Feld
+    (z. B. 30-Tage-Werte, Absatz) noch aus der Zentral-Tabelle kommt. Nur Anzeige; AHS liest unbekannte Felder nicht."""
     bits = (herkunft or {}).get("bits") or {}
     out = ["-- Vom RaidMaster-Uploader geschrieben (UP-FREMD1). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt."]
     if herkunft:                                   # gemischte Datei: ohne Quellennennung
@@ -426,7 +428,8 @@ def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, herkunft: 
            ]
     if herkunft:
         out.append(f"\therkunft = {{ forever_stand = {int(herkunft.get('forever_stand') or 0)}, zentral_stand = {int(herkunft.get('zentral_stand') or 0)}, "
-                   f"forever = {int(herkunft.get('forever') or 0)}, zentral = {int(herkunft.get('zentral') or 0)} }},")
+                   f"forever = {int(herkunft.get('forever') or 0)}, zentral = {int(herkunft.get('zentral') or 0)}, "
+                   f"zentral_felder = {int(herkunft.get('zentral_felder') or 0)} }},")
     out.append("\titems = {")
     for iid in sorted(items or {}):
         z = _item_zeile(iid, items[iid])
@@ -740,7 +743,7 @@ def spread(me: str) -> int:
 # Zweig "ahledger" (und damit Verlauf/Training/Prüfstein im Server) bleibt rein.
 FOREVER_ZWEIG = "forever"
 FOREVER_TXT, FOREVER_META = "forever.txt", "forever.json"
-FOREVER_MAX = 7200                 # Forever-Stand älter als 2 Std. -> nur Zentral
+FOREVER_MAX = 9000                 # Forever-Stand älter als 2,5 Std. -> nur Zentral (2.3.52, Supervisor 26.12.: Verzug Median 66,5 Min.)
 FOREVER_ALT_MELDEN = 3600         # Zeile "Eigene Preistabelle zu alt" höchstens 1× je Stunde (nur Anzeige)
 FOREVER_PRUEF = 600                # alle 10 Min. nachsehen, ob es einen neuen Forever-Stand gibt (ein Baum-Abruf, kein AHledger-Abruf)
 FOREVER_NENNUNG = "Market data"   # gemischte Datei: Nennung neutral, ohne Quelle
@@ -749,6 +752,16 @@ FOREVER_MED7_TAGE, FOREVER_MED30_TAGE = 7, 30   # med7 bzw. med30/tief30/hoch30 
 # 16 med7, 32 med30, 64 tief30, 128 hoch30 = Wert aus der Forever-Tabelle; 0 = alles aus der Zentral-Tabelle.
 # Position in parse_table-Tupeln: 0 median, 1 min, 2 menge, 3 med7, 4 med30, 5 tief30, 6 hoch30, 7 absatz x10.
 _BIT_POS = ((1, 1), (2, 0), (4, 2), (8, 7), (16, 3), (32, 4), (64, 5), (128, 6))
+
+
+def zentral_felder(items: dict[int, tuple], bits: dict[int, int]) -> int:
+    """UP-HERKUNFT1: Zahl der Items mit Bits ≠ 0, bei denen mindestens ein GEFÜLLTES Feld ohne Bit ist (Wert aus der Zentral-Tabelle)."""
+    n = 0
+    for iid, b in bits.items():
+        r = items.get(iid)
+        if b and r and any(not (b & bit) and r[pos] is not None for bit, pos in _BIT_POS):
+            n += 1
+    return n
 
 
 def forever_parse(body: bytes, now: float) -> tuple[int, dict[int, tuple]]:
@@ -773,7 +786,7 @@ def forever_mischen(zentral: dict[int, tuple], forever: dict[int, tuple] | None,
         return zentral, {}, "Forever: anderer Markt"
     stand = int(meta.get("stand") or 0)
     if not 0 <= now - stand <= FOREVER_MAX:
-        return zentral, {}, "Forever-Stand älter als 2 Std."
+        return zentral, {}, "Forever-Stand älter als 2,5 Std."
     tage = int(meta.get("tage") or 0)
     nimm = {1, 2, 4}
     if tage >= FOREVER_MED7_TAGE:
@@ -1223,7 +1236,7 @@ class Fremd:
                 sig, fmeta, fitems = self._forever_lesen(now)
                 lua_items, bits, grund = forever_mischen(items, fitems, fmeta, now)
                 self.s["forever_sig"] = sig
-                if grund == "Forever-Stand älter als 2 Std." and now - float(self.s.get("forever_alt_gemeldet") or 0) >= FOREVER_ALT_MELDEN:
+                if grund == "Forever-Stand älter als 2,5 Std." and now - float(self.s.get("forever_alt_gemeldet") or 0) >= FOREVER_ALT_MELDEN:
                     self.s["forever_alt_gemeldet"] = int(now)
                     self.log(f"Eigene Preistabelle zu alt (Stand {time.strftime('%d.%m. %H:%M', time.localtime(int(fmeta.get('stand') or 0)))}) "
                              "– Zentral-Tabelle als Rückfall.")
@@ -1231,7 +1244,8 @@ class Fremd:
                     fst = int(fmeta.get("stand") or 0)
                     lua_stand = max(int(stand), fst)
                     herkunft = {"bits": bits, "forever_stand": fst, "zentral_stand": int(stand),
-                                "forever": sum(1 for b in bits.values() if b), "zentral": sum(1 for i in lua_items if not bits.get(i))}
+                                "forever": sum(1 for b in bits.values() if b), "zentral": sum(1 for i in lua_items if not bits.get(i)),
+                                "zentral_felder": zentral_felder(lua_items, bits)}
             except Exception as e:  # noqa: BLE001
                 lua_items, herkunft, grund = items, None, f"nicht lesbar ({net_reason(e)})"
         self.s["forever_status"] = grund
@@ -1253,9 +1267,11 @@ class Fremd:
         when = time.strftime('%d.%m. %H:%M', time.localtime(stand))
         if herkunft:
             self.log(f"Eigene Preistabelle (Stand {time.strftime('%d.%m. %H:%M', time.localtime(herkunft['forever_stand']))}): "
-                     f"{herkunft['forever']} Items daraus, {herkunft['zentral']} aus der Zentral-Tabelle.")
-        if quelle == "zentrale Tabelle":                 # UP-FREMD-ZENTRAL: Wortlaut laut Auftrag
-            self.log(f"Fremdpreise: zentrale Tabelle (Stand {when}) übernommen – {len(items)} Items, "
+                     f"{herkunft['forever']} Items daraus (davon {herkunft['zentral_felder']} mit einzelnen Werten wie 30-Tage-Werten/Absatz "
+                     f"aus der Zentral-Tabelle), {herkunft['zentral']} ganz aus der Zentral-Tabelle.")
+        if quelle == "zentrale Tabelle":                 # UP-FREMD-ZENTRAL; mit eigener Tabelle (UP-HERKUNFT1) "geladen" statt "übernommen"
+            wie = "geladen (Rückfall und fehlende Werte)" if herkunft else "übernommen"
+            self.log(f"Fremdpreise: zentrale Tabelle (Stand {when}) {wie} – {len(items)} Items, "
                      f"{'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")
         else:
             self.log(f"Fremdpreise: {len(items)} Items von AHledger – {quelle} (Stand {when}, "
