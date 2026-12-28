@@ -91,6 +91,58 @@ class Lauf(unittest.TestCase):
         self.assertEqual(r["frei"], {})
         self.assertIn("nichts frei, Schutz bleibt", pc.zeile(r))
 
+    def test_guete_im_ergebnis_und_protokoll(self):
+        # GEHIRN-DRIFT2: bei "frei" beide Kriterien im Ergebnis; Kandidat kauft die Sprünge (+16 500 Kupfer je Fall), heute keine Käufe
+        r = pc.lauf(self.daten(), ORIG, None, JETZT, PM)
+        z = r["baender"]["1g-10g"]
+        self.assertTrue(z["regel_e"] and z["guete"]["ok"] and z["frei"])
+        self.assertEqual(z["guete"]["heute"]["kaeufe"], 0)
+        self.assertEqual(z["guete"]["kandidat"]["kaeufe"], 300)
+        self.assertEqual(z["guete"]["kandidat"]["saldo"], 300 * 16500)
+        self.assertIn("Güte rollend Saldo ohne Ausreisser", pc.zeile(r))
+
+    def daten_verlust(self, anteil_schlecht):
+        """Rollend: Sprünge teils echt (Preis geht auf m7), teils Falle (Preis fällt auf 40 000) – Fehler-Median besser, Käufe aber im Verlust."""
+        rv, _rb = pc.fenster(JETZT)
+        ro = []
+        for k in range(600):
+            iid = 20000 + k
+            if k % 2:
+                ro.append(fall(rv + H + (k % 20) * H, iid, m7=51000, z=50000))
+            else:
+                schlecht = (k // 2) % 10 < anteil_schlecht
+                ro.append(fall(rv + H + (k % 20) * H, iid, m7=70000, z=40000 if schlecht else 70000))
+        return reihe(PM["von"] - 10 * 86400, 2000, True, 1) + reihe(PM["von"] + H, 600, True, 10000) + ro
+
+    def test_regel_e_ja_guete_nein_bleibt_geschuetzt(self):
+        r = pc.lauf(self.daten_verlust(6), ORIG, None, JETZT, PM)              # 60 % Fallen: 120×16 500 − 180×12 000 < 0
+        z = r["baender"]["1g-10g"]
+        self.assertTrue(z["v1"]["besser"] and z["rollend"]["besser"])            # Vorhersage-Fehler besser auf beiden Mengen
+        self.assertTrue(z["regel_e"])
+        self.assertFalse(z["guete"]["ok"])
+        self.assertEqual(z["guete"]["kandidat"]["saldo"], 120 * 16500 - 180 * 12000)
+        self.assertEqual(z["guete"]["heute"]["saldo"], 0)
+        self.assertFalse(z["frei"])
+        self.assertEqual(r["frei"], {})
+        self.assertIn("(Regel E ja, Güte nein)", pc.zeile(r))
+        self.assertIn("nichts frei, Schutz bleibt", pc.zeile(r))
+
+    def test_guete_genau_gleich_gilt_als_nicht_schlechter(self):
+        heute = {"saldo_ohne_ausreisser": 5, "kaeufe": 0}
+        import guete as gu
+        alt = gu.kauf_kennzahlen
+        try:
+            gu.kauf_kennzahlen = lambda fs, fn, h=24: dict(heute)
+            self.assertTrue(pc.guete_band([], {}, {}, 0.2, None)["ok"])
+            self.assertFalse(pc.guete_band([], {}, {}, None, None)["ok"])                 # ohne g nie frei
+        finally:
+            gu.kauf_kennzahlen = alt
+
+    def test_wenig_fallen_bleibt_frei(self):
+        r = pc.lauf(self.daten_verlust(2), ORIG, None, JETZT, PM)              # 20 % Fallen: Saldo positiv -> frei
+        self.assertTrue(r["baender"]["1g-10g"]["guete"]["ok"])
+        self.assertIn("1g-10g", r["frei"])
+
     def test_ohne_m7_gewicht_nichts_zu_gewinnen(self):
         r = pc.lauf(self.daten(), {"w": [0.1, 0.9, 0.0], "gruppen": {}}, None, JETZT, PM)
         self.assertEqual(r["frei"], {})

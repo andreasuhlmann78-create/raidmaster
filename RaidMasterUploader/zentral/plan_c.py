@@ -10,12 +10,15 @@
     n ≥ 500 mehr als 0,5 Punkte schlechter, je Menge n ≥ MIN_N). Dann steht das Band in "frei" {Band: g}; das Gehirn liest es und mischt dort bei Sprung
     (gehirn.ahl_3b) – automatisch, Meldung im Protokoll. Sonst bleibt alles wie heute.
 Zum Vergleich je Band auch "nur minBuyout" (mb). Prüfstein AHledger (G-4) wird aus auswertung/gehirn.json je Lage × Band mitgeführt (nur gemeldet).
+(d) GEHIRN-DRIFT2 (Supervisor 28.12.): frei wird ein Band nur, wenn ZUSÄTZLICH auf der rollenden Menge die Entscheid-Güte (guete.kauf_kennzahlen +24 Std.,
+    Saldo ohne je 1 % Ausreisser) mit dem Kandidaten NICHT schlechter ist als heute (Schutz). Beide Kriterien stehen je Band im Ergebnis und im Protokoll.
 """
 from __future__ import annotations
 
 import copy
 
 import gehirn
+import guete
 import hist_fest as hf
 import hist_train as ht
 
@@ -95,6 +98,18 @@ def regel_e(kand: dict, heute: dict, kand_lage: dict, heute_lage: dict) -> tuple
     return True, f"Median {kand['median'] * 100:.2f} % gegen heute {heute['median'] * 100:.2f} %"
 
 
+def guete_band(fs: list, schutz: dict, orig: dict, g, kl) -> dict:
+    """GEHIRN-DRIFT2: Entscheid-Güte (+24 Std.) heute gegen Kandidat auf den Fällen eines Bands; ok = Saldo ohne Ausreisser nicht schlechter."""
+    heute = guete.kauf_kennzahlen(fs, lambda f: vorhersage(f, schutz, orig, None, kl))
+    if g is None:
+        return {"heute": heute, "kandidat": None, "ok": False, "grund": "kein g"}
+    kand = guete.kauf_kennzahlen(fs, lambda f: vorhersage(f, schutz, orig, g, kl))
+    ok = kand["saldo_ohne_ausreisser"] >= heute["saldo_ohne_ausreisser"]
+    grund = (f"Saldo ohne Ausreisser {kand['saldo_ohne_ausreisser'] / 10000:.0f} g {'≥' if ok else '<'} heute {heute['saldo_ohne_ausreisser'] / 10000:.0f} g "
+             f"(Käufe {kand['kaeufe']} gegen {heute['kaeufe']})")
+    return {"heute": heute, "kandidat": kand, "ok": ok, "grund": grund}
+
+
 def lauf(faelle: list, betrieb: dict | None, kl: dict | None, jetzt: float, pm: dict | None = None, ahl: dict | None = None) -> dict:
     """Ergebnis für training.json m3["plan_c"]. betrieb = Einstellung im Betrieb (feste Menge); ohne -> Startwerte."""
     pm = pm or hf.PRUEFMENGE
@@ -117,7 +132,7 @@ def lauf(faelle: list, betrieb: dict | None, kl: dict | None, jetzt: float, pm: 
                 if m is not None and (m_best is None or m <= m_best + 1e-12):
                     g_best, m_best = g, m
         z = {"g": g_best, "wahl_n": len(wb)}
-        oks = []
+        oks, ro_band = [], []
         for name, menge in (("v1", v1), ("rollend", ro)):
             fs = [f for f in menge if band(f) == b]
             heute = _messen(fs, schutz, orig, None, kl)
@@ -127,9 +142,13 @@ def lauf(faelle: list, betrieb: dict | None, kl: dict | None, jetzt: float, pm: 
                          if g_best is not None else (False, "kein g (zu wenige Wahl-Fälle)"))
             z[name] = {"heute": heute, "mb": mb, "kandidat": kand, "besser": ok, "grund": grund}
             oks.append(ok)
+            if name == "rollend":
+                ro_band = fs
         if ahl and isinstance(ahl.get(b), dict):
             z["ahl_pruefstein"] = ahl[b]
-        z["frei"] = all(oks)
+        z["regel_e"] = all(oks)
+        z["guete"] = guete_band(ro_band, schutz, orig, g_best, kl)          # GEHIRN-DRIFT2: Entscheid-Güte auf der rollenden Menge
+        z["frei"] = z["regel_e"] and z["guete"]["ok"]
         if z["frei"]:
             out["frei"][b] = g_best
         out["baender"][b] = z
@@ -153,8 +172,11 @@ def zeile(pc: dict) -> str:
     h = pc.get("heute") or {}
     teile_ = []
     for b, z in (pc.get("baender") or {}).items():
+        gu = z.get("guete") or {}
+        gk = (f", Güte rollend {gu['grund']}" if gu.get("kandidat") else "")
         teile_.append(f"{b}: g {z.get('g')}, V1 {pz(z['v1']['heute']['median'])}→{pz(z['v1']['kandidat']['median'])}, rollend "
-                      f"{pz(z['rollend']['heute']['median'])}→{pz(z['rollend']['kandidat']['median'])}{' FREI' if z.get('frei') else ''}")
+                      f"{pz(z['rollend']['heute']['median'])}→{pz(z['rollend']['kandidat']['median'])}{gk}"
+                      f"{' FREI' if z.get('frei') else (' (Regel E ja, Güte nein)' if z.get('regel_e') else '')}")
     return (f"Training PLAN-C1: rollend {pc['rollend']['n']} Fälle, V1 {pc['v1_n']}; heute V1 {pz((h.get('v1') or {}).get('median'))} % / rollend "
             f"{pz((h.get('rollend') or {}).get('median'))} % (Lücke {pz(pc.get('luecke'))} Punkte); Mischung bei Sprung je Band: " + "; ".join(teile_)
             + (f"; FREI (Schutz aufgehoben bei Sprung): {', '.join(f'{b} g {g}' for b, g in pc['frei'].items())}" if pc.get("frei") else "; nichts frei, Schutz bleibt")
