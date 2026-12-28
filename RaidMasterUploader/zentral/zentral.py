@@ -31,6 +31,7 @@ import verlauf  # noqa: E402
 import eigen  # noqa: E402
 import gehirn  # noqa: E402
 import maerkte  # noqa: E402
+import speicher  # noqa: E402
 import verlauf_maerkte  # noqa: E402
 
 
@@ -65,17 +66,9 @@ def _kb(datei: str, feld: str) -> int | None:
 
 
 def cgroup_grenze_mb() -> int | None:
-    """Speichergrenze der eigenen Steuergruppe (cgroup v2 memory.max bzw. v1 limit_in_bytes), MB; None = keine/unbekannt."""
-    for datei in ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"):
-        try:
-            with open(datei, encoding="ascii") as f:
-                w = f.read().strip()
-        except OSError:
-            continue
-        if w.isdigit() and int(w) < 1 << 60:
-            return int(w) // 2**20
-        return None
-    return None
+    """Speichergrenze der EIGENEN Steuergruppe und ihrer Eltern (cgroup v2 memory.max bzw. v1 limit_in_bytes), MB; None = keine/unbekannt.
+    CGROUP-GRENZE1 (28.12.): aus /proc/self/cgroup statt nur der Wurzel (speicher.py)."""
+    return speicher.cgroup_grenze_mb()
 
 
 def spitze_mb() -> int:
@@ -103,9 +96,7 @@ def gehirn_grenze(log) -> tuple | None:
     if frei is None or jetzt is None:
         return None
     cg = cgroup_grenze_mb()
-    budget_kb = int(frei * GEHIRN_ANTEIL)
-    if cg is not None:
-        budget_kb = min(budget_kb, int(max(0, cg * 1024 - (_kb("/proc/self/status", "VmRSS") or 0)) * GEHIRN_ANTEIL))
+    budget_kb = speicher.budget_kb(frei, _kb("/proc/self/status", "VmRSS") or 0, cg, GEHIRN_ANTEIL)   # CGROUP-GRENZE1: Grenze − RSS − Reserve
     alt = resource.getrlimit(resource.RLIMIT_AS)
     try:
         neu = (jetzt + budget_kb) * 1024
@@ -118,6 +109,7 @@ def gehirn_grenze(log) -> tuple | None:
         log(f"Gehirn: Speicher-Grenze nicht setzbar ({type(e).__name__}) – ohne Grenze.")
         return None
     log(f"Gehirn: Speicher-Grenze {max(0, neu // 1024 - jetzt) // 1024} MB zusätzlich ({int(GEHIRN_ANTEIL * 100)} % des freien"
+        + (f", Grenze Steuergruppe {cg} MB − belegt − {speicher.RESERVE_MB} MB Reserve" if cg is not None else ", keine Grenze der Steuergruppe gefunden")
         + (", begrenzt durch bestehende Grenze" if neu < (jetzt + budget_kb) * 1024 else "") + ").")
     return alt
 

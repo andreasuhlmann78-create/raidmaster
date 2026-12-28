@@ -88,9 +88,10 @@ class Grenze(unittest.TestCase):
     def test_grenze_50_prozent_des_freien(self):
         gesetzt = []
         import resource
-        orig = training._kb, resource.setrlimit
-        training._kb = lambda datei, feld: {"MemAvailable": 2_000_000, "VmSize": 100_000}[feld]   # kB
+        orig = training._kb, resource.setrlimit, training.CGROUP
+        training._kb = lambda datei, feld: {"MemAvailable": 2_000_000, "VmSize": 100_000, "VmRSS": 50_000}[feld]   # kB
         resource.setrlimit = lambda art, werte: gesetzt.append((art, werte[0]))
+        training.CGROUP = lambda: None                                                 # ohne Grenze der Steuergruppe (wie bisher)
         logs = []
         try:
             self.assertEqual(training.speicher_grenze({}, logs.append), 976)              # 1'000'000 kB
@@ -98,8 +99,8 @@ class Grenze(unittest.TestCase):
             self.assertEqual(training.speicher_grenze({"TRAIN_SPEICHER_MB": "300"}, logs.append), 300)
             self.assertEqual(gesetzt[-1][1], (100_000 + 300 * 1024) * 1024)
         finally:
-            training._kb, resource.setrlimit = orig
-        self.assertIn("Grenze für dieses Training 976 MB (50 % des freien)", logs[0])
+            training._kb, resource.setrlimit, training.CGROUP = orig
+        self.assertIn("Grenze Steuergruppe keine, Grenze für dieses Training 976 MB (50 % des freien)", logs[0])
 
     def test_ohne_proc_keine_grenze(self):
         orig = training._kb

@@ -35,6 +35,7 @@ import daten  # noqa: E402
 import fremd  # noqa: E402
 import gehirn  # noqa: E402
 import hist_train  # noqa: E402
+import speicher  # noqa: E402
 import verlauf  # noqa: E402
 
 ZWEIG = "training"
@@ -503,6 +504,8 @@ LERN_SCHRITT = 2                       # BEFUND TRAIN-SPEICHER: ausserhalb der f
 LERN_TAGE = 10                         # BEFUND TRAIN-SPEICHER: ausserhalb der festen Menge nur die letzten 10 Tage
 SPEICHER_ANTEIL = 0.5                  # BEFUND TRAIN-SPEICHER (3): höchstens 50 % des beim Start freien Speichers
 SPEICHER_GRENZE_MB = [0]               # gesetzte Grenze (für die Protokollzeile)
+CGROUP = speicher.cgroup_grenze_mb     # CGROUP-GRENZE1: Grenze der eigenen Steuergruppe (MB) – in Tests ersetzbar
+CGROUP_MB = [None]                     # gefundene Grenze der Steuergruppe (für die Protokollzeile)
 
 
 def speicher_spitze_mb() -> int:
@@ -536,7 +539,9 @@ def speicher_grenze(env, log) -> int | None:
     jetzt = _kb("/proc/self/status", "VmSize")
     if frei is None or jetzt is None:
         return None
-    budget_kb = int(env.get("TRAIN_SPEICHER_MB") or 0) * 1024 or int(frei * SPEICHER_ANTEIL)
+    cg = CGROUP()
+    CGROUP_MB[0] = cg
+    budget_kb = int(env.get("TRAIN_SPEICHER_MB") or 0) * 1024 or speicher.budget_kb(frei, _kb("/proc/self/status", "VmRSS") or 0, cg, SPEICHER_ANTEIL)
     grenze = (jetzt + budget_kb) * 1024
     try:
         resource.setrlimit(resource.RLIMIT_AS, (grenze, resource.getrlimit(resource.RLIMIT_AS)[1]))
@@ -544,8 +549,10 @@ def speicher_grenze(env, log) -> int | None:
         log(f"Training: Speicher-Grenze nicht setzbar ({type(e).__name__}) – ohne Grenze.")
         return None
     SPEICHER_GRENZE_MB[0] = budget_kb // 1024
-    quelle = "fest eingestellt (TRAIN_SPEICHER_MB)" if env.get("TRAIN_SPEICHER_MB") else f"{int(SPEICHER_ANTEIL * 100)} % des freien"
-    log(f"Training: Speicher frei {frei // 1024} MB, Grenze für dieses Training {budget_kb // 1024} MB ({quelle}).")
+    quelle = ("fest eingestellt (TRAIN_SPEICHER_MB)" if env.get("TRAIN_SPEICHER_MB") else
+              f"{int(SPEICHER_ANTEIL * 100)} % des freien" + (f", höchstens Grenze Steuergruppe − belegt − {speicher.RESERVE_MB} MB Reserve" if cg is not None else ""))
+    log(f"Training: Speicher frei {frei // 1024} MB, Grenze Steuergruppe {f'{cg} MB' if cg is not None else 'keine'}, "
+        f"Grenze für dieses Training {budget_kb // 1024} MB ({quelle}).")
     return budget_kb // 1024
 
 
@@ -572,8 +579,9 @@ def run(env=None, clock=time.time, log=print, grenze_setzen=True) -> str:
     try:
         return Training(daten.GitHubAPI(repo, token), clock=clock, log=log).lauf()
     except MemoryError:
-        log(f"Training ABGEBROCHEN: Speicher knapp (Grenze {SPEICHER_GRENZE_MB[0]} MB = {int(SPEICHER_ANTEIL * 100)} % des freien Speichers, "
-            f"Spitze {speicher_spitze_mb()} MB) – nichts gespeichert, der Betrieb bleibt beim letzten Training.")
+        log(f"Training ABGEBROCHEN: Speicher knapp (Grenze {SPEICHER_GRENZE_MB[0]} MB, Grenze Steuergruppe "
+            f"{f'{CGROUP_MB[0]} MB' if CGROUP_MB[0] is not None else 'keine'}, Spitze {speicher_spitze_mb()} MB) – nichts gespeichert, "
+            f"der Betrieb bleibt beim letzten Training.")
         return "speicher"
 
 
