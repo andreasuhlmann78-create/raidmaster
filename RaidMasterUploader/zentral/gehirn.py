@@ -249,6 +249,26 @@ def marktwert(rows: list[tuple], jetzt: int) -> float | None:
     return gewichteter_median([(v, 0.5 ** ((neuester - t) / HALBWERT_MARKT)) for t, v, _q in sw])
 
 
+OHNE_BELEG_STUNDEN = 2        # STARTPREISE3b (Supervisor 25.12. 16:21): höchstens so viele eigene Stundenwerte in 14 Tagen -> zu wenige
+OHNE_BELEG_SPANNE = 3.0       # ... oder Spannweite max/min der Stundenwerte grösser als das -> nicht einig
+
+
+def eigen_ohne_beleg(rows: list[tuple], jetzt: int, grenze: int) -> str | None:
+    """STARTPREISE3/3b: Grund, warum der eigene Wert keinen Beleg hat, sonst None.
+    Nur wenn JEDER Stundenwert der 14 Tage (stundenwerte, wie eigen_teil) von höchstens grenze Stück kommt (unbekannte Menge = 99 -> behalten), UND
+    "wenige Stunden" (≤ OHNE_BELEG_STUNDEN Stundenwerte) oder "Spannweite" (max/min der Stundenwerte > OHNE_BELEG_SPANNE).
+    Keine Stundenwerte -> None (dann gibt es auch keinen eigenen Wert)."""
+    sw = stundenwerte([r for r in rows if r[0] <= jetzt], jetzt)
+    if not sw or not all(0 <= q <= grenze for _t, _v, q in sw):
+        return None
+    if len(sw) <= OHNE_BELEG_STUNDEN:
+        return "wenige Stunden"
+    werte = [v for _t, v, _q in sw]
+    if min(werte) <= 0 or max(werte) / min(werte) > OHNE_BELEG_SPANNE:
+        return "Spannweite"
+    return None
+
+
 def eigen_teil(rows: list[tuple], jetzt: int) -> tuple[float | None, int, int | None]:
     """(eigener Wert, n Stundenwerte in 14 Tagen, Zeit des neuesten eigenen Preises) zur Zeit jetzt – nur Beobachtungen ≤ jetzt."""
     vorher = [r for r in rows if r[0] <= jetzt]
@@ -933,6 +953,17 @@ class Gehirn:
             start = {iid: (int(round(pr)), "e" if w >= 1 else ("a" if n == 0 else "m")) for iid, (pr, w, n) in alle.items()
                      if not startpreise.ohne_beleg(table.get(iid))}                # START-AUSREISSER: ohne Beleg nicht in die Startdatei
             meta["start_ohne_beleg"] = len(alle) - len(start)
+            gruende = {iid: g for iid in start if iid not in table             # STARTPREISE3b: ohne Tabellenzeile, nur Einzelangebote (≤ 2 Stück)
+                       and (g := eigen_ohne_beleg(hist.get(iid, []), stand, startpreise.MENGE_OHNE_BELEG))}   # und wenige Stunden oder Spannweite
+            ohne_eigen = sorted(gruende)
+            for iid in ohne_eigen:
+                start.pop(iid)
+            meta["start_ohne_beleg_eigen"] = ohne_eigen
+            meta["start_ohne_beleg_eigen_grund"] = {g: sum(1 for x in gruende.values() if x == g) for g in sorted(set(gruende.values()))}
+            if ohne_eigen:
+                self.log(f"Startpreise: {len(ohne_eigen)} Items ohne AHledger-Zeile, deren eigene Preise nur von ≤ {startpreise.MENGE_OHNE_BELEG} Stück kommen "
+                         f"(wenige Stunden oder Spannweite > {OHNE_BELEG_SPANNE:g}), weggelassen: {', '.join(str(i) for i in ohne_eigen[:40])}"
+                         + (" …" if len(ohne_eigen) > 40 else "") + ".")
             stext = startpreise.start_lua(stand, int(self.clock()), start)
             while len(stext.encode("utf-8")) > startpreise.MAX_ROH and start:   # Grenze hart: unwichtigste zuerst weg (Reihenfolge wichtig)
                 for iid in list(start)[-max(1, len(start) // 20):]:
