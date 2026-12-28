@@ -22,7 +22,7 @@ class Runner(unittest.TestCase):
 
     def test_T_BOT_RUNNER1_grenzen_wie_angenommen(self):
         self.assertIn('RUNNERS=("stunde:gs-stunde:400M:50%:no" "lang:gs-lang:1200M:100%:yes")', self.s)
-        for z in ("CPUWeight=20", "Nice=10", "TasksMax=200", "MemoryMax=${mem}", "CPUQuota=${cpu}", "Restart=always"):
+        for z in ("CPUWeight=20", "Nice=10", "TasksMax=200", "MemoryMax=${mem}", "CPUQuota=${cpu}", "Restart=always", "OOMPolicy=continue"):
             self.assertIn(z, self.s)
 
     def test_abschottung_und_rechte(self):

@@ -81,6 +81,8 @@ Environment=AGENT_TOOLSDIRECTORY=${RHOME}/werkzeuge
 CPUWeight=20
 CPUQuota=${cpu}
 MemoryMax=${mem}
+# RUNNER-ABBRUCH1 (28.12.): ein Speicher-Abbruch beendet nur den Job, nicht den ganzen Runner-Dienst (Standard wäre OOMPolicy=stop)
+OOMPolicy=continue
 TasksMax=200
 Nice=10
 # Abschottung: kein Zugriff auf den Bot, keine neuen Rechte
