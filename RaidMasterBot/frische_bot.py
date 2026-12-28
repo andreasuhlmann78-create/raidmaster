@@ -299,6 +299,10 @@ async def runner_check() -> str:
         return "keine_runner"
     st = state.data.setdefault("runner_waechter", {})
     kills = st.setdefault("oom_kill", {})
+    # RUNNER-ABBRUCH1 (1.5.224): Ein Abbruch wegen der Speichergrenze kann den ganzen Runner-Dienst beenden (systemd OOMPolicy=stop);
+    # Restart=always startet ihn 30 s später mit NEUER Steuergruppe – deren oom_kill-Zähler steht wieder auf 0, der Abbruch wäre unsichtbar.
+    # Deshalb zusätzlich die Neustarts des Dienstes (systemd NRestarts, zählt bis zum nächsten Server-Neustart) vergleichen.
+    neustarts = st.setdefault("neustarts", {})
     teile, probleme, keys = [], [], []          # keys = gleichbleibender Zustand (ohne schwankende Zahlen) gegen Wiederholungen
     for u, i in infos.items():
         name = u.replace(".service", "").replace("gs-runner-", "")
@@ -319,6 +323,17 @@ async def runner_check() -> str:
                     probleme.append(f"Runner {name}: {oom - vorher} Abbruch/Abbrüche wegen Speichergrenze (oom_kill)")
                     keys.append(f"{name}:oom{oom}")
                 kills[u] = oom
+            try:
+                nr = int(i.get("NRestarts", ""))
+            except ValueError:
+                nr = None
+            if nr is not None:
+                vorher = neustarts.get(u)
+                if vorher is not None and nr > vorher:
+                    probleme.append(f"Runner {name}: {nr - vorher} Neustart(s) des Dienstes seit der letzten Prüfung "
+                                    "(oft nach Abbruch wegen Speichergrenze – Dienst-Protokoll ansehen)")
+                    keys.append(f"{name}:neustart{nr}")
+                neustarts[u] = nr
             if anon is not None and lim and anon >= SPITZE_ANTEIL * lim:
                 probleme.append(f"Runner {name}: echter Speicher {anon} MB von {lim} MB")
                 keys.append(f"{name}:speicher")

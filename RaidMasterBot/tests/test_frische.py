@@ -205,6 +205,16 @@ class Frische(unittest.TestCase):
             self.assertEqual(run(m.runner_check()), "entwarnung")
             self.assertEqual(run(m.runner_check()), "ok")
             self.assertEqual(len(self.msgs), 5)
+            # RUNNER-ABBRUCH1: Dienst nach Speicher-Abbruch neu gestartet -> neue Steuergruppe, oom_kill wieder 0, aber NRestarts steigt
+            units["gs-runner-stunde.service"] = dict(ok, NRestarts="2")
+            cg["gs-runner-lang.service"] = {"anon": 156 * MB, "oom_kill": 0}          # Zähler zurückgesetzt -> allein kein Alarm
+            self.assertEqual(run(m.runner_check()), "meldung")
+            self.assertIn("Runner stunde: 2 Neustart(s) des Dienstes seit der letzten Prüfung", self.msgs[-1])
+            self.assertNotIn("Runner lang", self.msgs[-1])
+            self.assertEqual(run(m.runner_check()), "entwarnung")                   # keine weiteren Neustarts
+            units["gs-runner-stunde.service"] = dict(ok, NRestarts="0")              # Server-Neustart setzt NRestarts zurück -> kein Alarm
+            self.assertEqual(run(m.runner_check()), "ok")
+            self.assertEqual(len(self.msgs), 7)
         finally:
             m._systemctl_show, m._cgroup = orig
             m.state.data.pop("runner_waechter", None)
