@@ -21,7 +21,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 
 ## RaidMaster-3.0.54.zip: OK
 
-## ThreatSentinel-2.5.36.zip: OK
+## ThreatSentinel-2.5.37.zip: OK
 
 ## ahsentinel__ahsentinel-0.65.919.AHSentinel.zip: OK
 
