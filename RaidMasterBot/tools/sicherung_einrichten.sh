@@ -7,6 +7,8 @@
 #   Preis-DB /home/gsrunner/preisdb/preise.sqlite  -> verschlüsselt (age), 7 Stände, nur wenn vorhanden (PREIS-DB1 Server-Teil e, ab 10.12.2026):
 #     konsistente Kopie über die SQLite-Backup-Schnittstelle (python3, trotz WAL), PRAGMA integrity_check = ok, gzip, age; Status-Zeile
 #     "preisdb: ok <MB> MB, <N> Stände". Nach einer Änderung dieses Skripts: sudo bash sicherung_einrichten.sh erneut (Schlüssel bleiben).
+#   Spiegel (SICHERUNG-GC1, ab 29.12.2026): nach jedem fertigen Stand "git gc --prune=now" je Spiegel; Grösse vorher/nachher und Dauer in der
+#     Status-Zeile ("…, Spiegel aufgeräumt <vor> -> <nach> MB in <s> s"). Scheitert das Aufräumen, bleibt der Stand gesichert (nur Hinweis).
 #
 # Verschlüsselung: Schlüsselpaar (age). Den privaten Teil schützt das PASSWORT des Nutzers (age -p); unverschlüsselt existiert er nur
 # kurz im Arbeitsspeicher (/dev/shm) und wird sofort gelöscht. Auf dem Server liegen nur: öffentlicher Teil (zum Verschlüsseln) und der
@@ -39,6 +41,7 @@ OWNER="andreasuhlmann78-create"
 REPOS=("raidmaster:3:nein" "goldsentinel-daten:7:ja" "goldsentinel-ahledger:7:ja")
 DB_DIR="${RHOME}/preisdb"
 DB_KEEP=7
+GC_TIMEOUT=3600                                # SICHERUNG-GC1: Aufräumen des Spiegels höchstens 1 Std. je Repo
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'ABBRUCH: %s\n' "$*" >&2; exit 1; }
@@ -106,6 +109,15 @@ for r in "\${REPOS[@]}"; do
     fi
     ls -1t "\$ziel"/"\$name"-*.bundle* 2>/dev/null | tail -n +\$((keep+1)) | xargs -r rm -f
     ok=\$((ok+1)); zeilen+=("\$name: ok \$(du -m "\$datei" | cut -f1) MB, \$(ls -1 "\$ziel"/"\$name"-*.bundle* | wc -l) Stände")
+    # SICHERUNG-GC1 (29.12.2026): der Spiegel wuchs ~1 GB/Nacht ("remote update" legt jede Nacht neue Packs ab, nichts räumt auf).
+    # Aufräumen erst NACH dem fertigen Stand (Bundle liegt schon in staende/) – ein Fehler hier verhindert keine Sicherung, er steht nur
+    # im Protokoll und in der Status-Zeile. Speicher klein halten (1 Thread, Fenster 256 MB), höchstens GC_TIMEOUT Sekunden.
+    vor=\$(du -sm "\$spiegel" | cut -f1); t0=\$(date +%s)
+    if timeout ${GC_TIMEOUT} git -C "\$spiegel" -c pack.threads=1 -c pack.windowMemory=256m gc --prune=now --quiet >/dev/null 2>&1; then
+        zeilen[\${#zeilen[@]}-1]+=", Spiegel aufgeräumt \${vor} -> \$(du -sm "\$spiegel" | cut -f1) MB in \$((\$(date +%s)-t0)) s"
+    else
+        zeilen[\${#zeilen[@]}-1]+=", Spiegel aufräumen FEHLGESCHLAGEN nach \$((\$(date +%s)-t0)) s (Stand trotzdem gesichert)"
+    fi
 done
 auth=""; unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
 db="${DB_DIR}/preise.sqlite"

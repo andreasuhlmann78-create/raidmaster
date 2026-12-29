@@ -34,6 +34,8 @@ class Sicherung(unittest.TestCase):
         self.assertIn("grep -q '^fehler=0$'", self.s)
         self.assertNotRegex(self.s, r"passphrase|PASSWORT=")                # Passwort wird nie in eine Variable/Datei gelegt
         self.assertIn("InaccessiblePaths=/opt/raidmaster", self.s)
+        self.assertIn("pack.threads=1 -c pack.windowMemory=256m gc --prune=now", self.s)    # SICHERUNG-GC1: Spiegel aufräumen, wenig Speicher
+        self.assertLess(self.s.index("bundle verify"), self.s.index("windowMemory=256m gc --prune=now"))       # erst sichern, dann aufräumen
         if shutil.which("bash"):
             self.assertEqual(subprocess.run(["bash", "-n", SKRIPT]).returncode, 0)
 
@@ -63,7 +65,7 @@ class Sicherung(unittest.TestCase):
             con.execute("CREATE TABLE p (m TEXT, i INT, t INT, v INT, PRIMARY KEY (m, i, t)) WITHOUT ROWID")
             con.executemany("INSERT INTO p VALUES (?,?,?,?)", [("forever", i, 1, i * 7) for i in range(5000)])
             con.commit()                                                        # WAL offen lassen (wie im Betrieb)
-            prog = (f'RUSER=x; SDIR={home}; KDIR={home}/schluessel; OWNER=o; MIN_FREE_GB=1; STATUS_DIR={status}; DB_DIR={dbdir}; DB_KEEP=7\n'
+            prog = (f'RUSER=x; SDIR={home}; KDIR={home}/schluessel; OWNER=o; MIN_FREE_GB=1; STATUS_DIR={status}; DB_DIR={dbdir}; DB_KEEP=7; GC_TIMEOUT=120\n'
                     f'REPOS=("raidmaster:3:nein" "goldsentinel-daten:7:ja" "goldsentinel-ahledger:7:ja")\n{body}\nwrite_job\n')
             subprocess.run(["bash"], input=prog, text=True, check=True)
             job = os.path.join(out, "gs-sicherung")
@@ -96,6 +98,20 @@ class Sicherung(unittest.TestCase):
             w.close()
             con.close()
             self.assertNotIn("SANDBOX", s)
+            # SICHERUNG-GC1: nach 9 Läufen hat jeder Spiegel keine losen Objekte und genau 1 Pack (früher: 1 Pack je Nacht dazu)
+            self.assertEqual(s.count("Spiegel aufgeräumt"), 3, s)
+            for r in REPOS:
+                co = dict(z.split(": ") for z in sh(f"git -C {home}/spiegel/{r}.git count-objects -v").stdout.splitlines())
+                self.assertEqual((co["count"], co["packs"]), ("0", "1"), r)
+            # Aufräumen scheitert -> Stand trotzdem gesichert, fehler=0, Hinweis in der Status-Zeile
+            open(job, "w").write(text.replace("gc --prune=now --quiet", "gc --gibt-es-nicht"))
+            sh(f"cd w-goldsentinel-daten && echo 10 >> a && git commit -qam 10 && git push -q origin HEAD:main", cwd=src, env=env)
+            r = subprocess.run(["bash", job], env=dict(env, TEST_STAMP="20261201-0010"), capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0)
+            s = open(os.path.join(status, "sicherung.txt")).read()
+            self.assertIn("ok=4\nfehler=0", s)
+            self.assertEqual(s.count("Spiegel aufräumen FEHLGESCHLAGEN"), 3, s)
+            self.assertIn("goldsentinel-daten-20261201-0010.bundle.age", os.listdir(os.path.join(st, "goldsentinel-daten")))
         finally:
             shutil.rmtree(T, ignore_errors=True)
 
