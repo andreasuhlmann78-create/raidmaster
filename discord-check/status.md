@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-28T14:47:31Z (Commit eb8934e), Server: Alpine Vanguard
+Geprüft: 2026-12-29T01:15:12Z (Commit 5244019), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -11,7 +11,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
 | ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 13 Tage |
-| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 29 Tage |
+| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 30 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
 
@@ -30,13 +30,13 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 10 Tage |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 40 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 57 Tage |
-| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 54 Tage |
+| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 55 Tage |
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 61 Tage |
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 62 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 45 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 11 Tage |
-| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 29 Tage |
-| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 55 Tage |
+| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 30 Tage |
+| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 56 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.36.md | #threatsentinel | 100 % | 2 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
