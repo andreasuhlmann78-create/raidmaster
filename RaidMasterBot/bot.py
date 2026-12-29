@@ -30,6 +30,7 @@ import member_area
 import market
 import server_setup
 import updater
+import start_waechter  # BOT-UPDATE1 f (ab 1.5.226)
 
 from kern import (  # noqa: E402 – D-3 Schritt 2: gemeinsame Objekte, nur einmal vorhanden
     BASE,
@@ -127,6 +128,7 @@ class RaidBot(discord.Client):
     async def on_ready(self):
         log.info("Angemeldet als %s – bereit (Version %s).", self.user, updater.bot_version(BASE))
         write_status(updater.bot_version(BASE))     # BOT-RUNNER1 (ab 1.5.205): Version/bereit für den Neustart-Knopf
+        start_waechter.bereit_melden(BASE)          # BOT-UPDATE1 f (ab 1.5.226): der Starter sieht, dass dieser Start bis "bereit" kam
         down = netz_pause.take_down(BASE)            # DC-UPL3 (ab 1.5.203)
         if down:
             try:

@@ -25,6 +25,11 @@ sys.path.insert(0, BASE)
 import netz_pause  # noqa: E402
 import updater  # noqa: E402
 
+try:                                  # BOT-UPDATE1 f (ab 1.5.226): Start-Wächter; fehlt er, läuft der Starter wie bisher
+    import start_waechter  # noqa: E402
+except Exception:  # noqa: BLE001
+    start_waechter = None
+
 CONFIG_ERROR = 3     # wie in bot.py: config.json unvollständig -> nicht neu starten
 CRASH_WINDOW = 120   # Sekunden: Absturz so kurz nach einem Update -> zurück zur alten Version
 
@@ -55,13 +60,57 @@ def restart_pause(history: list, now: float) -> int:
     return FAST_RESTARTS_PAUSE if len(history) > FAST_RESTARTS_MAX else 0
 
 
+def waechter_alarm(text: str):
+    """Alarm über den Start-Wächter; Fehler nur ins Protokoll, der Starter läuft immer weiter."""
+    if start_waechter is None:
+        return
+    try:
+        r = start_waechter.alarm(BASE, text, updater.bot_version(BASE))
+        log(f"ALARM: {text} (Discord: {'gesendet' if r.get('gesendet') else r.get('fehler') or 'nein'})")
+    except Exception as e:  # noqa: BLE001
+        log(f"ALARM: {text} (Wächter-Fehler {type(e).__name__})")
+
+
+def vor_dem_start():
+    """Starts der letzten 15 Min. zählen; mehr als 2 -> Alarm (Neustart-Schleife)."""
+    if start_waechter is None:
+        return
+    try:
+        n = start_waechter.start_vermerken(BASE)
+    except Exception:  # noqa: BLE001
+        return
+    if start_waechter.zu_viele(n):
+        waechter_alarm(f"Neustart-Schleife – {n} Starts des Bots in {start_waechter.FENSTER // 60} Min. "
+                       f"(Version {updater.bot_version(BASE)}). Bot-Ordner und Protokoll prüfen.")
+
+
+def bot_laufen_lassen() -> int:
+    """Startet bot.py und wartet auf das Ende. Kommt der Bot nach 5 Min. nicht bis "bereit" (data/bereit) -> 1 Alarm je Start."""
+    proc = subprocess.Popen([sys.executable, os.path.join(BASE, "bot.py")], cwd=BASE)
+    if start_waechter is None:
+        return proc.wait()
+    try:
+        return proc.wait(timeout=start_waechter.BEREIT_FRIST)
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        bereit = start_waechter.ist_bereit(BASE)
+    except Exception:  # noqa: BLE001
+        bereit = True
+    if not bereit:
+        waechter_alarm(f"Bot läuft seit {start_waechter.BEREIT_FRIST // 60} Min., meldet aber nicht \"bereit\" "
+                       f"(Version {updater.bot_version(BASE)}). Anmeldung bei Discord oder Laden hängt – Protokoll prüfen.")
+    return proc.wait()
+
+
 def main() -> int:
     fast_crashes = 0
     quick_restarts: list = []
     while True:
         started = time.time()
+        vor_dem_start()
         try:
-            code = subprocess.run([sys.executable, os.path.join(BASE, "bot.py")], cwd=BASE).returncode
+            code = bot_laufen_lassen()
         except KeyboardInterrupt:
             log("Beendet.")
             return 0
