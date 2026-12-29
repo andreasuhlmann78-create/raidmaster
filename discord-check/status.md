@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-29T17:12:58Z (Commit 1555f66), Server: Alpine Vanguard
+Geprüft: 2026-12-29T22:50:10Z (Commit b27db51), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -11,7 +11,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
 | ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 14 Tage |
-| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 30 Tage |
+| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 31 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
 
@@ -35,9 +35,9 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 63 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 46 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 12 Tage |
-| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 30 Tage |
+| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 31 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 57 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.37.md | #threatsentinel | 100 % | 36 Min. |
+| ✅ ok | threatsentinel__threatsentinel-2.5.37.md | #threatsentinel | 100 % | 6 Std. |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
