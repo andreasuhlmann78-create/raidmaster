@@ -25,6 +25,8 @@ import os
 import py_compile
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -175,6 +177,123 @@ def _bot_files(base: str) -> list[str]:
 BACKUP_SKIP = {"announce", "announce_entfernt"}
 
 
+# ---- BOT-UPDATE1 (Supervisor 29.12.2026, ab 1.5.225) -----------------------------------------------------------------------------------
+# Am 29.12. lag in tools/ ein root-eigenes __pycache__. _copy_new konnte tools/ nicht ersetzen. restore() löschte darauf ALLE Bot-Dateien und
+# brach beim ersten Zurückkopieren ab (FileExistsError, kein UpdateError -> nur eine Warnzeile, alle 30 Min. erneut). 6 Dateien fehlten, der Neustart
+# um 06:47 UTC legte den Bot lahm. Jetzt gilt:
+#  a) vorher prüfen, ob alles löschbar ist -> sonst Abbruch OHNE Änderung (UpdateError, Meldung im Bot-Kanal);
+#  b) restore() pro Eintrag, Fehler sammeln, danach Vollständigkeit gegen die Sicherung prüfen;
+#  c) nach dem Kopieren Probe in eigenem Prozess (Syntax + jedes import auflösbar) -> sonst Rückweg + Meldung, kein Neustart;
+#  d) Sicherung gilt als vollständig nur mit bestandener Probe (Marke code-<Zeit>.ok); behalten werden die 5 neuesten UND die neueste vollständige.
+BACKUP_BEHALTEN = 5
+_PROBE = r"""
+import ast, importlib.util, os, sys
+d = sys.argv[1]
+sys.path.insert(0, d)
+fehler = []
+def optional(stack):
+    for n in stack:
+        if isinstance(n, ast.Try):
+            for h in n.handlers:
+                t = h.type
+                namen = [t] if not isinstance(t, ast.Tuple) else list(t.elts)
+                if t is None or any(isinstance(x, ast.Name) and x.id in ("ImportError", "ModuleNotFoundError", "Exception") for x in namen):
+                    return True
+    return False
+# nur was der Bot wirklich lädt: ab launcher.py und bot.py allen lokalen Modulen folgen (Werkzeug-Skripte für Workflows bleiben aussen vor)
+offen, gesehen = ["launcher", "bot"], set()
+while offen:
+    mod = offen.pop()
+    if mod in gesehen:
+        continue
+    gesehen.add(mod)
+    p = os.path.join(d, mod + ".py")
+    if not os.path.isfile(p):
+        fehler.append(f"{mod}.py fehlt")
+        continue
+    try:
+        quelle = open(p, encoding="utf-8").read()
+        compile(quelle, mod + ".py", "exec")         # Syntax prüfen, ohne eine Datei (__pycache__) zu schreiben
+        baum = ast.parse(quelle)
+    except Exception as e:
+        fehler.append(f"{mod}.py: {type(e).__name__}")
+        continue
+    def gehe(n, stack):
+        if isinstance(n, (ast.Import, ast.ImportFrom)):
+            namen = [a.name for a in n.names] if isinstance(n, ast.Import) else ([n.module] if n.module and not n.level else [])
+            for name in namen:
+                top = name.split(".")[0]
+                if os.path.isfile(os.path.join(d, top + ".py")):
+                    offen.append(top)
+                elif not optional(stack) and importlib.util.find_spec(top) is None:
+                    fehler.append(f"{mod}.py: import {top} nicht auffindbar")
+        for k in ast.iter_child_nodes(n):
+            gehe(k, stack + [n])
+    gehe(baum, [])
+print(chr(10).join(sorted(set(fehler))))
+"""
+
+
+def probe(folder: str, timeout: int = 120) -> list[str]:
+    """c) Probe in EIGENEM Prozess (die laufenden Module des Bots bleiben unberührt): jede .py im Bot-Ordner übersetzbar, jedes import (ausser
+    in try/except ImportError) auffindbar – im Ordner selbst oder in den installierten Paketen. Führt keinen Bot-Code aus. Liefert Fehler (leer = gut)."""
+    fehlt = [r for r in REQUIRED if not os.path.isfile(os.path.join(folder, r))]
+    try:
+        out = subprocess.run([sys.executable, "-I", "-c", _PROBE, folder], capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as e:
+        return [f"Probe nicht ausführbar ({type(e).__name__})"] + [f"{r} fehlt" for r in fehlt]
+    zeilen = [z for z in out.stdout.splitlines() if z.strip()]
+    if out.returncode != 0:
+        zeilen.append(f"Probe beendet mit Code {out.returncode}")
+    return [f"{r} fehlt" for r in fehlt] + zeilen
+
+
+def nicht_loeschbar(base: str, names) -> list[str]:
+    """a) Pfade, die der Bot-Benutzer beim Ersetzen nicht löschen könnte: zum Löschen eines Eintrags braucht es Schreiben+Betreten im
+    Elternordner; bei Ordnern zusätzlich Lesen+Schreiben+Betreten in JEDEM Unterordner. Leer = alles löschbar."""
+    out = []
+    if not os.access(base, os.W_OK | os.X_OK):
+        return [base]
+    for name in names:
+        top = os.path.join(base, name)
+        if os.path.isdir(top) and not os.path.islink(top):
+            for root, dirs, _files in os.walk(top, onerror=lambda e: out.append(getattr(e, "filename", "?"))):
+                if not os.access(root, os.R_OK | os.W_OK | os.X_OK):
+                    out.append(root)
+                    dirs[:] = []
+    return sorted(set(out))
+
+
+def _marke(backup: str) -> str:
+    return backup.rstrip("/") + ".ok"
+
+
+def backup_aufraeumen(folder: str, behalten: int = BACKUP_BEHALTEN) -> list[str]:
+    """d) Behält die `behalten` neuesten Sicherungen UND die neueste vollständige (Marke .ok). Liefert die gelöschten Namen."""
+    alle = sorted(d for d in os.listdir(folder) if d.startswith("code-") and os.path.isdir(os.path.join(folder, d)))
+    ok = [d for d in alle if os.path.isfile(os.path.join(folder, d + ".ok"))]
+    bleibt = set(alle[-behalten:]) | ({ok[-1]} if ok else set())
+    weg = []
+    for d in alle:
+        if d not in bleibt:
+            shutil.rmtree(os.path.join(folder, d), ignore_errors=True)
+            try:
+                os.remove(os.path.join(folder, d + ".ok"))
+            except OSError:
+                pass
+            weg.append(d)
+    return weg
+
+
+def letzte_vollstaendige(base: str) -> str | None:
+    folder = os.path.join(base, "backup")
+    if not os.path.isdir(folder):
+        return None
+    ok = sorted(d for d in os.listdir(folder) if d.startswith("code-") and os.path.isdir(os.path.join(folder, d))
+                and os.path.isfile(os.path.join(folder, d + ".ok")))
+    return os.path.join(folder, ok[-1]) if ok else None
+
+
 def backup_current(base: str) -> str:
     stamp = time.strftime("%Y%m%d-%H%M%S")
     target = os.path.join(base, "backup", "code-" + stamp)
@@ -187,11 +306,11 @@ def backup_current(base: str) -> str:
             shutil.copytree(src, os.path.join(target, name))
         else:
             shutil.copy2(src, os.path.join(target, name))
-    # nur die letzten 5 Sicherungen behalten
-    folder = os.path.join(base, "backup")
-    old = sorted(d for d in os.listdir(folder) if d.startswith("code-"))
-    for d in old[:-5]:
-        shutil.rmtree(os.path.join(folder, d), ignore_errors=True)
+    # d) vollständig nur mit bestandener Probe; behalten: 5 neueste + neueste vollständige
+    if not probe(target):
+        with open(_marke(target), "w", encoding="utf-8") as f:
+            f.write(bot_version(target) + "\n")
+    backup_aufraeumen(os.path.join(base, "backup"))
     return target
 
 
@@ -476,13 +595,22 @@ def install_zip(data, base: str, source: str, ref: str = "") -> dict:
             result["addon_version"] = version if z else None
         if bot_dir:
             validate_bot_dir(bot_dir)
+            # a) erst prüfen, ob sich alles ersetzen liesse – sonst NICHTS anfassen
+            gesperrt = nicht_loeschbar(base, [n for n in _bot_files(base) if n not in BACKUP_SKIP])
+            if gesperrt:
+                raise UpdateError("Update abgebrochen, nichts geändert: nicht löschbar für den Bot-Benutzer (fremder Eigentümer/Rechte): "
+                                  + ", ".join(os.path.relpath(p, base) for p in gesperrt[:5]) + (" …" if len(gesperrt) > 5 else "")
+                                  + ". Auf dem Server nie Python als root im Bot-Ordner starten; Eigentümer korrigieren (chown raidmaster).")
             req_old = _read(os.path.join(base, "requirements.txt"))
             backup = backup_current(base)
             try:
                 changed = _copy_new(bot_dir, base)
-            except OSError as e:
-                restore(base, backup)
-                raise UpdateError(f"Kopieren fehlgeschlagen ({e}) – alte Version wiederhergestellt.")
+            except Exception as e:  # noqa: BLE001 – jeder Fehler beim Kopieren führt zurück
+                raise UpdateError(f"Kopieren fehlgeschlagen ({type(e).__name__}: {e}) – " + _zurueck(base, backup))
+            # c) Probe vor dem Neustart
+            probleme = probe(base) if changed else []
+            if probleme:
+                raise UpdateError("Probe nach dem Kopieren fehlgeschlagen (" + "; ".join(probleme[:5]) + ") – " + _zurueck(base, backup))
             result["bot_changed"] = changed
             result["backup"] = backup
             result["version"] = bot_version(base)
@@ -502,24 +630,66 @@ def _read(path: str) -> str:
         return ""
 
 
-def restore(base: str, backup: str):
-    """Stellt die gesicherten Bot-Dateien wieder her."""
+def _dateiliste(folder: str) -> set[str]:
+    out = set()
+    for root, dirs, files in os.walk(folder):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for f in files:
+            out.add(os.path.relpath(os.path.join(root, f), folder))
+    return out
+
+
+def restore(base: str, backup: str) -> list[str]:
+    """b) Stellt die gesicherten Bot-Dateien wieder her – pro Eintrag, Fehler werden gesammelt statt beim ersten abzubrechen.
+    Erst werden Einträge entfernt, die in der Sicherung fehlen (neu vom gescheiterten Update), dann wird jeder Eintrag der Sicherung
+    zurückgespielt (Ordner: alt entfernen soweit möglich, dann mit dirs_exist_ok kopieren). Danach Vollständigkeit: jede Datei der Sicherung muss
+    wieder da und gleich gross sein. Rückgabe: Fehler (leer = vollständig). Ohne Sicherung: UpdateError."""
     if not backup or not os.path.isdir(backup):
         raise UpdateError("Keine Sicherung gefunden.")
+    fehler = []
+    gesichert = set(os.listdir(backup))
     for name in _bot_files(base):
-        if name in BACKUP_SKIP and not os.path.exists(os.path.join(backup, name)):
+        if name in gesichert or name in BACKUP_SKIP:
             continue                                    # B2: announce/ nicht in der Sicherung -> den jetzigen Stand behalten
         path = os.path.join(base, name)
-        if os.path.isdir(path):
-            shutil.rmtree(path, ignore_errors=True)
-        else:
-            os.remove(path)
-    for name in os.listdir(backup):
-        src = os.path.join(backup, name)
-        if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(base, name))
-        else:
-            shutil.copy2(src, os.path.join(base, name))
+        try:
+            if os.path.isdir(path) and not os.path.islink(path):
+                shutil.rmtree(path)
+            else:
+                os.remove(path)
+        except OSError as e:
+            fehler.append(f"entfernen {name}: {type(e).__name__}")
+    for name in sorted(gesichert):
+        src, dst = os.path.join(backup, name), os.path.join(base, name)
+        try:
+            if os.path.isdir(src):
+                if os.path.isdir(dst):
+                    shutil.rmtree(dst, onerror=lambda *a: None)   # was sich nicht löschen lässt, bleibt – wird unten überschrieben
+                shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copy2(src, dst)
+        except (OSError, shutil.Error) as e:
+            fehler.append(f"zurück {name}: {type(e).__name__}")
+    for rel in sorted(_dateiliste(backup)):
+        a, b = os.path.join(backup, rel), os.path.join(base, rel)
+        if not os.path.isfile(b) or os.path.getsize(a) != os.path.getsize(b):
+            fehler.append(f"fehlt/anders nach dem Zurückspielen: {rel}")
+    return fehler
+
+
+def _zurueck(base: str, backup: str) -> str:
+    """Rückweg nach gescheitertem Update; Text für die Meldung. Wirft nie (die Meldung soll immer ankommen)."""
+    try:
+        fehler = restore(base, backup)
+    except UpdateError as e:
+        return f"Rückweg nicht möglich ({e}). BOT NICHT NEU STARTEN, Bot-Ordner prüfen."
+    if fehler:
+        return ("alte Version NUR TEILWEISE wiederhergestellt (" + "; ".join(fehler[:5]) + (" …" if len(fehler) > 5 else "")
+                + "). BOT NICHT NEU STARTEN, Bot-Ordner prüfen.")
+    rest = probe(base)
+    if rest:
+        return "alte Version zurückgespielt, aber die Probe meldet: " + "; ".join(rest[:5]) + ". BOT NICHT NEU STARTEN, Bot-Ordner prüfen."
+    return "alte Version vollständig wiederhergestellt."
 
 
 def rollback_pending(base: str, reason: str) -> dict | None:
@@ -528,10 +698,10 @@ def rollback_pending(base: str, reason: str) -> dict | None:
     if not pending:
         return None
     try:
-        restore(base, pending.get("backup"))
+        fehler = restore(base, pending.get("backup"))
     finally:
         os.remove(pending_path(base))
-    pending["reason"] = reason
+    pending["reason"] = reason + (f" – Rückweg unvollständig: {'; '.join(fehler[:5])}" if fehler else "")
     write_json(failed_path(base), pending)
     return pending
 
