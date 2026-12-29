@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-29T13:55:37Z (Commit 9051934), Server: Alpine Vanguard
+Geprüft: 2026-12-29T17:12:58Z (Commit 1555f66), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -30,14 +30,14 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 11 Tage |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 41 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 58 Tage |
-| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 55 Tage |
+| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 56 Tage |
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 62 Tage |
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 63 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 46 Tage |
-| ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 11 Tage |
+| ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 12 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 30 Tage |
-| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 56 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.36.md | #threatsentinel | 100 % | 3 Tage |
+| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 57 Tage |
+| ✅ ok | threatsentinel__threatsentinel-2.5.37.md | #threatsentinel | 100 % | 36 Min. |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
