@@ -157,11 +157,19 @@ class BotUpdate1(unittest.TestCase):
 
 
 class FehlerMelden(unittest.TestCase):
-    """Unerwarteter Fehler der Update-Prüfung: 1 Meldung je Fehlerart, nicht alle 30 Min.; Netzfehler nie."""
+    """Unerwarteter Fehler der Update-Prüfung: 1 Meldung je Fehlerart, nicht alle 30 Min.; Netzfehler nie.
+    BOT-TEST1 (29.12.): update_bot nur über dieselbe Test-Konfiguration wie die übrigen update_bot-Tests laden (bot_harness) –
+    sonst SystemExit 3 ohne config.json, wenn die Datei allein läuft (CI)."""
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.dirname(__file__))
+        from bot_harness import load_bot
+        load_bot()
+
     def test_einmal_je_art(self):
         import asyncio
         import aiohttp
-        import update_bot as ub
+        ub = sys.modules["update_bot"]
         gesendet = []
 
         async def post(text):
