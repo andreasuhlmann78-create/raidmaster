@@ -151,6 +151,23 @@ async def update_loop():
         log.warning("Update-Prüfung: %s", e)
     except Exception as e:  # noqa: BLE001 – Netzwerkfehler usw.
         log.warning("Update-Prüfung fehlgeschlagen: %s", e)
+        await fehler_melden(e)
+    else:
+        if state.data.pop("update_fehler_art", None):
+            state.save()
+
+
+async def fehler_melden(e: Exception) -> bool:
+    """BOT-UPDATE1 (1.5.225): ein unerwarteter Fehler (kein Netz-Aussetzer) blieb bis 29.12. nur im Protokoll und wiederholte sich alle
+    30 Min. Jetzt 1 Meldung im Bot-Kanal je neuer Fehlerart; Netzfehler nicht (die erholen sich von selbst). True = gemeldet."""
+    import aiohttp
+    art = type(e).__name__
+    if isinstance(e, (aiohttp.ClientError, asyncio.TimeoutError)) or state.data.get("update_fehler_art") == art:
+        return False
+    state.data["update_fehler_art"] = art
+    state.save()
+    await post_bot_log(f"⚠️ Update-Prüfung fehlgeschlagen ({art}: {str(e)[:300]}). Bot-Ordner prüfen, bevor der Bot neu gestartet wird.")
+    return True
 
 
 @update_loop.before_loop
