@@ -55,7 +55,9 @@ class Starter(unittest.TestCase):
         sleeps = []
         with tempfile.TemporaryDirectory() as base, \
                 mock.patch.object(launcher, "BASE", base), \
-                mock.patch.object(launcher.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=next(codes))), \
+                mock.patch.object(launcher.subprocess, "Popen",                 # ab 1.5.226 Popen (Start-Wächter)
+                                  lambda *a, **k: types.SimpleNamespace(wait=lambda timeout=None, c=next(codes): c)), \
+                mock.patch.object(launcher, "waechter_alarm", lambda text: None), \
                 mock.patch.object(launcher.time, "sleep", sleeps.append), \
                 mock.patch.object(launcher.updater, "rollback_pending", lambda *a: self.fail("kein Rückbau bei Netzfehler")):
             os.makedirs(launcher.updater.update_dir(base))
