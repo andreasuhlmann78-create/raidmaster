@@ -63,6 +63,7 @@ from __future__ import annotations
 import base64
 import gzip
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -362,9 +363,21 @@ def control_reachable(get=None, now=time.time) -> bool | None:
 class GitHubError(Exception):
     """code = HTTP-Status (oder None), call = welcher Aufruf (Datei/Baum/Stand/Zweig/Abfrage), detail = Text von GitHub."""
 
-    def __init__(self, text: str, code: int | None = None, call: str = "", detail: str = ""):
+    def __init__(self, text: str, code: int | None = None, call: str = "", detail: str = "", abgebrochen: bool = False):
         super().__init__(text)
         self.code, self.call, self.detail = code, call, detail
+        self.abgebrochen = abgebrochen       # NETZ-WIEDERHOLUNG1: Verbindung während der Anfrage abgebrochen (wiederholbar)
+
+
+def verbindung_abgebrochen(e: BaseException) -> bool:
+    """NETZ-WIEDERHOLUNG1 (2.3.53, Supervisor 30.12.): bestehende Verbindung brach ab – Gegenstelle schloss (RemoteDisconnected), zurückgesetzt/
+    abgebrochen (ConnectionReset/Aborted, BrokenPipe), TLS brach ab (SSLEOF), Antwort unvollständig (IncompleteRead) oder Zeitüberschreitung
+    beim LESEN. Nicht: Verbindungsaufbau läuft ab, Name nicht auflösbar, abgelehnt, Zertifikat (das ist kein kurzer Abbruch)."""
+    if isinstance(e, urllib.error.URLError) and not isinstance(e, urllib.error.HTTPError):
+        r = e.reason
+        return isinstance(r, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, http.client.RemoteDisconnected, ssl.SSLEOFError))
+    return isinstance(e, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, http.client.RemoteDisconnected,
+                          http.client.IncompleteRead, ssl.SSLEOFError, socket.timeout, TimeoutError))
 
 
 def _call_name(method: str, path: str) -> str:
@@ -458,13 +471,15 @@ class GitHubAPI:
     """Nur die paar Aufrufe, die die Lieferung braucht. Der Token steht nie in einer Meldung."""
 
     RETRY_5XX = (5, 15)                      # ZEN-500 (2.3.38): Pausen (Sek.) vor dem 2. und 3. Versuch von Stand/Zweig bei 500/502/503/504
+                                             # NETZ-WIEDERHOLUNG1 (2.3.53): dieselben Pausen auch bei abgebrochener Verbindung
     CODES_5XX = (500, 502, 503, 504)
 
     def __init__(self, repo: str, token: str, timeout: int = 180):
         self.repo, self._token, self.timeout = repo, token, timeout
         self._ctx = None
         self.sleep = time.sleep
-        self.wiederholt = 0                  # Zahl der Wiederholungen nach 5xx (für Meldungen/Tests)
+        self.wiederholt = 0                  # Zahl der Wiederholungen nach 5xx oder Abbruch (für Meldungen/Tests)
+        self.log = print                     # NETZ-WIEDERHOLUNG1: Protokollzeile "Verbindung abgebrochen – Versuch n/3" (Aufrufer kann ersetzen)
         self.tree_of: dict[str, str] = {}      # UP-422-GROSS: Commit -> Baum (für base_tree)
         self.ablauf = ""                       # UPLOADER-SCHLÜSSEL (2.3.45): Ablauftag des Schlüssels laut GitHub ("JJJJ-MM-TT"), "" = unbekannt
 
@@ -510,10 +525,10 @@ class GitHubAPI:
             # UP-422 (2): Status, Aufruf und Text von GitHub (ohne Token) – statt nur "GitHub antwortet 422"
             raise GitHubError(f"GitHub antwortet {code} ({call}" + (f": {detail}" if detail else "") + ")",
                               code=code, call=call, detail=detail) from None
-        except (urllib.error.URLError, OSError, ValueError, ssl.SSLError) as e:
+        except (urllib.error.URLError, OSError, ValueError, ssl.SSLError, http.client.HTTPException) as e:
             if "certificate_verify_failed" in str(getattr(e, "reason", e)).lower():
                 self._ctx = None                       # nach einer certifi-Installation neu aufbauen
-            raise GitHubError(describe_error(e)) from None
+            raise GitHubError(describe_error(e), call=_call_name(method, path), abgebrochen=verbindung_abgebrochen(e)) from None
 
     def _merke_ablauf(self, headers):
         """UPLOADER-SCHLÜSSEL (2.3.45): GitHub schickt bei fein begrenzten Schlüsseln in jeder Antwort das Ablaufdatum – nur das Datum merken."""
@@ -578,29 +593,56 @@ class GitHubAPI:
             return str((self._req_5xx("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
         return str((self._req("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
 
-    def _req_5xx(self, method: str, path: str, body: dict | None = None, ok404: bool = False):
+    def _req_5xx(self, method: str, path: str, body: dict | None = None, ok404: bool = False, schon_erledigt=None):
         """ZEN-500 (2.3.38): Stand anlegen / Zweig setzen bei 500/502/503/504 bis zu 2× mit Pause wiederholen (wie UP-502-BAUM);
         seit 2.3.43 (AHL-HIST1-502) auch Datei anlegen (blob) und Baum nur mit den Änderungen; seit 2.3.44 (AHL-HIST1-502b) alle LESENDEN
         Aufrufe (Zweig-Kopf, Stand, Baum, Datei lesen) – lesen ist immer ohne Schaden wiederholbar.
-        Beides ist ohne Schaden wiederholbar: ein doppelt angelegter Stand bleibt unbenutzt liegen, "Zweig setzen" mit force ist idempotent."""
+        Beides ist ohne Schaden wiederholbar: ein doppelt angelegter Stand bleibt unbenutzt liegen, "Zweig setzen" mit force ist idempotent.
+        NETZ-WIEDERHOLUNG1 (2.3.53): ebenso bei abgebrochener Verbindung (verbindung_abgebrochen), mit Protokollzeile. schon_erledigt():
+        vor einer Wiederholung NACH einem Abbruch aufgerufen – True = die Änderung ist schon angekommen (z. B. Zweig zeigt schon auf den Stand),
+        dann keine zweite Anfrage."""
         pausen = (0,) + tuple(self.RETRY_5XX)
+        abbruch = False
         for k, pause in enumerate(pausen):
             if pause:
                 self.sleep(pause)
                 self.wiederholt += 1
+                if abbruch and schon_erledigt is not None:
+                    try:
+                        if schon_erledigt():
+                            self._melde(f"GitHub: nach dem Abbruch schon angekommen – keine Wiederholung nötig.")
+                            return None
+                    except GitHubError:
+                        pass                 # Abgleich ging nicht -> normal wiederholen
             try:
                 return self._req(method, path, body, ok404=ok404)
             except GitHubError as e:
-                if e.code not in self.CODES_5XX or k == len(pausen) - 1:
+                abbruch = bool(getattr(e, "abgebrochen", False))
+                if (e.code not in self.CODES_5XX and not abbruch) or k == len(pausen) - 1:
                     raise
+                if abbruch:
+                    self._melde(f"GitHub: Verbindung abgebrochen ({e.call or method}) – Versuch {k + 2}/{len(pausen)} in {pausen[k + 1]} s.")
         return None                          # nie erreicht
+
+    def _melde(self, text: str):
+        try:
+            if self.log:
+                self.log(text)
+        except Exception:  # noqa: BLE001 – eine Protokollzeile darf nie die Lieferung stören
+            pass
 
     def commit(self, message: str, tree: str) -> str:
         res = self._req_5xx("POST", f"/repos/{self.repo}/git/commits", {"message": message, "tree": tree, "parents": []})
         return str((res or {}).get("sha") or "")
 
     def set_ref(self, branch: str, sha: str):
-        self._req_5xx("PATCH", f"/repos/{self.repo}/git/refs/heads/{branch}", {"sha": sha, "force": True})
+        # NETZ-WIEDERHOLUNG1: nach einem Abbruch zuerst nachsehen, ob der Zweig schon auf sha zeigt (erneuter Abgleich vor dem 2. Versuch)
+        self._req_5xx("PATCH", f"/repos/{self.repo}/git/refs/heads/{branch}", {"sha": sha, "force": True},
+                      schon_erledigt=lambda: self._kopf_ohne_wiederholung(branch) == sha)
+
+    def _kopf_ohne_wiederholung(self, branch: str) -> str | None:
+        ref = self._req("GET", f"/repos/{self.repo}/git/ref/heads/{branch}", ok404=True)
+        return ((ref or {}).get("object") or {}).get("sha")
 
     def create_ref(self, branch: str, sha: str) -> bool:
         """UP-ALT: Zweig neu anlegen. False, wenn es ihn schon gibt (ein anderer Rechner war schneller)."""
