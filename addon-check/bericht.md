@@ -5,8 +5,7 @@ Vorlage shared/GoldSentinelTest.lua: Version 4
 Tests der gemeinsamen Datei: bestanden 30/30 Prüfungen bestanden; GoldSentinelGame-Tests: bestanden; 139/139 Prüfungen bestanden; GoldSentinelSync-Tests: bestanden (111/111); 82/82 Prüfungen bestanden; GoldSentinelTest-Tests: bestanden (101/101); OK 56 / FEHLER 0; UICheck-Tests: bestanden (9/9); Vorlage-Tests: bestanden (149/149); 128/128 Prüfungen bestanden; Ladetest-Tests: 36/36 bestanden; 27/27 Prüfungen bestanden; 6/6 Prüfungen bestanden; Testberichte-Tests: bestanden (27/27); OK; Wegdaten-Tests: bestanden (14/14)
 Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 
-## AHSentinel-0.65.717.zip: OK (1 Warnungen)
-- **WARNUNG** Version 0.65.717 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.919 (gewollt, Entscheid 15.11. 13:16)
+## AHSentinel-0.65.1035.zip: OK
 
 ## BuffSentinel-0.9.116.zip: OK
 
@@ -22,8 +21,6 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## RaidMaster-3.0.54.zip: OK
 
 ## ThreatSentinel-2.5.37.zip: OK
-
-## ahsentinel__ahsentinel-0.65.919.AHSentinel.zip: OK
 
 ## guildsentinel__guildsentinel-0.9.67.GuildSentinel.zip: OK
 
