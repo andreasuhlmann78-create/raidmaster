@@ -1,48 +1,48 @@
 -- GoldSentinelMarktTabellen (Prüf-Sitzung, täglich neu; nur Zahlen, keine Namen). Format: shared/markt-tabellen/README.md
 GoldSentinelMarktTabellen = {
   v = 1,
-  erstellt = 1798606022,
-  datenBis = 1798575854,
+  erstellt = 1798692204,
+  datenBis = 1798666760,
   wellen = {
     ["5-25"] = {
-      zustand = "offen",
-      index = 0.954,
+      zustand = "durch",
+      index = 1.106,
       tage = 10,
     },
     ["26-35"] = {
       zustand = "offen",
-      index = 1.078,
+      index = 1.065,
       tage = 10,
     },
     ["36-45"] = {
-      zustand = "durch",
-      index = 0.98,
+      zustand = "offen",
+      index = 1.104,
       tage = 10,
     },
     ["46-55"] = {
       zustand = "durch",
-      index = 1.046,
+      index = 1.023,
       tage = 10,
     },
     ["56-60"] = {
       zustand = "offen",
-      index = 1.199,
+      index = 1.177,
       tage = 10,
     },
   },
   verkauf = {
     cloth = { {
       bis = 0.9,
-      n = 15,
-      quote = 0.733,
+      n = 17,
+      quote = 0.706,
     }, {
       bis = 0.97,
-      n = 19,
-      quote = 0.789,
+      n = 20,
+      quote = 0.8,
     }, {
       bis = 1.03,
-      n = 55,
-      quote = 0.8,
+      n = 57,
+      quote = 0.807,
     }, {
       bis = 1.1,
       n = 8,
@@ -54,16 +54,16 @@ GoldSentinelMarktTabellen = {
     } },
     consum = { {
       bis = 0.9,
-      n = 54,
-      quote = 0.667,
+      n = 56,
+      quote = 0.679,
     }, {
       bis = 0.97,
       n = 23,
       quote = 0.639,
     }, {
       bis = 1.03,
-      n = 25,
-      quote = 0.6,
+      n = 27,
+      quote = 0.556,
     }, {
       bis = 1.1,
       n = 9,
@@ -87,12 +87,12 @@ GoldSentinelMarktTabellen = {
       quote = 0.651,
     }, {
       bis = 1.1,
-      n = 33,
-      quote = 0.437,
+      n = 35,
+      quote = 0.469,
     }, {
       bis = 99,
-      n = 74,
-      quote = 0.541,
+      n = 75,
+      quote = 0.547,
     } },
     gear2 = { {
       bis = 0.9,
@@ -129,8 +129,8 @@ GoldSentinelMarktTabellen = {
       quote = 1,
     }, {
       bis = 99,
-      n = 2,
-      quote = 0,
+      n = 3,
+      quote = 0.333,
     } },
     herb = { {
       bis = 0.9,
@@ -163,16 +163,16 @@ GoldSentinelMarktTabellen = {
       quote = 0.857,
     }, {
       bis = 1.03,
-      n = 5,
-      quote = 0.8,
+      n = 6,
+      quote = 0.833,
     }, {
       bis = 1.1,
       n = 5,
       quote = 0.4,
     }, {
       bis = 99,
-      n = 7,
-      quote = 0.571,
+      n = 8,
+      quote = 0.625,
     } },
     metal = { {
       bis = 0.9,
@@ -205,15 +205,15 @@ GoldSentinelMarktTabellen = {
       quote = 0.712,
     }, {
       bis = 1.03,
-      n = 95,
-      quote = 0.766,
+      n = 103,
+      quote = 0.765,
     }, {
       bis = 1.1,
-      n = 38,
-      quote = 0.684,
+      n = 39,
+      quote = 0.667,
     }, {
       bis = 99,
-      n = 102,
+      n = 107,
       quote = 0.598,
     } },
   },
@@ -398,8 +398,8 @@ GoldSentinelMarktTabellen = {
     gewinn = 0.29,
   }, {
     bis = 99,
-    n = 2364,
-    gewinn = 0.107,
+    n = 2365,
+    gewinn = 0.082,
   } },
   alle = {
     v = 1,
@@ -414,216 +414,208 @@ GoldSentinelMarktTabellen = {
   kern = {
     gilde = {
       ["markt:consum:1"] = {
-        p = 0.1014,
-        n = 159377,
+        p = 0.1004,
+        n = 160988,
       },
       ["markt:consum:2"] = {
-        p = 0.0732,
-        n = 88190,
+        p = 0.073,
+        n = 88429,
       },
       ["markt:consum:3"] = {
-        p = 0.0898,
-        n = 123494,
+        p = 0.0899,
+        n = 123421,
       },
       ["markt:consum:4"] = {
-        p = 0.0693,
-        n = 70859,
+        p = 0.0688,
+        n = 71501,
       },
       ["markt:consum:5"] = {
-        p = 0.1155,
-        n = 195484,
+        p = 0.1163,
+        n = 193907,
       },
       ["markt:de:1"] = {
-        p = 0.1004,
-        n = 25710,
+        p = 0.0999,
+        n = 25554,
       },
       ["markt:de:2"] = {
         p = 0.0469,
-        n = 19162,
+        n = 19156,
       },
       ["markt:de:3"] = {
-        p = 0.0581,
-        n = 59102,
+        p = 0.0582,
+        n = 58934,
       },
       ["markt:de:4"] = {
-        p = 0.038,
-        n = 30498,
+        p = 0.0383,
+        n = 30800,
       },
       ["markt:de:5"] = {
         p = 0.0506,
-        n = 150809,
+        n = 150555,
       },
       ["markt:g:consum"] = {
-        p = 0.096,
-        n = 637404,
+        p = 0.0959,
+        n = 638246,
       },
       ["markt:g:de"] = {
         p = 0.055,
-        n = 285280,
+        n = 285000,
       },
       ["markt:g:gear2"] = {
-        p = 0.1217,
-        n = 686768,
+        p = 0.1222,
+        n = 681328,
       },
       ["markt:g:gear3"] = {
         p = 0.0205,
-        n = 128342,
+        n = 128536,
       },
       ["markt:g:misc"] = {
-        p = 0.0822,
-        n = 522913,
+        p = 0.0811,
+        n = 522615,
       },
       ["markt:gear2:1"] = {
-        p = 0.0663,
-        n = 62643,
+        p = 0.0661,
+        n = 62403,
       },
       ["markt:gear2:2"] = {
-        p = 0.1159,
-        n = 93137,
+        p = 0.1161,
+        n = 91979,
       },
       ["markt:gear2:3"] = {
-        p = 0.1845,
-        n = 182320,
+        p = 0.1862,
+        n = 179736,
       },
       ["markt:gear2:4"] = {
-        p = 0.0837,
-        n = 163641,
+        p = 0.0833,
+        n = 165241,
       },
       ["markt:gear2:5"] = {
-        p = 0.1152,
-        n = 185026,
+        p = 0.1167,
+        n = 181969,
       },
       ["markt:gear3:1"] = {
         p = 0.0371,
         n = 11097,
       },
       ["markt:gear3:2"] = {
-        p = 0.0305,
-        n = 15601,
+        p = 0.0306,
+        n = 15585,
       },
       ["markt:gear3:3"] = {
         p = 0.0223,
-        n = 27372,
+        n = 27320,
       },
       ["markt:gear3:4"] = {
         p = 0.0163,
-        n = 10258,
+        n = 10253,
       },
       ["markt:gear3:5"] = {
         p = 0.0151,
-        n = 64014,
+        n = 64280,
       },
       ["markt:misc:1"] = {
-        p = 0.0683,
-        n = 66368,
+        p = 0.0689,
+        n = 64914,
       },
       ["markt:misc:2"] = {
-        p = 0.0837,
-        n = 40142,
+        p = 0.085,
+        n = 38962,
       },
       ["markt:misc:3"] = {
-        p = 0.1175,
-        n = 136939,
+        p = 0.1182,
+        n = 131939,
       },
       ["markt:misc:4"] = {
-        p = 0.0544,
-        n = 96836,
+        p = 0.0548,
+        n = 95190,
       },
       ["markt:misc:5"] = {
-        p = 0.0752,
-        n = 182628,
+        p = 0.0719,
+        n = 191610,
       },
       ["sell:cloth:3"] = {
-        p = 0.831,
-        n = 71,
+        p = 0.84,
+        n = 75,
       },
       ["sell:consum:1"] = {
-        p = 0.4412,
-        n = 34,
-      },
-      ["sell:consum:5"] = {
-        p = 0.68,
-        n = 30,
+        p = 0.4571,
+        n = 35,
       },
       ["sell:de:1"] = {
-        p = 0.8033,
-        n = 60,
+        p = 0.7966,
+        n = 58,
       },
       ["sell:de:2"] = {
-        p = 0.6405,
-        n = 124,
+        p = 0.639,
+        n = 123,
       },
       ["sell:de:3"] = {
-        p = 0.6694,
-        n = 147,
+        p = 0.6683,
+        n = 146,
       },
       ["sell:de:4"] = {
-        p = 0.5,
-        n = 36,
+        p = 0.5263,
+        n = 38,
       },
       ["sell:de:5"] = {
-        p = 0.5691,
-        n = 115,
+        p = 0.5787,
+        n = 120,
       },
       ["sell:g:cloth"] = {
-        p = 0.792,
-        n = 125,
+        p = 0.7882,
+        n = 128,
       },
       ["sell:g:consum"] = {
-        p = 0.6064,
-        n = 110,
+        p = 0.5522,
+        n = 90,
       },
       ["sell:g:de"] = {
-        p = 0.6422,
-        n = 482,
+        p = 0.6431,
+        n = 486,
       },
       ["sell:g:gear2"] = {
-        p = 0.1238,
-        n = 105,
+        p = 0.11,
+        n = 100,
       },
       ["sell:g:herb"] = {
-        p = 0.9598,
-        n = 199,
+        p = 0.9594,
+        n = 197,
       },
       ["sell:g:metal"] = {
-        p = 0.8333,
-        n = 42,
+        p = 0.8293,
+        n = 41,
       },
       ["sell:g:misc"] = {
-        p = 0.7314,
-        n = 306,
+        p = 0.7253,
+        n = 281,
       },
       ["sell:gear2:4"] = {
         p = 0.0192,
         n = 52,
-      },
-      ["sell:gear2:5"] = {
-        p = 0.0667,
-        n = 30,
       },
       ["sell:herb:1"] = {
         p = 1,
         n = 113,
       },
       ["sell:herb:5"] = {
-        p = 0.8837,
-        n = 43,
+        p = 0.878,
+        n = 41,
       },
       ["sell:misc:1"] = {
-        p = 0.7818,
-        n = 55,
+        p = 0.8,
+        n = 48,
       },
       ["sell:misc:2"] = {
-        p = 0.7979,
-        n = 47,
+        p = 0.7901,
+        n = 40,
       },
       ["sell:misc:3"] = {
-        p = 0.8312,
-        n = 93,
+        p = 0.8292,
+        n = 89,
       },
       ["sell:misc:5"] = {
-        p = 0.5476,
-        n = 84,
+        p = 0.5375,
+        n = 80,
       },
     },
     markt = {
@@ -751,6 +743,6 @@ GoldSentinelMarktTabellen = {
   },
   kernInfo = {
     quellen = 3,
-    zellen = 83,
+    zellen = 81,
   },
 }
